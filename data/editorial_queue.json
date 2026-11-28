@@ -8320,10 +8320,12 @@
     "created_at": "2026-11-28T17:40:10.471814-03:00",
     "expires_at": "2026-11-28T19:40:10-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-11-28T18:00:02-03:00"
+    "claimed_at": "2026-11-28T18:00:02-03:00",
+    "published_at": "2026-11-28T18:00:45-03:00",
+    "media_id": "18360910597171228"
   },
   {
     "format": "antes_de_sair",
