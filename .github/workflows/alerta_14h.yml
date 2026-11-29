@@ -19,7 +19,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: canal-publicacao
+  group: alerta-preventivo-pr
   cancel-in-progress: false
 jobs:
   monitorar:
