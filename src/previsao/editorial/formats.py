@@ -246,6 +246,28 @@ def batida_chuva(locs, amanha=False):
                   if amanha else 'A probabilidade de chuva não está disponível nesta coleta.')
 
 
+def destaque_maior_chuva_hoje(bloco):
+    """Bira: maior acumulado diário entre os pontos consultados, só acima de 10 mm."""
+    locais = list(bloco.get('locations') or [])
+    scan = bloco.get('rain_scan_rs') or {}
+    locais.extend(scan.get('pontos') or [])
+    if scan.get('ponto'):
+        locais.append(scan['ponto'])
+    validos = [e for e in locais if e.get('name')
+               and number(e.get('rain_mm')) and not isinstance(e['rain_mm'], bool)]
+    if not validos:
+        return None
+    local = max(validos, key=lambda e: e['rain_mm'])
+    volume = local['rain_mm']
+    if volume <= 10:
+        return None
+    mm = f'{volume:g}'.replace('.', ',')
+    return batida(
+        f"Maior chuva prevista do dia: {local['name']}, com {mm} milímetros.",
+        'gancho', numero=f'{mm} mm', sub='MAIOR CHUVA DO DIA',
+        local=local['name'], destaque_local=True)
+
+
 def antes_de_sair(snapshot, incerto):
     """Batidas com cartao proprio, em vez de um paragrafo sobre o apresentador.
 
@@ -281,13 +303,15 @@ def antes_de_sair(snapshot, incerto):
     resumo = batida_resumo(locs, 'HOJE NA REGIÃO')
     if resumo:
         batidas.append(resumo)
-    batidas.append(batida_chuva(locs))
     if contraste['gust']['relevant']:
         alta = contraste['gust']['high']
         batidas.append(batida(
             f"Atenção ao vento: rajadas de até {alta['value']:g} quilômetros por hora "
             f"{em_local(alta['name'])}.",
             'alerta', titulo='VENTO', detalhe=f"até {alta['value']:g} km/h {em_local(alta['name'])}"))
+    chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
+    if chuva is not None:
+        batidas.append(chuva)
     batidas.append(batida(engajamento_rotativo(snapshot['forecast']['today'].get('date'), 'hoje', canal="previsao-pr"), 'cta'))
     return batidas
 
@@ -373,10 +397,13 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
             # Uma única localidade: maior volume entre TODOS os pontos do dia,
             # não apenas os primeiros locais selecionados pela pauta.
             todas = snapshot['forecast']['today']['locations']
-            beats = [batida_chuva(todas)]
+            beats = [batida(f'Confira a previsão de hoje {estado.em()}.')]
             resumo = batida_resumo(todas, 'HOJE NA REGIÃO')
             if resumo:
                 beats.append(resumo)
+            chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
+            if chuva is not None:
+                beats.append(chuva)
             beats.append(batida(f'Manda pra quem vai sair {estado.em()}.', 'cta'))
             if candidate['language'] == 'probabilistic':
                 beats.insert(0, batida('O cenário ainda tem incerteza.'))
@@ -487,4 +514,8 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
     if format == 'fim_de_semana' and beats[0]['tipo'] == 'resumo':
         # Abre sem cartão (o apresentador precisa aparecer na primeira batida).
         beats.insert(0, batida(f'Veja como fica o fim de semana {estado.em()}.'))
+    if format in {'chove_onde', 'vai_dar_praia', 'vai_ao_jogo'}:
+        chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
+        if chuva is not None:
+            beats.insert(len(beats) - 1, chuva)
     return {'title':TITLES[format], 'candidate':candidate,'beats':beats,'publication':False}
