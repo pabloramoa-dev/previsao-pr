@@ -32,7 +32,7 @@ def test_cada_batida_carrega_o_que_o_painel_le(snapshot):
         assert not faltando, f"{b['tipo']} sem {faltando}"
         assert b['fala'].strip() and b['legenda'].strip()
         if b['legenda'] != b['fala']:
-            assert b['dados'].get('sub') == 'CHUVA PREVISTA'
+            assert b['dados'].get('sub') in ('CHUVA PREVISTA', 'MAIOR CHUVA DO DIA')
             assert 'horas' in b['fala'] and 'h' in b['legenda']
 
 
@@ -63,9 +63,10 @@ def test_so_volume_vira_milimetros_e_nunca_chance(snapshot):
         loc['rain_mm'] = 0.0
     locs[0]['rain_mm'] = 12.4
     saida = batidas(snapshot)
-    cartao = [b for b in saida if b['dados'].get('sub') == 'CHUVA PREVISTA']
-    assert len(cartao) == 1 and cartao[0]['dados']['numero'] == '12 mm'
-    assert 'milímetros de chuva' in cartao[0]['fala'] and 'por cento' not in cartao[0]['fala']
+    cartao = [b for b in saida if b['dados'].get('sub') == 'MAIOR CHUVA DO DIA']
+    assert len(cartao) == 1 and cartao[0]['dados']['numero'] == '12,4 mm'
+    assert 'milímetros' in cartao[0]['fala'] and 'por cento' not in cartao[0]['fala']
+    assert saida[-2] == cartao[0]
     assert not any('CHANCE' in str(b['dados'].get('sub')) for b in saida)
 
 
@@ -120,3 +121,10 @@ def test_temperatura_uniforme_nao_vira_gancho_de_contraste(snapshot):
     gancho = [b for b in batidas(snapshot) if b['tipo'] == 'gancho'][0]
     assert gancho['dados']['sub'] == 'MÁXIMA PREVISTA HOJE'
     assert 'muda pela região' not in gancho['fala']
+
+
+def test_destaque_de_maior_chuva_limite_estrito(snapshot):
+    from src.previsao.editorial.formats import destaque_maior_chuva_hoje
+    for valor in (0, 9.9, 10):
+        assert destaque_maior_chuva_hoje({'locations': [{'name': 'Curitiba', 'rain_mm': valor}]}) is None
+    assert destaque_maior_chuva_hoje({'locations': [{'name': 'Curitiba', 'rain_mm': 10.1}]})['dados']['numero'] == '10,1 mm'
