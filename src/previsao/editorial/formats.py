@@ -352,7 +352,17 @@ def antes_de_sair(snapshot, incerto):
             'alerta', titulo='VENTO', detalhe=f"até {alta['value']:g} km/h {em_local(alta['name'])}"))
     chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
     if chuva is not None:
+        # A maior chuva do dia continua no final; use a janela horária real
+        # quando disponível para o mesmo ponto, sem repetir o volume.
+        local = next((e for e in locs if e.get("name") == chuva["dados"].get("local")), None)
+        if local is not None:
+            detalhe = batida_chuva([local])
+            if detalhe["dados"].get("sub") == "CHUVA PREVISTA":
+                chuva = detalhe
+                chuva["dados"].update(destaque_local=True, destaque_chuva=True, local=local["name"])
         batidas.append(chuva)
+    elif not any(number(e.get("rain_mm")) or number(e.get("rain_probability_pct")) for e in locs):
+        batidas.append(batida_chuva(locs))
     batidas.append(batida(engajamento_rotativo(snapshot['forecast']['today'].get('date'), 'hoje', canal="previsao-pr"), 'cta'))
     return batidas
 
@@ -438,13 +448,23 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
             # Uma única localidade: maior volume entre TODOS os pontos do dia,
             # não apenas os primeiros locais selecionados pela pauta.
             todas = snapshot['forecast']['today']['locations']
-            beats = [batida(f'Confira a previsão de hoje {estado.em()}.')]
+            beats = [abertura_chuva_24h(snapshot['forecast']['today'], 'hoje') or batida(gancho_rotativo(todas, snapshot['forecast']['today'].get('date'), 'hoje', canal='previsao-pr'))]
             resumo = batida_resumo(todas, 'HOJE NA REGIÃO')
             if resumo:
                 beats.append(resumo)
             chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
             if chuva is not None:
+                local = next((e for e in todas if e.get("name") == chuva["dados"].get("local")), None)
+                if local is not None:
+                    detalhe = batida_chuva([local])
+                    if detalhe["dados"].get("sub") == "CHUVA PREVISTA":
+                        chuva = detalhe
+                        chuva["dados"].update(destaque_local=True, destaque_chuva=True, local=local["name"])
                 beats.append(chuva)
+            else:
+                # Edição dedicada à chuva: informação sobre volume/janela,
+                # mas sem selo de maior chuva do dia abaixo do limiar.
+                beats.append(batida_chuva(todas))
             beats.append(batida(f'Manda pra quem vai sair {estado.em()}.', 'cta'))
             if candidate['language'] == 'probabilistic':
                 beats.insert(0, batida('O cenário ainda tem incerteza.'))
