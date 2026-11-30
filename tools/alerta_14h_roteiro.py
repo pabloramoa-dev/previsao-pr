@@ -115,7 +115,15 @@ def dados_do_alerta(rel):
     )
 
 
+def painel_oficial(rel):
+    from padrao_alertas import montar as padrao
+    validar(rel)
+    avisos=rel.get("avisos_oficiais_correspondentes") or []
+    return padrao(avisos,rel["local"],rel["canal"],datetime.fromisoformat(rel["emitido_em"]),TZ)
+
 def batidas(rel):
+    if rel.get('modo','').startswith('aviso_oficial_') and rel.get('avisos_oficiais_correspondentes'):
+        return painel_oficial(rel)[0]
     if rel.get("modo","").startswith("aviso_oficial_"):
         return consolidar(rel)[0]
     textos, _ = montar(rel)
@@ -133,7 +141,12 @@ def batidas(rel):
     ]
 
 def texto_para_arquivo(rel, path):
-    _, legenda=montar(rel)
+    if rel.get('modo','').startswith('aviso_oficial_') and rel.get('avisos_oficiais_correspondentes'):
+        _, legenda, lista=painel_oficial(rel)
+        Path(path).parent.mkdir(parents=True,exist_ok=True)
+        Path(path).with_name('LISTA_COMPLETA.txt').write_text(lista,encoding='utf-8')
+    else:
+        _, legenda=montar(rel)
     p=Path(path)
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(legenda,encoding="utf-8")

@@ -456,6 +456,11 @@ def cena_quadro(p, cena, bat):
 def cena_alerta(p, cena, bat):
     b = bat[cena["batidas"][0]]
     d = b["dados"]
+    if d.get("fonte_painel"):
+        from padrao_alertas import painel_html, icone_inundacao
+        tema_painel=d.get("tema") or tema_visual(b)
+        ico=icone_inundacao() if tema_painel=="inundacao" else icone_tempo(tema_painel,92) if tema_painel!="tempo" else ""
+        return _scene(cena,p,RED,painel_html(d,ico))
     titulo = str(d.get("titulo") or "ALERTA DO TEMPO").upper()
     # Escalar o texto para não cortar títulos nos Reels e na miniatura da grade.
     tamanho = 116 if len(titulo) <= 16 else 98 if len(titulo) <= 21 else 82
