@@ -261,7 +261,7 @@ def verificar(agora=None):
             "inicio": aviso["inicio"], "fim": aviso["fim"],
             "aviso_id": aviso["id"]})
         correspondentes = [aviso] + [a for a in correspondentes if a["id"] != aviso["id"]]
-        modo = "aviso_oficial_inmet" if aviso["fonte"] == "INMET" else "aviso_oficial_defesa_civil"
+        modo = "aviso_oficial_inmet" if aviso.get("fonte","INMET") == "INMET" else "aviso_oficial_defesa_civil"
     return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
             "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
             "modelos":list(MODELOS),"url_modelos":FORECAST,"eventos":eventos,
