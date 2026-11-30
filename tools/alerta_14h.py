@@ -199,7 +199,7 @@ def sinais(linhas):
     return ev
 
 def aviso_oficial_prioritario(avisos, agora):
-    """Escolhe somente CAP vigente do INMET para cidades atendidas pelo canal."""
+    """Escolhe CAP vigente de uma fonte oficial para cidades atendidas pelo canal."""
     candidatos = [
         a for a in avisos
         if a.get("tipo") in PRIORIDADE and a.get("cidades")
@@ -217,6 +217,15 @@ def aviso_oficial_prioritario(avisos, agora):
 def verificar(agora=None):
     agora=agora or datetime.now(TZ)
     oficial=fontes(agora)
+    aviso = aviso_oficial_prioritario([a for f in oficial["fontes"].values() if f.get("status")=="ok" for a in f.get("dados",[])], agora)
+    if aviso:
+        return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
+                "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
+                "modelos":[],"url_modelos":FORECAST,"eventos":[{"tipo":aviso["tipo"],
+                "local":aviso["cidades"][0],"inicio":aviso["inicio"],"fim":aviso["fim"],"aviso_id":aviso["id"]}],
+                "modo":"aviso_oficial_inmet" if aviso.get("fonte")=="INMET" else "aviso_oficial_defesa_civil",
+                "publicar":True,"temperaturas_reais":{},"avisos_oficiais_correspondentes":[aviso],
+                "oficiais":oficial,"cidades_consultadas":0}
     respostas=[]
     for model in MODELOS:
         params={"latitude":",".join(str(c[1]) for c in CONFIG["cidades"]),
