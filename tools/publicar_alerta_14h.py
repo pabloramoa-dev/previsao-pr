@@ -61,7 +61,10 @@ def main():
     if str(conta.get("id"))!=uid or conta.get("username","").lower()!=EXPECTED:
         raise ValueError("Conta de Instagram inesperada: publicação BLOQUEADA")
     estado=json.loads(STATE.read_text()) if STATE.exists() else {}
-    rec=estado.setdefault(rel["data"],{})
+    chave = os.environ.get("ALERTA_PUBLICATION_KEY", rel["data"])
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:-extra-[a-f0-9]{24})?", chave):
+        raise ValueError("Chave de publicação inválida")
+    rec=estado.setdefault(chave,{})
     def salvar():
         STATE.parent.mkdir(parents=True,exist_ok=True)
         tmp=STATE.with_suffix(".tmp")
