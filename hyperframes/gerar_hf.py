@@ -207,7 +207,9 @@ def demo_batidas(personagem):
             snap = json.loads(DEMO_SNAPSHOT.read_text(encoding='utf-8'))
             fonte = DEMO_SNAPSHOT
         # Amostra sintética exclusiva de --demo. A produção exige dados de amanhã.
-        snap['forecast']['tomorrow'] = snap['forecast']['today']
+        base = snap['forecast']['today']
+        dia = dt.date.fromisoformat(base.get('date') or str(snap.get('generated_at') or dt.date.today().isoformat())[:10])
+        snap['forecast']['tomorrow'] = dict(base, date=(dia + dt.timedelta(days=1)).isoformat())
     print(f'[demo] dados de {fonte.name} (sem publicação)')
     formato = 'amanha_no_estado' if personagem == 'bia' else 'antes_de_sair'
     fn = amanha_no_estado if formato == 'amanha_no_estado' else antes_de_sair
