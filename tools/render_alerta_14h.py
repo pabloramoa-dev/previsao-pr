@@ -20,7 +20,8 @@ def main():
     ]
     locais=[]
     for ident,nome,zona in ancoras:
-        t=rel["temperaturas_reais"][nome]
+        t=rel["temperaturas_reais"].get(nome)
+        if t is None: continue
         locais.append({"id":ident,"name":nome,"zone":zona,
            "min_c":t["min"],"max_c":t["max"],"rain_mm":t["chuva_mm"]})
     bloco={"date":rel["data"],"locations":locais}
@@ -32,13 +33,27 @@ def main():
     if antigo not in original:
         raise RuntimeError("A entrada do estúdio Paraná mudou; revisar antes de publicar")
     texto=original.replace(antigo,novo)
+    texto=texto.replace("if estado.carregar().get('rodizio_municipios'):", "if not snapshot.get('alerta_14h') and estado.carregar().get('rodizio_municipios'):")
+    texto=texto.replace("if not demo:\n        from src.previsao.editorial.duracao", "if not demo and not snapshot.get('alerta_14h'):\n        from src.previsao.editorial.duracao")
+    texto=texto.replace("batidas = gerar_alerta(snapshot['alerta_14h'])", "batidas = gerar_alerta(snapshot['alerta_14h']); batidas = batidas[int(os.environ.get('ALERTA_INICIO',0)):int(os.environ.get('ALERTA_FIM',len(batidas)))]")
+    texto=texto.replace("run([sys.executable, 'scripts/qa_video.py', out], cwd=RAIZ)", "pass # QA do plantao no workflow")
     arquivo=Path("hyperframes/gerar_alerta_14h.py")
     arquivo.write_text(texto,encoding="utf-8")
     legenda=texto_para_arquivo(rel,"output/alertas/LEGENDA.txt")
     env=dict(os.environ,PREVISAO_HORA_ALVO="11")
-    subprocess.run([sys.executable,str(arquivo),"--snapshot","output/alertas/snapshot.json",
-                    "--personagem","bia","--format","antes_de_sair",
-                    "--out",str(out)],check=True,env=env)
+    import shutil
+    cenas=batidas(rel)
+    corte=max(1,len(cenas)//2)
+    partes=[]
+    for idx,(ini,fim,personagem) in enumerate(((0,corte,"bia"),(corte,len(cenas),"bira"))):
+        pasta=out.parent/f"parte_{idx}"
+        pasta.mkdir(exist_ok=True)
+        parte=pasta/"ALERTA.mp4"
+        subprocess.run([sys.executable,str(arquivo),"--snapshot","output/alertas/snapshot.json","--personagem",personagem,"--format","antes_de_sair","--out",str(parte)],check=True,env=dict(env,ALERTA_INICIO=str(ini),ALERTA_FIM=str(fim)))
+        partes.append(parte.resolve())
+        if idx==0:
+            for nome in ("CAPA.jpg","capa_ms.txt"): shutil.copy2(pasta/nome,out.parent/nome)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",str(partes[0]),"-i",str(partes[1]),"-filter_complex","[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]","-map","[v]","-map","[a]","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart",str(out)],check=True)
     if not out.exists() or out.stat().st_size<100000:
         raise RuntimeError("MP4 de alerta do Paraná incompleto")
     capa = out.parent / "CAPA.jpg"

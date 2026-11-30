@@ -7,6 +7,9 @@ ROTULOS = {"tornado":"risco de tornado", "inundacao":"risco de inundação", "al
            "chuva":"chuva intensa", "vento":"ventos fortes", "ciclone":"risco associado a ciclone"}
 
 def montar(rel):
+    if rel.get("modo","").startswith("aviso_oficial_"):
+        cenas, legenda = consolidar(rel)
+        return [c["fala"] for c in cenas], legenda
     validar(rel)
     e=rel["eventos"][0]
     inicio,fim=datetime.fromisoformat(e["inicio"]),datetime.fromisoformat(e["fim"])
@@ -113,6 +116,8 @@ def dados_do_alerta(rel):
 
 
 def batidas(rel):
+    if rel.get("modo","").startswith("aviso_oficial_"):
+        return consolidar(rel)[0]
     textos, _ = montar(rel)
     painel_abertura, painel_detalhe = dados_do_alerta(rel)
     # O antigo gancho enviava "!" para um contador de números, que virava "0!".
@@ -133,3 +138,67 @@ def texto_para_arquivo(rel, path):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(legenda,encoding="utf-8")
     return legenda
+
+GRAVIDADE = {"Extreme":3,"Severe":2,"Moderate":1}
+NIVEIS = {"Extreme":"vermelho","Severe":"laranja","Moderate":"amarelo"}
+POLOS = ["Curitiba","Londrina","Maringá","Ponta Grossa","Cascavel","Foz do Iguaçu","Guarapuava","Paranaguá","Umuarama","Toledo","Campo Mourão","Francisco Beltrão","Pato Branco","Cianorte"]
+def pct(n):
+    return f"{100*n/399:.1f}".replace(".",",")
+
+def resumir(rel):
+    from tools.alerta_14h import normal
+    grupos, cidades, ranking = {}, {}, {}
+    for a in rel["avisos_oficiais_correspondentes"]:
+        riscos = ROTULOS[a["tipo"]]
+        if a["tipo"]=="temporal":
+            desc=normal(a.get("descricao",""))
+            riscos="tempestades"
+            for termo,rotulo in (("GRANIZO","granizo"),("VENT","ventos fortes"),("ALAGAMENTO","risco de alagamento")):
+                if termo in desc: riscos+=", "+rotulo
+        chave=(riscos,a.get("severidade"),a["inicio"],a["fim"],a["fonte"])
+        g=grupos.setdefault(chave,{})
+        for nome in a["cidades"]:
+            k=normal(nome)
+            g[k]=nome
+            cidades[k]=nome
+            ranking[k]=max(ranking.get(k,0),GRAVIDADE.get(a.get("severidade"),0))
+    polos={normal(n):i for i,n in enumerate(POLOS)}
+    ordem=sorted(cidades,key=lambda k:(-ranking[k],polos.get(k,999),k))
+    if not ordem or len(ordem)>399: raise ValueError("Cobertura oficial inconsistente")
+    return grupos,[cidades[k] for k in ordem]
+
+def consolidar(rel):
+    validar(rel)
+    grupos, nomes=resumir(rel)
+    n=len(nomes)
+    cenas=[]
+    def beat(fala,titulo,detalhe,janela="",selo="AVISO OFICIAL"):
+        cenas.append({"tipo":"alerta","fala":fala,"legenda":fala,"dados":{"titulo":titulo,"detalhe":detalhe,"janela":janela,"selo":selo}})
+    beat(f"Atenção, Paraná! {n} municípios identificados nos avisos oficiais consultados, vigentes ou previstos para as próximas vinte e quatro horas. São {pct(n)} por cento dos 399 municípios do estado.","ALERTA PARANÁ",f"{n} DE 399 MUNICÍPIOS",f"{pct(n)}% DO ESTADO")
+    legenda=["ALERTA PARANÁ",f"Total único: {n} de 399 municípios ({pct(n)}%). Grupos podem se sobrepor. Confira as datas de início."]
+    for (riscos,sev,ini,fim,fonte),g in grupos.items():
+        i=datetime.fromisoformat(ini).astimezone(TZ)
+        f=datetime.fromisoformat(fim).astimezone(TZ)
+        janela=f"{i:%d/%m %Hh%M} - {f:%d/%m %Hh%M}"
+        nivel=NIVEIS.get(sev,"não informado")
+        q=len(g)
+        fala=(f"{fonte}: {riscos}, nível {nivel}, para {q} municípios, {pct(q)} por cento do estado. "
+              f"De {i.day} do {i.month}, às {i.hour} horas, até {f.day} do {f.month}, às {f.hour} horas e {f.minute} minutos.")
+        beat(fala,riscos.split(",")[0].upper(),f"{q} MUNICÍPIOS • {pct(q)}%",janela,f"{fonte} • {nivel}".upper())
+        legenda.append(f"{fonte} | {riscos} | {nivel} | {q} municípios | {janela}")
+    for pos in range(0,min(n,10),5):
+        lote=nomes[pos:pos+5] if n<=10 else nomes[pos:min(pos+5,10)]
+        beat(("Municípios sob aviso: " if pos==0 else "Também ")+", ".join(lote)+".","MUNICÍPIOS SOB AVISO"," • ".join(lote))
+    if n>10:
+        beat(f"Além desses, outros {n-10} municípios também estão sob aviso.","MAIS MUNICÍPIOS",f"OUTROS {n-10} MUNICÍPIOS",f"TOTAL: {n}")
+    cenas.append({"tipo":"frase","fala":"Não atravesse áreas alagadas. Em emergência, ligue 199 ou 193.","legenda":"Não atravesse áreas alagadas. Em emergência, ligue 199 ou 193.","dados":{}})
+    cenas.append({"tipo":"cta","fala":"Compartilhe com quem mora no Paraná.","legenda":"Compartilhe com quem mora no Paraná.","dados":{"chamada":"COMPARTILHE","sub":rel["canal"]}})
+    legenda.append("Destaques: "+", ".join(nomes[:10]))
+    if n>10: legenda.append(f"Outros {n-10} municípios também sob aviso.")
+    urls=list(dict.fromkeys(a.get("url") or "https://avisos.inmet.gov.br/" for a in rel["avisos_oficiais_correspondentes"]))
+    legenda.append("Listas oficiais: "+" ".join(urls))
+    legenda.append("Defesa Civil: 199 | Bombeiros: 193")
+    texto="\n\n".join(legenda)
+    lista="\n\nLista completa: "+", ".join(nomes)
+    if len(texto+lista)<=2100: texto+=lista
+    return cenas,texto

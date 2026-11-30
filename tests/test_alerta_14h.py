@@ -140,4 +140,13 @@ class Alertas14h(unittest.TestCase):
                  "fim": (agora-timedelta(minutes=1)).isoformat()}
         self.assertIsNone(aviso_oficial_prioritario([aviso], agora))
 
+
+    def test_resumo_deduplica(self):
+        from tools.alerta_14h_roteiro import resumir
+        a={"tipo":"chuva","fonte":"INMET","inicio":"2026-11-30T09:00:00-03:00","fim":"2026-11-30T23:59:00-03:00","severidade":"Moderate","cidades":["Curitiba","Londrina"]}
+        b=dict(a,fonte="Defesa Civil",severidade="Extreme",cidades=["Londrina","Cascavel"])
+        grupos,nomes=resumir({"avisos_oficiais_correspondentes":[a,b]})
+        self.assertEqual(len(grupos),2)
+        self.assertEqual(nomes,["Londrina","Cascavel","Curitiba"])
+
 if __name__=="__main__": unittest.main()

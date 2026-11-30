@@ -198,7 +198,7 @@ def sinais(linhas):
                 add("chuva",sum(float(x["precipitation"]) for x in win),f"mm em {n}h",n)
     return ev
 
-def aviso_oficial_prioritario(avisos, agora):
+def avisos_oficiais_validos(avisos, agora):
     """Escolhe CAP vigente de uma fonte oficial para cidades atendidas pelo canal."""
     candidatos = [
         a for a in avisos
@@ -211,20 +211,25 @@ def aviso_oficial_prioritario(avisos, agora):
     candidatos.sort(key=lambda a: (
         -niveis.get(a.get("severidade"), 0),
         -PRIORIDADE[a["tipo"]], a["inicio"]))
+    return candidatos
+
+
+def aviso_oficial_prioritario(avisos, agora):
+    candidatos=avisos_oficiais_validos(avisos, agora)
     return candidatos[0] if candidatos else None
 
 
 def verificar(agora=None):
     agora=agora or datetime.now(TZ)
     oficial=fontes(agora)
-    aviso = aviso_oficial_prioritario([a for f in oficial["fontes"].values() if f.get("status")=="ok" for a in f.get("dados",[])], agora)
-    if aviso:
+    avisos = avisos_oficiais_validos([a for f in oficial["fontes"].values() if f.get("status")=="ok" for a in f.get("dados",[])], agora)
+    if avisos:
+        aviso = avisos[0]
         return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
                 "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
-                "modelos":[],"url_modelos":FORECAST,"eventos":[{"tipo":aviso["tipo"],
-                "local":aviso["cidades"][0],"inicio":aviso["inicio"],"fim":aviso["fim"],"aviso_id":aviso["id"]}],
+                "modelos":[],"url_modelos":FORECAST,"eventos":[{"tipo":item["tipo"],"local":CONFIG["label"],"inicio":item["inicio"],"fim":item["fim"],"aviso_id":item["id"]} for item in avisos],
                 "modo":"aviso_oficial_inmet" if aviso.get("fonte","INMET")=="INMET" else "aviso_oficial_defesa_civil",
-                "publicar":True,"temperaturas_reais":{},"avisos_oficiais_correspondentes":[aviso],
+                "publicar":True,"temperaturas_reais":{},"avisos_oficiais_correspondentes":avisos,
                 "oficiais":oficial,"cidades_consultadas":0}
     respostas=[]
     for model in MODELOS:

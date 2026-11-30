@@ -67,11 +67,13 @@ jobs:
           publicar=r['publicar']
           chave=dia
           if oficial and publicar:
-              a=r['avisos_oficiais_correspondentes'][0]
-              fingerprint=hashlib.sha256(json.dumps([a.get('fonte','INMET'),a['tipo'],sorted(a['cidades']),a['inicio'],a['fim'],a.get('severidade')],ensure_ascii=False).encode()).hexdigest()[:24]
+              avisos=r['avisos_oficiais_correspondentes']
+              a=avisos[0]
+              conjunto=sorted([a.get('fonte','INMET'),a['tipo'],sorted(a['cidades']),a['inicio'],a['fim'],a.get('severidade') or ''] for a in avisos)
+              fingerprint=hashlib.sha256(json.dumps(conjunto,ensure_ascii=False).encode()).hexdigest()[:24]
               chave=dia+'-extra-'+fingerprint
               # Protege também os alertas publicados antes da migração.
-              if estado.get(dia,{}).get('REELS') and datetime.fromisoformat(a.get('emitido_em',a['inicio'])).astimezone(tz) <= agora.replace(hour=11,minute=0,second=0,microsecond=0):
+              if estado.get(dia,{}).get('REELS') and all(datetime.fromisoformat(a.get('emitido_em',a['inicio'])).astimezone(tz) <= agora.replace(hour=11,minute=0,second=0,microsecond=0) for a in avisos) and os.environ.get('GITHUB_EVENT_NAME') != 'push':
                   publicar=False
               if any(k.endswith('-extra-'+fingerprint) and v.get('REELS') and v.get('STORIES') for k,v in estado.items()):
                   publicar=False
