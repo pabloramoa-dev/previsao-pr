@@ -28,6 +28,7 @@ jobs:
     env:
       TZ: America/Sao_Paulo
       PYTHONUNBUFFERED: '1'
+      ALERTA_PUSH_AUTORIZADO: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,13 +36,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verificar data do disparo extraordinario
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alertas-hoje-20-11-2026]')
-        run: |
-          test "$(TZ=America/Sao_Paulo date +%F)" = "2026-11-20" || {
-            echo "::error::Disparo excepcional autorizado somente em 20/11/2026"
-            exit 1
-          }
       - name: Instalar requests
         run: pip install requests
       - name: Testar limiares e sintaxe
@@ -51,7 +45,7 @@ jobs:
       - name: Consulta oficial INMET, Defesa Civil e ICON/GFS
         id: consulta
         run: |
-          python -m tools.alerta_14h
+          python -m tools.alerta_14h || (sleep 20 && python -m tools.alerta_14h)
           python - <<'PY'
           import json, os, hashlib
           from pathlib import Path
@@ -79,7 +73,7 @@ jobs:
                   publicar=False
           elif agora.hour != 11 or estado.get(dia,{}).get('REELS'):
               publicar=False
-          if os.environ.get('GITHUB_EVENT_NAME')=='push' and agora.date().isoformat()!='2026-11-29':
+          if os.environ.get('GITHUB_EVENT_NAME')=='push' and os.environ.get('ALERTA_PUSH_AUTORIZADO')!='true':
               publicar=False
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('publicar='+str(publicar).lower(),file=f)
@@ -106,9 +100,9 @@ jobs:
         run: |
           echo 'Nenhuma publicação: sem alerta validado, ou fonte INMET indisponível.' >> "$GITHUB_STEP_SUMMARY"
       - uses: ./.github/actions/setup-hyperframes
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[teste-render-alerta]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alertas-hoje-20-11-2026]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[plantao-pr-29-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[teste-render-alerta]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
       - name: Dependências do estúdio PR
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[teste-render-alerta]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alertas-hoje-20-11-2026]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[plantao-pr-29-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[teste-render-alerta]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         run: |
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng libpango1.0-dev libcairo2-dev pkg-config
           pip install -r requirements/test.txt -r requirements/characters.txt
@@ -120,7 +114,7 @@ jobs:
 
       - name: Renderizar plantão do canal
         id: render
-        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[teste-render-alerta]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alertas-hoje-20-11-2026]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[plantao-pr-29-11-2026]')))
+        if: steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[teste-render-alerta]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]')))
         run: python -m tools.render_alerta_14h
       - name: QA do vídeo
         if: steps.render.outcome == 'success'
@@ -136,7 +130,7 @@ jobs:
 
       - name: Publicar Reels e Stories
         id: publicar
-        if: steps.render.outcome == 'success' && (steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alertas-hoje-20-11-2026]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[plantao-pr-29-11-2026]'))))
+        if: steps.render.outcome == 'success' && (steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]'))))
         env:
           GH_TOKEN: ${{ github.token }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -150,7 +144,7 @@ jobs:
           fi
           python -m tools.publicar_alerta_14h --video-file output/alertas/ALERTA.mp4
       - name: Persistir recibos de cada mídia
-        if: always() && steps.render.outcome == 'success' && (steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alertas-hoje-20-11-2026]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[plantao-pr-29-11-2026]'))))
+        if: always() && steps.render.outcome == 'success' && (steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]'))))
         run: |
           if [[ ! -f data/alertas_14h_publicados.json ]]; then exit 0; fi
           git config user.name 'github-actions[bot]'
