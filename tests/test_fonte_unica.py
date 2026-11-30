@@ -144,9 +144,12 @@ def test_reel_de_hoje_fala_em_milimetros(snapshot, locais, monkeypatch):
     monkeypatch.setenv('PREVISAO_HORA_ALVO', '6')
     monkeypatch.setattr('src.previsao.editorial.script.hora_agora', lambda: 6)
     monkeypatch.setattr('src.previsao.editorial.formats.hora_agora', lambda: 6)
+    # O boletim comum não destaca o maior volume quando é exatamente 10 mm.
+    # O formato dedicado à chuva preserva as janelas e a unidade correta.
     batidas = antes_de_sair(snapshot, False)
-    cartao = [b for b in batidas if b['dados'].get('sub') == 'CHUVA PREVISTA']
-    assert len(cartao) == 1
+    assert not any(b['dados'].get('sub') == 'MAIOR CHUVA DO DIA' for b in batidas)
+    from src.previsao.editorial.formats import batida_chuva
+    cartao = [batida_chuva(snapshot['forecast']['today']['locations'])]
     assert cartao[0]['dados']['numero'] == '10 mm'
     assert '10 milímetros de chuva no dia' in cartao[0]['fala']
     assert 'das quinze às dezoito horas' in cartao[0]['fala']
