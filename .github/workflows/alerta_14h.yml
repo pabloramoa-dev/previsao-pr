@@ -139,8 +139,9 @@ jobs:
         run: |
           # A concorrência serializa o plantão; recibos independentes evitam repetição.
           export ALERTA_PUBLICATION_KEY="${{ steps.consulta.outputs.chave }}"
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            test "$(TZ=America/Sao_Paulo date +%F)" = "2026-11-29" || exit 1
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$ALERTA_PUSH_AUTORIZADO" != "true" ]]; then
+            echo "::error::Disparo extraordinário não autorizado"
+            exit 1
           fi
           python -m tools.publicar_alerta_14h --video-file output/alertas/ALERTA.mp4
       - name: Persistir recibos de cada mídia
