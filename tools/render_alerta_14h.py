@@ -60,8 +60,19 @@ def main():
     offset = out.parent / "capa_ms.txt"
     if not capa.is_file() or capa.stat().st_size < 10000 or not offset.is_file():
         raise RuntimeError("Capa do plantão não foi gerada: publicação bloqueada")
-    if not offset.read_text(encoding="utf-8").strip().isdecimal():
+    valor = offset.read_text(encoding="utf-8").strip()
+    if not valor.isdecimal():
         raise RuntimeError("Tempo da capa do plantão inválido")
+    # O primeiro quadro pode começar antes dos 600 ms aceitos pelo publicador.
+    # Extrair novamente a capa do vídeo final com o mesmo offset enviado à Meta.
+    ms = max(1500, int(valor))
+    duracao = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(out)],text=True))
+    if not 600 <= ms <= 180000 or ms >= duracao * 1000:
+        raise RuntimeError("Offset da capa fora do vídeo final")
+    subprocess.run(["ffmpeg","-y","-v","error","-ss",str(ms/1000),"-i",str(out),"-frames:v","1","-q:v","2",str(capa)],check=True)
+    if capa.stat().st_size < 10000:
+        raise RuntimeError("Capa final inválida")
+    offset.write_text(str(ms),encoding="utf-8")
     print("ALERTA PR:",out,out.stat().st_size,"CAPA:",capa)
 
 if __name__=="__main__": main()
