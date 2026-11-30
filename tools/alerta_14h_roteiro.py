@@ -174,31 +174,23 @@ def consolidar(rel):
     cenas=[]
     def beat(fala,titulo,detalhe,janela="",selo="AVISO OFICIAL"):
         cenas.append({"tipo":"alerta","fala":fala,"legenda":fala,"dados":{"titulo":titulo,"detalhe":detalhe,"janela":janela,"selo":selo}})
-    beat(f"Atenção, Paraná! {n} municípios identificados nos avisos oficiais consultados, vigentes ou previstos para as próximas vinte e quatro horas. São {pct(n)} por cento dos 399 municípios do estado.","ALERTA PARANÁ",f"{n} DE 399 MUNICÍPIOS",f"{pct(n)}% DO ESTADO")
-    legenda=["ALERTA PARANÁ",f"Total único: {n} de 399 municípios ({pct(n)}%). Grupos podem se sobrepor. Confira as datas de início."]
-    for (riscos,sev,ini,fim,fonte),g in grupos.items():
+    def area(ns):
+        return ', '.join(ns) if len(ns)<=10 else f'{len(ns)} municípios'
+    beat("Atenção, Paraná! Avisos oficiais de tempo severo.", "ALERTA PARANÁ", area(nomes))
+    legenda=["ALERTA PARANÁ",area(nomes)]
+    for (riscos,sev,ini,fim,fonte),g in sorted(grupos.items(),key=lambda item:-GRAVIDADE.get(item[0][1],0)):
         i=datetime.fromisoformat(ini).astimezone(TZ)
         f=datetime.fromisoformat(fim).astimezone(TZ)
-        janela=f"{i:%d/%m %Hh%M} - {f:%d/%m %Hh%M}"
-        nivel=NIVEIS.get(sev,"não informado")
-        q=len(g)
-        fala=(f"{fonte}: {riscos}, nível {nivel}, para {q} municípios, {pct(q)} por cento do estado. "
-              f"De {i.day} do {i.month}, às {i.hour} horas, até {f.day} do {f.month}, às {f.hour} horas e {f.minute} minutos.")
-        beat(fala,riscos.split(",")[0].upper(),f"{q} MUNICÍPIOS • {pct(q)}%",janela,f"{fonte} • {nivel}".upper())
-        legenda.append(f"{fonte} | {riscos} | {nivel} | {q} municípios | {janela}")
-    for pos in range(0,min(n,10),5):
-        lote=nomes[pos:pos+5] if n<=10 else nomes[pos:min(pos+5,10)]
-        beat(("Municípios sob aviso: " if pos==0 else "Também ")+", ".join(lote)+".","MUNICÍPIOS SOB AVISO"," • ".join(lote))
-    if n>10:
-        beat(f"Além desses, outros {n-10} municípios também estão sob aviso.","MAIS MUNICÍPIOS",f"OUTROS {n-10} MUNICÍPIOS",f"TOTAL: {n}")
+        janela=f"Até dia {f.day} do {f.month}"
+        nivel=NIVEIS.get(sev,"não informado") if fonte=="INMET" else {"Extreme":"extremo","Severe":"severo","Moderate":"moderado"}.get(sev,"não informado")
+        ns=list(g.values())
+        fala=f"{fonte}: {riscos}, nível {nivel}, para {area(ns)}. {janela}."
+        beat(fala,riscos.split(",")[0].upper(),area(ns),janela,f"{fonte} • {nivel}".upper())
+        legenda.append(f"{fonte} | {riscos} | {nivel} | {area(ns)} | {janela}")
     cenas.append({"tipo":"frase","fala":"Não atravesse áreas alagadas. Em emergência, ligue 199 ou 193.","legenda":"Não atravesse áreas alagadas. Em emergência, ligue 199 ou 193.","dados":{}})
     cenas.append({"tipo":"cta","fala":"Compartilhe com quem mora no Paraná.","legenda":"Compartilhe com quem mora no Paraná.","dados":{"chamada":"COMPARTILHE","sub":rel["canal"]}})
-    legenda.append("Destaques: "+", ".join(nomes[:10]))
-    if n>10: legenda.append(f"Outros {n-10} municípios também sob aviso.")
     urls=list(dict.fromkeys(a.get("url") or "https://avisos.inmet.gov.br/" for a in rel["avisos_oficiais_correspondentes"]))
     legenda.append("Listas oficiais: "+" ".join(urls))
     legenda.append("Defesa Civil: 199 | Bombeiros: 193")
     texto="\n\n".join(legenda)
-    lista="\n\nLista completa: "+", ".join(nomes)
-    if len(texto+lista)<=2100: texto+=lista
     return cenas,texto
