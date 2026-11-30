@@ -35,7 +35,7 @@ def main():
     arquivo=Path("hyperframes/gerar_alerta_14h.py")
     arquivo.write_text(texto,encoding="utf-8")
     legenda=texto_para_arquivo(rel,"output/alertas/LEGENDA.txt")
-    env=dict(os.environ,PREVISAO_HORA_ALVO="14")
+    env=dict(os.environ,PREVISAO_HORA_ALVO="11")
     subprocess.run([sys.executable,str(arquivo),"--snapshot","output/alertas/snapshot.json",
                     "--personagem","bia","--format","antes_de_sair",
                     "--out",str(out)],check=True,env=env)
