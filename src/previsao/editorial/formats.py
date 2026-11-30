@@ -352,17 +352,28 @@ def antes_de_sair(snapshot, incerto):
             'alerta', titulo='VENTO', detalhe=f"até {alta['value']:g} km/h {em_local(alta['name'])}"))
     chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
     if chuva is not None:
-        # A maior chuva do dia continua no final; use a janela horária real
-        # quando disponível para o mesmo ponto, sem repetir o volume.
         local = next((e for e in locs if e.get("name") == chuva["dados"].get("local")), None)
         if local is not None:
-            detalhe = batida_chuva([local])
-            if detalhe["dados"].get("sub") == "CHUVA PREVISTA":
-                chuva = detalhe
-                chuva["dados"].update(destaque_local=True, destaque_chuva=True, local=local["name"])
+            leitura = janela_legivel(local.get("rain_window"), hora_agora())
+            if leitura:
+                base_fala = chuva["fala"].rstrip(".")
+                base_legenda = chuva["legenda"].rstrip(".")
+                if leitura["tipo"] == "faixa":
+                    chuva["fala"] = base_fala + ", " + faixa_falada(leitura["inicio"], leitura["fim"]) + "."
+                    chuva["legenda"] = base_legenda + ", " + faixa_escrita(leitura["inicio"], leitura["fim"]) + "."
+                else:
+                    chuva["fala"] = base_fala + ", mais forte " + pico_falado(leitura["hora"]) + "."
+                    chuva["legenda"] = base_legenda + ", mais forte " + pico_escrito(leitura["hora"]) + "."
+        chuva["dados"]["destaque_chuva"] = True
         batidas.append(chuva)
-    elif not any(number(e.get("rain_mm")) or number(e.get("rain_probability_pct")) for e in locs):
-        batidas.append(batida_chuva(locs))
+    else:
+        # Sem destaque de maior chuva quando o máximo não supera 10 mm.
+        # Informar tempo seco ou falta de dados continua útil e não é alerta.
+        mm_validos = [e["rain_mm"] for e in locs if number(e.get("rain_mm"))]
+        if not mm_validos or max(mm_validos) < 1:
+            complemento = batida_chuva(locs)
+            if complemento["tipo"] == "nenhum":
+                batidas.append(complemento)
     batidas.append(batida(engajamento_rotativo(snapshot['forecast']['today'].get('date'), 'hoje', canal="previsao-pr"), 'cta'))
     return batidas
 
