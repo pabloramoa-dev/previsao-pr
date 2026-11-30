@@ -223,7 +223,7 @@ def verificar(agora=None):
                 "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
                 "modelos":[],"url_modelos":FORECAST,"eventos":[{"tipo":aviso["tipo"],
                 "local":aviso["cidades"][0],"inicio":aviso["inicio"],"fim":aviso["fim"],"aviso_id":aviso["id"]}],
-                "modo":"aviso_oficial_inmet" if aviso.get("fonte")=="INMET" else "aviso_oficial_defesa_civil",
+                "modo":"aviso_oficial_inmet" if aviso.get("fonte","INMET")=="INMET" else "aviso_oficial_defesa_civil",
                 "publicar":True,"temperaturas_reais":{},"avisos_oficiais_correspondentes":[aviso],
                 "oficiais":oficial,"cidades_consultadas":0}
     respostas=[]
