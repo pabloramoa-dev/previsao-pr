@@ -149,4 +149,32 @@ class Alertas14h(unittest.TestCase):
         self.assertEqual(len(grupos),2)
         self.assertEqual(nomes,["Londrina","Cascavel","Curitiba"])
 
+
+    def test_listagem_sem_municipios_ainda_consulta_cap(self):
+        from unittest.mock import patch, Mock
+        from tools.alerta_14h import fontes, INMET, IBGE_PR
+        agora=datetime(2026,12,1,12,tzinfo=TZ)
+        def buscar(url, *args):
+            if url==INMET: return Mock(json=lambda: {"hoje":[{"id":123}],"futuro":[]})
+            if url==IBGE_PR: raise RuntimeError("IBGE indisponível")
+            return Mock(content=b"cap")
+        with patch("tools.alerta_14h.fetch",side_effect=buscar), patch("tools.alerta_14h.ler_cap",return_value=[{"id":"123","tipo":"chuva","inicio":"hoje"}]) as cap:
+            rel=fontes(agora)
+        cap.assert_called_once()
+        self.assertEqual(len(rel["fontes"]["inmet"]["dados"]),1)
+
+    def test_idap_formato_desconhecido_nao_e_ausencia(self):
+        from tools.alerta_14h import ler_idap
+        with self.assertRaises(ValueError):
+            ler_idap(b"<html/>",datetime(2026,12,1,12,tzinfo=TZ),{})
+
+    def test_fonte_falhou_sem_aviso_nao_consulta_modelos(self):
+        from unittest.mock import patch
+        from tools.alerta_14h import verificar
+        fonte={"fontes":{"inmet":{"status":"ok","dados":[]},"defesa_civil":{"status":"indisponivel","dados":[]}}}
+        with patch("tools.alerta_14h.fontes",return_value=fonte), patch("tools.alerta_14h.fetch") as buscar:
+            with self.assertRaises(RuntimeError):
+                verificar(datetime(2026,12,1,12,tzinfo=TZ))
+        buscar.assert_not_called()
+
 if __name__=="__main__": unittest.main()
