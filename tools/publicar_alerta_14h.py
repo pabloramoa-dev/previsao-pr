@@ -1,7 +1,7 @@
 """Publicador de plantão com recibos independentes de Reel e Story.
 Para canais privados usa upload resumível, sem exposição do vídeo no GitHub.
 """
-import argparse, json, os, re, time
+import argparse, json, os, re, time, subprocess, hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -9,6 +9,30 @@ from tools.alerta_14h import validar
 
 EXPECTED="previsaopr"
 STATE=Path("data/alertas_14h_publicados.json")
+
+def hosted_video(path):
+    """Public repositories can provide a stable URL for Meta to fetch."""
+    repo=os.environ["GITHUB_REPOSITORY"]
+    metadata=json.loads(subprocess.check_output(["gh","api",f"repos/{repo}"]))
+    if metadata.get("private") is not False:
+        return None
+    digest=hashlib.sha256(Path(path).read_bytes()).hexdigest()[:20]
+    tag="alerta-video-"+digest
+    exists=subprocess.run(["gh","release","view",tag,"--repo",repo],capture_output=True)
+    if exists.returncode:
+        subprocess.run(["gh","release","create",tag,"--repo",repo,"--title","Vídeo de alerta meteorológico","--notes","Arquivo para publicação do alerta oficial.","--latest=false"],check=True)
+    subprocess.run(["gh","release","upload",tag,str(path),"--repo",repo,"--clobber"],check=True)
+    return f"https://github.com/{repo}/releases/download/{tag}/{Path(path).name}"
+
+def recover_container(rec, tipo, status):
+    """Never replace a published or publication-ambiguous container."""
+    if status == "PUBLISHED":
+        rec[tipo]={"container_publicado":rec[tipo+"_container"]}
+    elif status in ("ERROR", "EXPIRED") or (
+        status == "IN_PROGRESS" and not rec.get(tipo+"_upload_ok")
+        and not rec.get(tipo+"_publish_attempted") and not rec.get(tipo+"_url")):
+        for suffix in ("_container","_upload_ok","_uri","_url","_publish_attempted"):
+            rec.pop(tipo+suffix,None)
 
 def main():
     parser=argparse.ArgumentParser()
@@ -51,7 +75,9 @@ def main():
         try: d=resp.json()
         except ValueError: raise RuntimeError("Meta não retornou JSON")
         if not resp.ok or "error" in d:
-            raise RuntimeError("Meta: "+str(d.get("error",{}).get("message",resp.status_code))[:180])
+            detail=d.get("error",d)
+            safe=json.dumps(detail,ensure_ascii=False).replace(token,"[REDACTED]")
+            raise RuntimeError(f"Meta HTTP {resp.status_code}: "+safe[:1000])
         return d
     def post(path,params):
         return obj(requests.post(f"{base}/{path}",data=params,headers=header,timeout=90))
@@ -70,28 +96,44 @@ def main():
         tmp=STATE.with_suffix(".tmp")
         tmp.write_text(json.dumps(estado,ensure_ascii=False,indent=2))
         tmp.replace(STATE)
+    video_url=args.video_url
+    if args.video_file:
+        video_url=hosted_video(args.video_file)
     for tipo in ("REELS","STORIES"):
         if rec.get(tipo):
             print(tipo,"já registrado:",rec[tipo]);continue
         key=tipo+"_container"
+        if rec.get(key):
+            recover_container(rec,tipo,get(rec[key],"status_code").get("status_code"))
+            salvar()
+            if rec.get(tipo): continue
         if not rec.get(key):
             pedido={"media_type":tipo}
             if tipo=="REELS":
                 pedido.update(caption=caption,share_to_feed="true",thumb_offset=valor_capa)
-            if args.video_url: pedido["video_url"]=args.video_url
+            if video_url: pedido["video_url"]=video_url
             else: pedido["upload_type"]="resumable"
-            container=str(post(uid+"/media",pedido)["id"])
+            created=post(uid+"/media",pedido)
+            container=str(created["id"])
             if not container.isdecimal():raise ValueError("Container inválido")
             rec[key]=container
+            if video_url: rec[tipo+"_url"]=video_url
+            else: rec[tipo+"_uri"]=created.get("uri","")
             salvar()
-            if args.video_file:
+            if args.video_file and not video_url:
+                uri=rec[tipo+"_uri"]
+                u=urlparse(uri)
+                if u.scheme != "https" or u.hostname != "rupload.facebook.com":
+                    raise ValueError("Meta não retornou URI de upload confiável")
                 with Path(args.video_file).open("rb") as arquivo:
-                    up=requests.post(f"https://rupload.facebook.com/ig-api-upload/{version}/{container}",
+                    up=requests.post(uri,
                         headers={"Authorization":"OAuth "+token,"offset":"0",
                                  "file_size":str(Path(args.video_file).stat().st_size)},
                         data=arquivo,timeout=(10,180))
                 if obj(up).get("success") is not True:
                     raise RuntimeError("Meta não confirmou upload resumível")
+                rec[tipo+"_upload_ok"]=True
+                salvar()
         container=rec[key]
         for _ in range(70):
             code=get(container,"status_code").get("status_code")
@@ -106,6 +148,9 @@ def main():
             time.sleep(5)
         else: raise TimeoutError(tipo+": vídeo não processado na Meta")
         if rec.get(tipo): continue
+        validar(rel)
+        rec[tipo+"_publish_attempted"]=True
+        salvar()
         item=post(uid+"/media_publish",{"creation_id":container})
         if not item.get("id"): raise RuntimeError("Meta não confirmou publicação")
         rec[tipo]=str(item["id"])
