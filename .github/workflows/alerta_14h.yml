@@ -19,6 +19,7 @@ on:
       - 'tools/render_alerta_14h.py'
       - 'tools/publicar_alerta_14h.py'
       - 'tests/test_alerta_14h.py'
+      - 'tests/test_alert_upload_recovery.py'
       - '.github/workflows/alerta_14h.yml'
 permissions:
   contents: write
@@ -46,6 +47,7 @@ jobs:
         run: |
           python -m compileall -q tools
           python -m unittest discover -s tests -p test_alerta_14h.py -v
+          python -m unittest discover -s tests -p test_alert_upload_recovery.py -v
       - name: Consulta oficial INMET, Defesa Civil e ICON/GFS
         id: consulta
         run: |
@@ -147,7 +149,12 @@ jobs:
             echo "::error::Disparo extraordinário não autorizado"
             exit 1
           fi
-          python -m tools.publicar_alerta_14h --video-file output/alertas/ALERTA.mp4
+          # Reconciliar o contêiner e os recibos antes de uma nova tentativa.
+          python -m tools.publicar_alerta_14h --video-file output/alertas/ALERTA.mp4 || (
+            echo '::warning::Primeira tentativa falhou; recuperando a mesma chave de publicação.'
+            sleep 30
+            python -m tools.publicar_alerta_14h --video-file output/alertas/ALERTA.mp4
+          )
       - name: Persistir recibos de cada mídia
         if: always() && steps.render.outcome == 'success' && (steps.consulta.outputs.publicar == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]'))))
         run: |
