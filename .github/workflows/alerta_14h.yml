@@ -2,6 +2,8 @@ name: Alertas severos e plantão extraordinário — 7h, 11h e 19h BRT
 on:
   schedule:
     - cron: '0 10,14,22 * * *'
+    # Checagem antecipada para a edição das 10h BRT, fora do pico da hora.
+    - cron: '37 12 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -67,11 +69,11 @@ jobs:
               fingerprint=hashlib.sha256(json.dumps(conjunto,ensure_ascii=False).encode()).hexdigest()[:24]
               chave=dia+'-extra-'+fingerprint
               # Protege também os alertas publicados antes da migração.
-              if estado.get(dia,{}).get('REELS') and all(datetime.fromisoformat(a.get('emitido_em',a['inicio'])).astimezone(tz) <= agora.replace(hour=11,minute=0,second=0,microsecond=0) for a in avisos) and os.environ.get('GITHUB_EVENT_NAME') != 'push':
+              if estado.get(dia,{}).get('REELS') and all(datetime.fromisoformat(a.get('emitido_em',a['inicio'])).astimezone(tz) <= agora.replace(hour=11,minute=0,second=0,microsecond=0) for a in avisos):
                   publicar=False
               if any(k.endswith('-extra-'+fingerprint) and v.get('REELS') and v.get('STORIES') for k,v in estado.items()):
                   publicar=False
-          elif agora.hour != 11 or estado.get(dia,{}).get('REELS'):
+          elif not (9*60+30 <= agora.hour*60+agora.minute < 12*60) or estado.get(dia,{}).get('REELS'):
               publicar=False
           if os.environ.get('GITHUB_EVENT_NAME')=='push' and os.environ.get('ALERTA_PUSH_AUTORIZADO')!='true':
               publicar=False
