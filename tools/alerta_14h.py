@@ -6,6 +6,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
+from urllib.parse import urlparse
+from concurrent.futures import ThreadPoolExecutor
 
 CONFIG = {"uf":"PR","label":"Paraná","handle":"@previsaopr","municipio":"Curitiba","defesa_civil":"https://www.defesacivil.pr.gov.br/","cidades":[["Curitiba",-25.4284,-49.2733],["Londrina",-23.3045,-51.1696],["Maringá",-23.4205,-51.9333],["Cascavel",-24.9555,-53.4552],["Ponta Grossa",-25.0946,-50.1633],["Foz do Iguaçu",-25.5163,-54.5854],["Paranaguá",-25.5201,-48.5095],["Guarapuava",-25.39,-51.46],["Umuarama",-23.7641,-53.325],["Toledo",-24.7246,-53.7416]]}
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -35,6 +37,9 @@ def fetch(url, params=None):
                 raise
             time.sleep(2 ** tentativa)
             continue
+        if r.status_code in (429, 500, 502, 503, 504) and tentativa < 2:
+            time.sleep(2 ** tentativa)
+            continue
         r.raise_for_status()
         if r.url.split("/")[2] != url.split("/")[2]:
             raise RuntimeError("Redirecionamento para domínio inesperado")
@@ -44,6 +49,8 @@ def fetch(url, params=None):
 def ler_cap(content, agora):
     root=ET.fromstring(content)
     def f(k): return root.findtext("c:"+k,"",NS)
+    if root.tag != "{"+NS["c"]+"}alert":
+        raise ValueError("Resposta INMET não contém CAP reconhecido")
     if f("status")!="Actual" or f("msgType") not in ("Alert","Update") or f("scope")!="Public":
         return []
     if not f("sender").lower().endswith("@inmet.gov.br"):
@@ -64,9 +71,11 @@ def ler_cap(content, agora):
         # Preservar todos os municípios oficiais da UF, não apenas a amostra de previsão.
         municipios_oficiais = next((valor for chave, valor in params.items()
                                      if normal(chave) == "MUNICIPIOS"), "")
+        area_texto = ";".join(info.findall("c:area",NS)[i].findtext("c:areaDesc","",NS)
+                              for i in range(len(info.findall("c:area",NS))))
         locais = re.findall(
-            r"(?:^|,)\s*([^,]+?)\s+-\s+"+CONFIG["uf"]+r"\s+\(\d{7}\)",
-            municipios_oficiais)
+            r"(?:^|[,;])\s*([^,;]+?)\s*[-/]\s*"+CONFIG["uf"]+r"\b(?:\s*\(\d{7}\))?",
+            municipios_oficiais+";"+area_texto, re.I)
         tipo=TIPOS.get(normal(v("event")))
         if not tipo: continue
         municipios = sorted({n.strip() for n in locais if n.strip()}, key=normal)
@@ -90,6 +99,10 @@ def ler_idap(content, agora, municipios):
     avisos=[]
     cancelados=set()
     alerts=[root] if root.tag=="{"+NS["c"]+"}alert" else root.findall(".//c:alert",NS)
+    if not alerts:
+        if root.tag == "rss" and root.find("channel") is not None and not root.findall(".//item"):
+            return []
+        raise ValueError("IDAP sem CAP reconhecido; consulta inconclusiva")
     for alert in alerts:
         if alert.findtext("c:msgType","",NS) in ("Cancel","Update"):
             for ref in alert.findtext("c:references","",NS).split():
@@ -135,16 +148,16 @@ def fontes(agora):
         j=fetch(INMET).json()
         if not isinstance(j.get("hoje"),list) or not isinstance(j.get("futuro"),list):
             raise ValueError("Resposta INMET incompleta")
-        ids=set()
-        for a in j["hoje"]+j["futuro"]:
-            area=a.get("municipios","")
-            if re.search(r"\s-\s"+CONFIG["uf"]+r"\s+\(\d{7}\)",area):
-                ids.add(str(a["id"]))
+        # A listagem pode omitir municípios: filtrar apenas no CAP completo.
+        ids={str(a["id"]) for a in j["hoje"]+j["futuro"]}
+        if any(not identifier.isdigit() for identifier in ids):
+            raise ValueError("ID INMET invalido")
+        def consultar(identifier):
+            return ler_cap(fetch("https://apiprevmet3.inmet.gov.br/avisos/rss/"+identifier).content,agora)
         avisos=[]
-        for identifier in sorted(ids):
-            if not identifier.isdigit(): raise ValueError("ID INMET invalido")
-            avisos.extend(ler_cap(fetch(
-                "https://apiprevmet3.inmet.gov.br/avisos/rss/"+identifier).content,agora))
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            for resultado in executor.map(consultar, sorted(ids)):
+                avisos.extend(resultado)
         # Elimina avisos CAP repetidos na mesma consulta.
         uniq={(a["id"],a["tipo"],a["inicio"]):a for a in avisos}
         out["inmet"]={"status":"ok","url":INMET,"dados":list(uniq.values())}
@@ -153,7 +166,18 @@ def fontes(agora):
     try:
         municipios={str(x["id"]):x["nome"] for x in fetch(IBGE_PR).json()}
         if len(municipios)!=399: raise ValueError("Lista IBGE incompleta")
-        dados=ler_idap(fetch(IDAP).content,agora,municipios)
+        content=fetch(IDAP).content
+        root=ET.fromstring(content)
+        if root.tag == "rss" and root.findall(".//item") and not root.findall(".//c:alert",NS):
+            dados=[]
+            for item in root.findall(".//item"):
+                link=(item.findtext("link") or "").strip()
+                parsed=urlparse(link)
+                if parsed.scheme != "https" or parsed.hostname not in ("idapfile.mdr.gov.br","idap.mdr.gov.br"):
+                    raise ValueError("Link CAP IDAP não reconhecido")
+                dados.extend(ler_idap(fetch(link).content,agora,municipios))
+        else:
+            dados=ler_idap(content,agora,municipios)
         out["defesa_civil"]={"status":"ok","url":IDAP,"dados":dados}
     except Exception as exc:
         out["defesa_civil"]={"status":"indisponivel","url":IDAP,"erro":str(exc)[:200],"dados":[]}
@@ -231,6 +255,9 @@ def verificar(agora=None):
                 "modo":"aviso_oficial_inmet" if aviso.get("fonte","INMET")=="INMET" else "aviso_oficial_defesa_civil",
                 "publicar":True,"temperaturas_reais":{},"avisos_oficiais_correspondentes":avisos,
                 "oficiais":oficial,"cidades_consultadas":0}
+    if any(f.get("status") != "ok" for f in oficial["fontes"].values()):
+        raise RuntimeError("Consulta oficial incompleta; não declarar ausência de avisos: "+
+                           json.dumps(oficial,ensure_ascii=False))
     respostas=[]
     for model in MODELOS:
         params={"latitude":",".join(str(c[1]) for c in CONFIG["cidades"]),
