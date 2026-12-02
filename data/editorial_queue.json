@@ -12960,10 +12960,20 @@
     "created_at": "2026-12-02T05:40:06.404423-03:00",
     "expires_at": "2026-12-02T07:40:06-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-02T06:00:03-03:00"
+    "claimed_at": "2026-12-02T06:00:03-03:00",
+    "published_at": "2026-12-02T06:00:41-03:00",
+    "media_id": "18132167161876015",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Cascavel, máxima de 25 graus.",
+      "tema": "calor",
+      "cta": null,
+      "duracao_s": 20.79,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "amanha_no_estado",
