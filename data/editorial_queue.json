@@ -13934,10 +13934,20 @@
     "created_at": "2026-12-02T17:47:38.705794-03:00",
     "expires_at": "2026-12-02T19:47:38-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-02T18:00:01-03:00"
+    "claimed_at": "2026-12-02T18:00:01-03:00",
+    "published_at": "2026-12-02T18:00:34-03:00",
+    "media_id": "18083209526553522",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Quanto faz em Telêmaco Borba amanhã? Até 26 graus.",
+      "tema": "temperatura",
+      "cta": "Manda pra quem vai sair amanhã.",
+      "duracao_s": 19.65,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
