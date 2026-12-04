@@ -28,10 +28,12 @@ from .instagram import (already_published_caption, caption_hash, create_reel,
 
 
 def persist_queue(queue: str, message: str) -> None:
+    # A identidade deve valer também para os commits recriados pelo rebase.
+    subprocess.run(['git', 'config', '--local', 'user.name', 'github-actions[bot]'], check=True)
+    subprocess.run(['git', 'config', '--local', 'user.email',
+                    '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
     subprocess.run(['git', 'add', '--', queue], check=True)
-    subprocess.run(['git', '-c', 'user.name=github-actions[bot]', '-c',
-                    'user.email=41898282+github-actions[bot]@users.noreply.github.com',
-                    'commit', '-m', message, '--', queue], check=True)
+    subprocess.run(['git', 'commit', '-m', message, '--', queue], check=True)
     # Outro commit na main (CI, radar, correção manual) entre o checkout e a
     # reserva fazia o push ser rejeitado e derrubava a publicação (run
     # 46090785830). Rebase e nova tentativa; conflito na própria fila continua
@@ -40,7 +42,13 @@ def persist_queue(queue: str, message: str) -> None:
         if subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/main']).returncode == 0:
             return
         time.sleep(2 + 3 * tentativa)
-        subprocess.run(['git', 'pull', '--rebase', 'origin', 'main'], check=True)
+        try:
+            subprocess.run(['git', 'pull', '--rebase', 'origin', 'main'], check=True)
+        except subprocess.CalledProcessError:
+            # Não deixar rebase pendente para o passo final da fila. Nunca
+            # resolver conflito de fila automaticamente nem forçar push.
+            subprocess.run(['git', 'rebase', '--abort'], check=False)
+            raise
     subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/main'], check=True)
 
 
