@@ -439,6 +439,16 @@ def batida_resumo(locations, titulo, quando=''):
     return batida(fala_resumo(cidades, quando), 'resumo', cidades=cidades, titulo=titulo)
 
 
+FECHO_PREVISAO = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
+
+def fechar_previsao(beats):
+    if beats[-1]["tipo"] == "cta" or beats[-1]["fala"].startswith("Manda pra quem "):
+        beats[-1] = batida(FECHO_PREVISAO, "cta", chamada="COMENTE SUA CIDADE", sub="Previsão atualizada")
+    else:
+        beats.append(batida(FECHO_PREVISAO, "cta", chamada="COMENTE SUA CIDADE", sub="Previsão atualizada"))
+    return beats
+
+
 def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topic=None):
     """`topic` vem da pauta escolhida: sem ele, `chove_onde` podia desenhar
     'chuva' enquanto a legenda (que segue a pauta) falava de 'temperatura' —
@@ -452,10 +462,10 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
     locs = [e for e in snapshot['forecast']['today']['locations'] if e['id'] in candidate['location_ids']]
     if format == 'antes_de_sair':
         return {'title': TITLES[format], 'candidate': candidate, 'publication': False,
-                'beats': antes_de_sair(snapshot, candidate['language'] == 'probabilistic')}
+                'beats': fechar_previsao(antes_de_sair(snapshot, candidate['language'] == 'probabilistic'))}
     if format == 'amanha_no_estado':
         return {'title': TITLES[format], 'candidate': candidate, 'publication': False,
-                'beats': amanha_no_estado(snapshot, candidate['language'] == 'probabilistic')}
+                'beats': fechar_previsao(amanha_no_estado(snapshot, candidate['language'] == 'probabilistic'))}
     lines = []
     if format == 'chove_onde':
         topic = candidate['topic']
@@ -484,7 +494,7 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
             if candidate['language'] == 'probabilistic':
                 beats.insert(0, batida('O cenário ainda tem incerteza.'))
             return {'title': TITLES[format], 'candidate': candidate,
-                    'beats': beats, 'publication': False}
+                    'beats': fechar_previsao(beats), 'publication': False}
         metric, unit = {'temperatura':('max_c','graus'), 'vento':('wind_gust_max_kmh','quilômetros por hora'),
                         'chuva':('rain_probability_pct','por cento')} .get(topic, ('rain_mm', 'milímetros'))
         janelas = []   # (leitura, [nomes]) na ordem em que aparecem
@@ -594,4 +604,4 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
         chuva = destaque_maior_chuva_hoje(snapshot['forecast']['today'])
         if chuva is not None:
             beats.insert(len(beats) - 1, chuva)
-    return {'title':TITLES[format], 'candidate':candidate,'beats':beats,'publication':False}
+    return {'title':TITLES[format], 'candidate':candidate,'beats': fechar_previsao(beats),'publication':False}
