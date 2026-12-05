@@ -18466,10 +18466,20 @@
     "created_at": "2026-12-05T17:40:09.872872-03:00",
     "expires_at": "2026-12-05T19:40:09-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-05T18:00:02-03:00"
+    "claimed_at": "2026-12-05T18:00:02-03:00",
+    "published_at": "2026-12-05T18:00:42-03:00",
+    "media_id": "18363405076223914",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Telêmaco Borba: previsão de 21,8 milímetros de chuva amanhã.",
+      "tema": "chuva",
+      "cta": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+      "duracao_s": 28.72,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
