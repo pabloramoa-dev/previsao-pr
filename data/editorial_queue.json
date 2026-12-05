@@ -17504,7 +17504,7 @@
     "created_at": "2026-12-05T05:40:10.753734-03:00",
     "expires_at": "2026-12-05T07:40:10-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -17711,7 +17711,7 @@
     "created_at": "2026-12-05T05:40:10.753734-03:00",
     "expires_at": "2026-12-05T07:40:10-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -17829,7 +17829,7 @@
     "created_at": "2026-12-05T05:40:10.753734-03:00",
     "expires_at": "2026-12-05T07:40:10-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -17964,6 +17964,754 @@
     "dedupe_key": "6e5b071f02bf2437e838ae092d7ab5ca0c6a71ec4c99e307de3202ea49af709b",
     "created_at": "2026-12-05T05:40:10.753734-03:00",
     "expires_at": "2026-12-05T07:40:10-03:00",
+    "vetoes": [],
+    "status": "expired",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "cascavel",
+      "curitiba",
+      "londrina",
+      "maringa",
+      "paranagua",
+      "ponta_grossa",
+      "apucarana",
+      "castro",
+      "colombo",
+      "cornelio_procopio",
+      "foz_do_iguacu",
+      "guaratuba",
+      "matinhos",
+      "paranavai",
+      "sao_jose_dos_pinhais",
+      "telemaco_borba",
+      "toledo",
+      "umuarama"
+    ],
+    "facts": {
+      "cascavel": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "curitiba": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "londrina": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maringa": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paranagua": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ponta_grossa": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "apucarana": {
+        "max_c": 18,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "castro": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colombo": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cornelio_procopio": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_iguacu": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guaratuba": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "matinhos": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paranavai": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_pinhais": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "telemaco_borba": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "toledo": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "umuarama": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "forecast": {
+        "2026-12-05": [
+          {
+            "id": "cascavel",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "curitiba",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "londrina",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "maringa",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "paranagua",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ponta_grossa",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "apucarana",
+            "max_c": 18,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "castro",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "colombo",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cornelio_procopio",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "foz_do_iguacu",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "guaratuba",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "matinhos",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "paranavai",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_dos_pinhais",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "telemaco_borba",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "toledo",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "umuarama",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-06": [
+          {
+            "id": "cascavel",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "curitiba",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "londrina",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "maringa",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "paranagua",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ponta_grossa",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "apucarana",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "castro",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "colombo",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cornelio_procopio",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "foz_do_iguacu",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "guaratuba",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "matinhos",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "paranavai",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_dos_pinhais",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "telemaco_borba",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "toledo",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "umuarama",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "57a9c2af67b334e64734",
+    "dedupe_key": "9270ba5369f6a81929b599e1394b0a546f8b56b70ebb24d99f25bf5a6287812f",
+    "created_at": "2026-12-05T17:40:09.872872-03:00",
+    "expires_at": "2026-12-05T19:40:09-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "cascavel",
+      "curitiba",
+      "londrina",
+      "maringa",
+      "paranagua",
+      "ponta_grossa",
+      "apucarana",
+      "castro",
+      "colombo",
+      "cornelio_procopio",
+      "foz_do_iguacu",
+      "guaratuba",
+      "matinhos",
+      "paranavai",
+      "sao_jose_dos_pinhais",
+      "telemaco_borba",
+      "toledo",
+      "umuarama"
+    ],
+    "facts": {
+      "cascavel": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "curitiba": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "londrina": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maringa": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paranagua": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ponta_grossa": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "apucarana": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "castro": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colombo": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cornelio_procopio": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_iguacu": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guaratuba": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "matinhos": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paranavai": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_pinhais": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "telemaco_borba": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "toledo": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "umuarama": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-06"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "767e3fda411a0c47ed71",
+    "dedupe_key": "3ea54ea4f30e16efba4c444282e647aac78d8a79850b2ff843d1c287fcc160b2",
+    "created_at": "2026-12-05T17:40:09.872872-03:00",
+    "expires_at": "2026-12-05T19:40:09-03:00",
+    "vetoes": [],
+    "status": "publishing",
+    "confidence": 78.4,
+    "language": "forecast",
+    "claimed_at": "2026-12-05T18:00:02-03:00"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "apucarana",
+      "foz_do_iguacu"
+    ],
+    "facts": {
+      "apucarana": {
+        "max_c": 18,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_iguacu": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {
+      "contrast": {
+        "spread": 9.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "apucarana",
+          "name": "Apucarana",
+          "value": 18.0
+        },
+        "high": {
+          "id": "foz_do_iguacu",
+          "name": "Foz do Iguaçu",
+          "value": 27.0
+        },
+        "available_locations": 18
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "51e6eaf59418231e7919",
+    "dedupe_key": "d570e6df23bc2693fc9199120a8010d4f4fdc008cdff8acf4b743c4282304522",
+    "created_at": "2026-12-05T17:40:09.872872-03:00",
+    "expires_at": "2026-12-05T19:40:09-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "londrina",
+      "maringa",
+      "apucarana",
+      "cornelio_procopio"
+    ],
+    "facts": {
+      "londrina": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maringa": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "apucarana": {
+        "max_c": 18,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cornelio_procopio": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "25a5d7885d7e3252d9a0",
+    "dedupe_key": "7b5ade84c00ffaebdf70034385318271142d62e6f47c63e99ab59d920848bca0",
+    "created_at": "2026-12-05T17:40:09.872872-03:00",
+    "expires_at": "2026-12-05T19:40:09-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "cascavel",
+      "curitiba",
+      "londrina",
+      "maringa",
+      "paranagua",
+      "ponta_grossa",
+      "apucarana",
+      "castro",
+      "colombo",
+      "cornelio_procopio",
+      "foz_do_iguacu",
+      "guaratuba",
+      "matinhos",
+      "paranavai",
+      "sao_jose_dos_pinhais",
+      "telemaco_borba",
+      "toledo",
+      "umuarama"
+    ],
+    "facts": {
+      "cascavel": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "curitiba": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "londrina": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maringa": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paranagua": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ponta_grossa": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "apucarana": {
+        "max_c": 18,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "castro": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colombo": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cornelio_procopio": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_iguacu": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guaratuba": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "matinhos": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paranavai": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_pinhais": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "telemaco_borba": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "toledo": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "umuarama": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "fec3f9b68b97b03e69e7",
+    "dedupe_key": "34975ffd9f4881fc04f2e4a66bcd9fc6e0b26eb53d83d65af30be61a40d28707",
+    "created_at": "2026-12-05T17:40:09.872872-03:00",
+    "expires_at": "2026-12-05T19:40:09-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 78.4,
