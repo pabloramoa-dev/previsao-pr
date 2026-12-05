@@ -135,5 +135,15 @@
     "STORIES_url": "https://github.com/pabloramoa-dev/previsao-pr/releases/download/alerta-video-19dbe788f69a5bcb8339/ALERTA.mp4",
     "STORIES_publish_attempted": true,
     "STORIES": "17935702161161891"
+  },
+  "2026-12-05-extra-5289522a8c2c540f9cd749ca": {
+    "REELS_container": "18110695535360466",
+    "REELS_url": "https://github.com/pabloramoa-dev/previsao-pr/releases/download/alerta-video-16398ef1b1cacbfb0205/ALERTA.mp4",
+    "REELS_publish_attempted": true,
+    "REELS": "17987138783905882",
+    "STORIES_container": "18110695550360466",
+    "STORIES_url": "https://github.com/pabloramoa-dev/previsao-pr/releases/download/alerta-video-16398ef1b1cacbfb0205/ALERTA.mp4",
+    "STORIES_publish_attempted": true,
+    "STORIES": "18133447405897108"
   }
 }
