@@ -20786,10 +20786,20 @@
     "created_at": "2026-12-06T17:40:10.881068-03:00",
     "expires_at": "2026-12-06T19:40:10-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-06T18:00:07-03:00"
+    "claimed_at": "2026-12-06T18:00:07-03:00",
+    "published_at": "2026-12-06T18:00:51-03:00",
+    "media_id": "18102572438428419",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Apucarana: previsão de 12,6 milímetros de chuva amanhã.",
+      "tema": "chuva",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 31.03,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
