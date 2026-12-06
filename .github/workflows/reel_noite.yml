@@ -303,6 +303,18 @@ jobs:
           REEL_S3_BUCKET: ${{ vars.REEL_S3_BUCKET }}
         run: bash scripts/reel_s3.sh upload
 
+      - name: Hospedar MP4 em Release público quando não houver S3
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' && vars.REEL_S3_BUCKET == '' }}
+        id: media_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh repo view "$GITHUB_REPOSITORY" --json visibility -q .visibility)" = PUBLIC
+          TAG="reel-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" output/REEL.mp4 --title "$TAG" --notes "Reel diário — mídia temporária"
+          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/REEL.mp4" >> "$GITHUB_OUTPUT"
+
       - name: Publicar o Reel do dia
         if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
         env:
@@ -310,7 +322,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
-          REEL_VIDEO_URL: ${{ steps.media.outputs.url }}
+          REEL_VIDEO_URL: ${{ steps.media.outputs.url || steps.media_release.outputs.url }}
           GH_TOKEN: ${{ github.token }}
           CHECK_PUBLICATION_DEADLINE: ${{ github.event_name != 'workflow_dispatch' }}
         run: |
@@ -333,7 +345,7 @@ jobs:
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
           GH_TOKEN: ${{ github.token }}
-          STORY_VIDEO_URL: ${{ steps.media.outputs.url }}
+          STORY_VIDEO_URL: ${{ steps.media.outputs.url || steps.media_release.outputs.url }}
         run: |
           python - <<'PY'
           import base64, json, os, subprocess, time
@@ -463,3 +475,19 @@ jobs:
         run: |
           echo "::error::Story não confirmado; Reel preservado. Consultar recibo antes de tentar novamente."
           exit 1
+
+      - name: Limpar Releases temporários antigos
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from datetime import datetime, timedelta, timezone
+          cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+          rows = json.loads(subprocess.check_output(["gh","release","list","--limit","100","--json","tagName,createdAt"], text=True))
+          for row in rows:
+              tag = row["tagName"]
+              if tag.startswith("reel-") and datetime.fromisoformat(row["createdAt"].replace("Z","+00:00")) < cutoff:
+                  subprocess.run(["gh","release","delete",tag,"--yes","--cleanup-tag"],check=True)
+          PY
