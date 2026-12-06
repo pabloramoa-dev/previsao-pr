@@ -1,11 +1,7 @@
-name: Alertas severos e plantão extraordinário — 7h, 11h e 19h BRT
+name: Alerta diário — 10h BRT
 on:
   schedule:
-    - cron: '0 10,14,22 * * *'
-    # Checagem antecipada para a edição das 10h BRT, fora do pico da hora.
-    - cron: '37 12 * * *'
-    # Reconsulta contínua, inclusive após falhas transitórias.
-    - cron: '17,37,57 * * * *'
+    - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
   workflow_dispatch:
     inputs:
       dry_run:
