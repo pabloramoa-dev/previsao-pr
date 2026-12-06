@@ -19144,10 +19144,20 @@
     "created_at": "2026-12-06T09:45:49.922269-03:00",
     "expires_at": "2026-12-06T11:45:49-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-06T09:48:31-03:00"
+    "claimed_at": "2026-12-06T09:48:31-03:00",
+    "published_at": "2026-12-06T09:50:17-03:00",
+    "media_id": "17884232175549091",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Ponta Grossa, máxima de 19 graus.",
+      "tema": "calor",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 25.51,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "amanha_no_estado",
