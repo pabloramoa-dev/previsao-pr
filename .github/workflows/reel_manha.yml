@@ -149,10 +149,38 @@ jobs:
                   f'- media_id: `{ja[-1].get("media_id")}`\n\n'
                   'Esta tentativa de cron encerrou sem falar com a Meta.\n',
                   encoding='utf-8')
-          # Não marcar o workflow como sucesso quando NÃO houve publicação.
+          # Disparo atrasado (o cron do GitHub chega com horas de atraso): a
+          # previsão deste turno venceu e NUNCA é publicada. Confere o turno
+          # VIGENTE: já saiu -> encerra verde; nenhum turno aberto -> aviso;
+          # pendente -> vermelho, e o resgate (workflow_run) gera previsão NOVA.
           if atrasado and not ja:
-              print('::error::Disparo automático fora da janela sem Reel publicado. Verificar o agendador externo.')
-              raise SystemExit(1)
+              def _jan(nome, padrao):
+                  a, b = os.environ.get(nome, padrao).split('-')
+                  return tuple(datetime.time(*map(int, x.split(':'))) for x in (a, b))
+              janelas = {'manha': _jan('JANELA_MANHA', '06:00-13:30'),
+                         'noite': _jan('JANELA_NOITE', '17:50-22:45')}
+              vigente = next((t for t, (a, b) in janelas.items()
+                              if a <= agora.time() <= b), None)
+              def _turno(i):
+                  if i.get('turno') in ('manha', 'noite'):
+                      return i['turno']
+                  return 'noite' if i.get('format') == 'amanha_no_estado' else 'manha'
+              feito = [i for i in itens if i.get('status') == 'published'
+                       and i.get('media_id')
+                       and str(i.get('published_at', ''))[:10] == hoje
+                       and _turno(i) == vigente]
+              with resumo.open('a', encoding='utf-8') as r:
+                  if vigente is None:
+                      r.write('\nNenhum turno aberto agora: nada a recuperar.\n')
+                      print(f'::warning::Disparo atrasado às {agora:%H:%M}, fora de qualquer janela.')
+                  elif feito:
+                      r.write(f'\nTurno vigente ({vigente}) já publicado: '
+                              f'media_id `{feito[-1].get("media_id")}`.\n')
+                      print(f'::notice::Disparo atrasado às {agora:%H:%M}; turno {vigente} já publicado.')
+                  else:
+                      r.write(f'\nTurno vigente ({vigente}) PENDENTE: o resgate gera previsão nova.\n')
+                      print(f'::error::Disparo atrasado às {agora:%H:%M}; turno {vigente} pendente.')
+                      raise SystemExit(1)
           PY
 
   reel:
