@@ -22386,10 +22386,20 @@
     "created_at": "2026-12-07T17:40:11.955937-03:00",
     "expires_at": "2026-12-07T19:40:11-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-07T18:00:06-03:00"
+    "claimed_at": "2026-12-07T18:00:06-03:00",
+    "published_at": "2026-12-07T18:00:50-03:00",
+    "media_id": "18101914304659571",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Organize amanhã: Cascavel, até 28 graus.",
+      "tema": "temperatura",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 29.88,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
