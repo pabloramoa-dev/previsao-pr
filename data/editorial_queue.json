@@ -21638,10 +21638,20 @@
     "created_at": "2026-12-07T05:40:10.789703-03:00",
     "expires_at": "2026-12-07T07:40:10-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-07T06:00:07-03:00"
+    "claimed_at": "2026-12-07T06:00:07-03:00",
+    "published_at": "2026-12-07T06:01:15-03:00",
+    "media_id": "18076642931787629",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Apucarana, máxima de 25 graus.",
+      "tema": "calor",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 25.64,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
