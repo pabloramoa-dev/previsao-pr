@@ -23950,10 +23950,20 @@
     "created_at": "2026-12-08T17:40:14.017442-03:00",
     "expires_at": "2026-12-08T19:40:13-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-08T18:00:07-03:00"
+    "claimed_at": "2026-12-08T18:00:07-03:00",
+    "published_at": "2026-12-08T18:00:51-03:00",
+    "media_id": "17909720151601271",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Umuarama: previsão de 19,6 milímetros de chuva amanhã.",
+      "tema": "chuva",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 32.33,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "antes_de_sair",
