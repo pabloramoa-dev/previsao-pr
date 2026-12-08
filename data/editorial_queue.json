@@ -23244,10 +23244,20 @@
     "created_at": "2026-12-08T05:40:09.326707-03:00",
     "expires_at": "2026-12-08T07:40:09-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-08T06:00:08-03:00"
+    "claimed_at": "2026-12-08T06:00:08-03:00",
+    "published_at": "2026-12-08T06:01:13-03:00",
+    "media_id": "18654470119024298",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Castro: previsão de 10,7 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 24.97,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
