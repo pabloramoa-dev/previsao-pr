@@ -25574,10 +25574,20 @@
     "created_at": "2026-12-09T17:40:08.809733-03:00",
     "expires_at": "2026-12-09T19:40:08-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-09T18:00:06-03:00"
+    "claimed_at": "2026-12-09T18:00:06-03:00",
+    "published_at": "2026-12-09T18:01:41-03:00",
+    "media_id": "17959966296033248",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Paranavaí: previsão de 22,7 milímetros de chuva amanhã.",
+      "tema": "chuva",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga Previsão PR e manda para quem mora no Paraná.",
+      "duracao_s": 30.86,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
