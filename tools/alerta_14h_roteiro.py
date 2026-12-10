@@ -135,7 +135,7 @@ def batidas(rel):
       {"tipo": "alerta", "fala": textos[1], "legenda": textos[1],
        "dados": painel_detalhe},
       {"tipo": "frase", "fala": textos[2], "legenda": textos[2], "dados": {}},
-      {"tipo": "cta", "fala": textos[3] + " Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.", "legenda": textos[3] + " Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+      {"tipo": "cta", "fala": "Comente sua cidade que a gente responde.", "legenda": "Comente sua cidade que a gente responde.",
        "dados": {"chamada": "COMPARTILHE", "sub": rel["canal"]}},
     ]
 
@@ -200,7 +200,7 @@ def consolidar(rel):
         beat(fala,riscos.split(",")[0].upper(),area(ns),janela,f"{fonte} • {nivel}".upper())
         legenda.append(f"{fonte} | {riscos} | {nivel} | {area(ns)} | {janela}")
     cenas.append({"tipo":"frase","fala":"Não atravesse áreas alagadas. Em emergência, ligue 199 ou 193.","legenda":"Não atravesse áreas alagadas. Em emergência, ligue 199 ou 193.","dados":{}})
-    cenas.append({"tipo":"cta","fala":"Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.","legenda":"Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.","dados":{"chamada":"COMPARTILHE","sub":rel["canal"]}})
+    cenas.append({"tipo":"cta","fala":"Comente sua cidade que a gente responde.","legenda":"Comente sua cidade que a gente responde.","dados":{"chamada":"COMPARTILHE","sub":rel["canal"]}})
     urls=list(dict.fromkeys(a.get("url") or "https://avisos.inmet.gov.br/" for a in rel["avisos_oficiais_correspondentes"]))
     legenda.append("Listas oficiais: "+" ".join(urls))
     legenda.append("Defesa Civil: 199 | Bombeiros: 193")
