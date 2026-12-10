@@ -27186,10 +27186,20 @@
     "created_at": "2026-12-10T17:40:23.137137-03:00",
     "expires_at": "2026-12-10T19:40:10-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-10T18:00:10-03:00"
+    "claimed_at": "2026-12-10T18:00:10-03:00",
+    "published_at": "2026-12-10T18:01:03-03:00",
+    "media_id": "18135981937747307",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Paraná: sensação de até 33 graus e chuva em vários momentos do dia. A temperatura fica parecida com a de hoje.",
+      "tema": "chuva",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 36.73,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
