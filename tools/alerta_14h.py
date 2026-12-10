@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import requests
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
+from politica_alertas import filtrar_oficiais as _pol_oficiais, filtrar_modelos as _pol_modelos
 
 CONFIG = {"uf":"PR","label":"Paraná","handle":"@previsaopr","municipio":"Curitiba","defesa_civil":"https://www.defesacivil.pr.gov.br/","cidades":[["Curitiba",-25.4284,-49.2733],["Londrina",-23.3045,-51.1696],["Maringá",-23.4205,-51.9333],["Cascavel",-24.9555,-53.4552],["Ponta Grossa",-25.0946,-50.1633],["Foz do Iguaçu",-25.5163,-54.5854],["Paranaguá",-25.5201,-48.5095],["Guarapuava",-25.39,-51.46],["Umuarama",-23.7641,-53.325],["Toledo",-24.7246,-53.7416]]}
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -247,6 +248,7 @@ def verificar(agora=None):
     agora=agora or datetime.now(TZ)
     oficial=fontes(agora)
     avisos = avisos_oficiais_validos([a for f in oficial["fontes"].values() if f.get("status")=="ok" for a in f.get("dados",[])], agora)
+    avisos,_motivo_politica=_pol_oficiais(avisos,agora)
     if avisos:
         aviso = avisos[0]
         return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
@@ -288,8 +290,9 @@ def verificar(agora=None):
                 eventos.append(dict(e,local=nome,modelos=list(MODELOS),
                                     valor=min(e["valor"],f["valor"]),evidencias=[e,f]))
     eventos.sort(key=lambda x:(-PRIORIDADE[x["tipo"]],-x["valor"],x["inicio"]))
+    eventos=_pol_modelos(eventos,agora)
     modo="dois_modelos"
-    avisos=oficial["fontes"]["inmet"]["dados"] + oficial["fontes"].get("defesa_civil",{}).get("dados",[])
+    avisos,_=_pol_oficiais(oficial["fontes"]["inmet"]["dados"] + oficial["fontes"].get("defesa_civil",{}).get("dados",[]),agora)
     correspondentes=[a for a in avisos if any(e["local"] in a["cidades"] and e["tipo"]==a["tipo"]
                   and max(e["inicio"],a["inicio"]) < min(e["fim"],a["fim"])
                   for e in eventos)]

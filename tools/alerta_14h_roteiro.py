@@ -40,22 +40,21 @@ def montar(rel):
         detalhe = f"Áreas sob aviso: {exemplos}" + (f", entre outros {len(cidades)-4} municípios." if len(cidades)>4 else ".") + " " + detalhe
         atrib=f"Fonte: aviso oficial de {aviso['fonte']}."
     else:
-        abertura=(f"Atenção, {rel['local']}! Dois modelos indicam {tipo} "
+        abertura=(f"Atenção, {rel['local']}! A previsão indica {tipo} "
                   f"{quando}, com início previsto por volta das {inicio:%Hh}. "
                   f"Destaque para {local}.")
         if e["tipo"]=="vento":
-            detalhe=f"Os dois modelos apontam rajadas de pelo menos {e['valor']:g} quilômetros por hora."
+            detalhe=f"Podem ocorrer rajadas de pelo menos {e['valor']:g} quilômetros por hora."
         elif e["tipo"]=="chuva":
-            detalhe=f"Os dois modelos apontam acumulado de pelo menos {e['valor']:g} {e['unidade']}."
+            detalhe=f"Pode chover pelo menos {e['valor']:g} {e['unidade'].replace('mm em 1h','milímetros em uma hora').replace('mm em 3h','milímetros em três horas').replace('mm em 24h','milímetros em vinte e quatro horas')}."
         else:
-            detalhe="ICON e GFS concordam com essa possibilidade, mas ela não é certeza de ocorrência."
+            detalhe="É uma possibilidade, não uma certeza."
         atrib="Fontes: ICON e GFS via Open-Meteo."
     oficial=""
     if oficiais and rel["modo"] not in ("aviso_oficial_inmet","aviso_oficial_defesa_civil"):
         a=oficiais[0]
         oficial=f" O INMET também possui aviso de {a['evento'].lower()} para " + ", ".join(a.get("cidades", [])[:4]) + ". "
-    orientacao=("É uma previsão de risco, não certeza. Evite ficar debaixo de árvores "
-                "durante rajadas e acompanhe os canais da Defesa Civil.")
+    orientacao=("É previsão, não certeza. Evite ficar debaixo de árvores durante a chuva forte.")
     encerrar=f"Compartilhe com quem mora em {rel['local']}."
     textos=[abertura,detalhe+oficial,orientacao,encerrar]
     cabecalho=f"PLANTÃO DO TEMPO — {rel['local'].upper()} | {rel['data']}"
