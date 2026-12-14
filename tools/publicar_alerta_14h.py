@@ -10,6 +10,21 @@ from tools.alerta_14h import validar
 EXPECTED="previsaopr"
 STATE=Path("data/alertas_14h_publicados.json")
 
+def _create_with_retry(url, **kwargs):
+    """Retry container creation only; never retry media_publish blindly."""
+    for attempt in range(5):
+        response = requests.post(url, **kwargs)
+        try:
+            error = response.json().get("error", {})
+        except (ValueError, AttributeError):
+            error = {}
+        code = error.get("code")
+        auth = response.status_code in (401, 403) or code in (10, 102, 190, 200, 3)
+        transient = response.status_code in (429, 500, 502, 503, 504) or code in (1, 2, 4, 17, 32, 613)
+        if auth or not transient or attempt == 4:
+            return response
+        time.sleep((5, 15, 30, 60)[attempt])
+
 def hosted_video(path):
     """Public repositories can provide a stable URL for Meta to fetch."""
     repo=os.environ["GITHUB_REPOSITORY"]
@@ -80,7 +95,8 @@ def main():
             raise RuntimeError(f"Meta HTTP {resp.status_code}: "+safe[:1000])
         return d
     def post(path,params):
-        return obj(requests.post(f"{base}/{path}",data=params,headers=header,timeout=90))
+        send = _create_with_retry if path.endswith("/media") else requests.post
+        return obj(send(f"{base}/{path}",data=params,headers=header,timeout=90))
     def get(path,fields):
         return obj(requests.get(f"{base}/{path}",params={"fields":fields},headers=header,timeout=35))
     conta=get(uid,"id,username")
