@@ -41582,10 +41582,20 @@
     "created_at": "2026-12-18T17:40:57.495533-03:00",
     "expires_at": "2026-12-18T19:40:11-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-18T18:00:06-03:00"
+    "claimed_at": "2026-12-18T18:00:06-03:00",
+    "published_at": "2026-12-18T18:01:01-03:00",
+    "media_id": "18038766092917094",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Paraná: sensação de até 38 graus e chuva em vários momentos do dia.",
+      "tema": "chuva",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 29.07,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
