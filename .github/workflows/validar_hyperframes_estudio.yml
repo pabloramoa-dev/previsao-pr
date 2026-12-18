@@ -10,6 +10,8 @@ on:
       - 'src/previsao/render/characters/director.py'
       - 'src/previsao/render/characters/quality_direction.py'
       - 'tests/test_direcao_expressiva.py'
+      - 'tests/test_rig_anatomico.py'
+      - 'video/validate-anatomy.mjs'
       - '.github/workflows/validar_hyperframes_estudio.yml'
 permissions:
   contents: read
