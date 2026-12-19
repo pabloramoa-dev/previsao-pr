@@ -42434,10 +42434,20 @@
     "created_at": "2026-12-19T05:40:18.548993-03:00",
     "expires_at": "2026-12-19T07:40:10-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-19T06:00:06-03:00"
+    "claimed_at": "2026-12-19T06:00:06-03:00",
+    "published_at": "2026-12-19T06:00:49-03:00",
+    "media_id": "18488263372115146",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Curitiba, máxima de 23 graus.",
+      "tema": "calor",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 21.35,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
