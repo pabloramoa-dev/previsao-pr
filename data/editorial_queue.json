@@ -44804,10 +44804,20 @@
     "created_at": "2026-12-20T17:40:15.328784-03:00",
     "expires_at": "2026-12-20T19:40:07-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 78.4,
     "language": "forecast",
-    "claimed_at": "2026-12-20T18:00:06-03:00"
+    "claimed_at": "2026-12-20T18:00:06-03:00",
+    "published_at": "2026-12-20T18:00:50-03:00",
+    "media_id": "18502704628129387",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Paraná: sensação de até 38 graus e chuva à tarde. Em relação a hoje, fica mais quente: as máximas sobem cerca de 3 graus.",
+      "tema": "chuva",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 34.38,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "antes_de_sair",
