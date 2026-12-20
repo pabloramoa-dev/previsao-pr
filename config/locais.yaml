@@ -1,110 +1,1254 @@
-# Pontos do canal: sedes municipais (IBGE). sample_tier 1 = ancora de
-# todo Reel; 2 = reserva da mesma regiao. Gerado por scripts/novo_estado.py.
 meta:
-  version: 1
+  version: 2
   region: estado_pr
   timezone: America/Sao_Paulo
-  updated_at: null
-  source_note: Sedes municipais do cadastro do IBGE (github.com/kelvins/municipios-brasileiros, MIT). Previsao por
-    ponto; nunca afirmar diferenca dentro do municipio.
+  updated_at: '2026-12-20'
+  source_note: 399 municípios conferidos na API de Localidades do IBGE. Agrupamento
+    pelas seis regiões geográficas intermediárias do IBGE; coordenadas das sedes do
+    cadastro municipios-brasileiros (MIT).
+  municipalities_source: https://servicodados.ibge.gov.br/api/v1/localidades/estados/41/municipios
+  coordinates_source: https://github.com/kelvins/municipios-brasileiros/blob/main/csv/municipios.csv
 municipalities:
-  curitiba:
-    name: Curitiba
+  adrianopolis:
+    name: Adrianópolis
     uf: PR
-  sao_jose_dos_pinhais:
-    name: São José dos Pinhais
+  agudos_do_sul:
+    name: Agudos do Sul
+    uf: PR
+  almirante_tamandare:
+    name: Almirante Tamandaré
+    uf: PR
+  antonina:
+    name: Antonina
+    uf: PR
+  antonio_olinto:
+    name: Antônio Olinto
+    uf: PR
+  araucaria:
+    name: Araucária
+    uf: PR
+  balsa_nova:
+    name: Balsa Nova
+    uf: PR
+  bituruna:
+    name: Bituruna
+    uf: PR
+  bocaiuva_do_sul:
+    name: Bocaiúva do Sul
+    uf: PR
+  campina_grande_do_sul:
+    name: Campina Grande do Sul
+    uf: PR
+  campo_do_tenente:
+    name: Campo do Tenente
+    uf: PR
+  campo_largo:
+    name: Campo Largo
+    uf: PR
+  campo_magro:
+    name: Campo Magro
+    uf: PR
+  cerro_azul:
+    name: Cerro Azul
     uf: PR
   colombo:
     name: Colombo
     uf: PR
-  paranagua:
-    name: Paranaguá
+  contenda:
+    name: Contenda
     uf: PR
-  matinhos:
-    name: Matinhos
+  cruz_machado:
+    name: Cruz Machado
+    uf: PR
+  curitiba:
+    name: Curitiba
+    uf: PR
+  doutor_ulysses:
+    name: Doutor Ulysses
+    uf: PR
+  fazenda_rio_grande:
+    name: Fazenda Rio Grande
+    uf: PR
+  general_carneiro:
+    name: General Carneiro
+    uf: PR
+  guaraquecaba:
+    name: Guaraqueçaba
     uf: PR
   guaratuba:
     name: Guaratuba
     uf: PR
-  ponta_grossa:
-    name: Ponta Grossa
+  itaperucu:
+    name: Itaperuçu
+    uf: PR
+  lapa:
+    name: Lapa
+    uf: PR
+  mandirituba:
+    name: Mandirituba
+    uf: PR
+  matinhos:
+    name: Matinhos
+    uf: PR
+  morretes:
+    name: Morretes
+    uf: PR
+  paranagua:
+    name: Paranaguá
+    uf: PR
+  paula_freitas:
+    name: Paula Freitas
+    uf: PR
+  paulo_frontin:
+    name: Paulo Frontin
+    uf: PR
+  pien:
+    name: Piên
+    uf: PR
+  pinhais:
+    name: Pinhais
+    uf: PR
+  piraquara:
+    name: Piraquara
+    uf: PR
+  pontal_do_parana:
+    name: Pontal do Paraná
+    uf: PR
+  porto_vitoria:
+    name: Porto Vitória
+    uf: PR
+  quatro_barras:
+    name: Quatro Barras
+    uf: PR
+  quitandinha:
+    name: Quitandinha
+    uf: PR
+  rio_branco_do_sul:
+    name: Rio Branco do Sul
+    uf: PR
+  rio_negro:
+    name: Rio Negro
+    uf: PR
+  sao_jose_dos_pinhais:
+    name: São José dos Pinhais
+    uf: PR
+  sao_mateus_do_sul:
+    name: São Mateus do Sul
+    uf: PR
+  tijucas_do_sul:
+    name: Tijucas do Sul
+    uf: PR
+  tunas_do_parana:
+    name: Tunas do Paraná
+    uf: PR
+  uniao_da_vitoria:
+    name: União da Vitória
+    uf: PR
+  arapoti:
+    name: Arapoti
+    uf: PR
+  carambei:
+    name: Carambeí
     uf: PR
   castro:
     name: Castro
     uf: PR
+  curiuva:
+    name: Curiúva
+    uf: PR
+  fernandes_pinheiro:
+    name: Fernandes Pinheiro
+    uf: PR
+  imbau:
+    name: Imbaú
+    uf: PR
+  imbituva:
+    name: Imbituva
+    uf: PR
+  ipiranga:
+    name: Ipiranga
+    uf: PR
+  irati:
+    name: Irati
+    uf: PR
+  ivai:
+    name: Ivaí
+    uf: PR
+  jaguariaiva:
+    name: Jaguariaíva
+    uf: PR
+  mallet:
+    name: Mallet
+    uf: PR
+  ortigueira:
+    name: Ortigueira
+    uf: PR
+  palmeira:
+    name: Palmeira
+    uf: PR
+  pirai_do_sul:
+    name: Piraí do Sul
+    uf: PR
+  ponta_grossa:
+    name: Ponta Grossa
+    uf: PR
+  porto_amazonas:
+    name: Porto Amazonas
+    uf: PR
+  reboucas:
+    name: Rebouças
+    uf: PR
+  reserva:
+    name: Reserva
+    uf: PR
+  rio_azul:
+    name: Rio Azul
+    uf: PR
+  sao_joao_do_triunfo:
+    name: São João do Triunfo
+    uf: PR
+  senges:
+    name: Sengés
+    uf: PR
+  teixeira_soares:
+    name: Teixeira Soares
+    uf: PR
   telemaco_borba:
     name: Telêmaco Borba
     uf: PR
-  londrina:
-    name: Londrina
+  tibagi:
+    name: Tibagi
+    uf: PR
+  ventania:
+    name: Ventania
+    uf: PR
+  abatia:
+    name: Abatiá
+    uf: PR
+  alvorada_do_sul:
+    name: Alvorada do Sul
+    uf: PR
+  andira:
+    name: Andirá
     uf: PR
   apucarana:
     name: Apucarana
     uf: PR
+  arapongas:
+    name: Arapongas
+    uf: PR
+  arapua:
+    name: Arapuã
+    uf: PR
+  ariranha_do_ivai:
+    name: Ariranha do Ivaí
+    uf: PR
+  assai:
+    name: Assaí
+    uf: PR
+  bandeirantes:
+    name: Bandeirantes
+    uf: PR
+  barra_do_jacare:
+    name: Barra do Jacaré
+    uf: PR
+  bela_vista_do_paraiso:
+    name: Bela Vista do Paraíso
+    uf: PR
+  bom_sucesso:
+    name: Bom Sucesso
+    uf: PR
+  borrazopolis:
+    name: Borrazópolis
+    uf: PR
+  cafeara:
+    name: Cafeara
+    uf: PR
+  california:
+    name: Califórnia
+    uf: PR
+  cambara:
+    name: Cambará
+    uf: PR
+  cambe:
+    name: Cambé
+    uf: PR
+  cambira:
+    name: Cambira
+    uf: PR
+  candido_de_abreu:
+    name: Cândido de Abreu
+    uf: PR
+  carlopolis:
+    name: Carlópolis
+    uf: PR
+  centenario_do_sul:
+    name: Centenário do Sul
+    uf: PR
+  congonhinhas:
+    name: Congonhinhas
+    uf: PR
+  conselheiro_mairinck:
+    name: Conselheiro Mairinck
+    uf: PR
   cornelio_procopio:
     name: Cornélio Procópio
+    uf: PR
+  cruzmaltina:
+    name: Cruzmaltina
+    uf: PR
+  faxinal:
+    name: Faxinal
+    uf: PR
+  figueira:
+    name: Figueira
+    uf: PR
+  florestopolis:
+    name: Florestópolis
+    uf: PR
+  godoy_moreira:
+    name: Godoy Moreira
+    uf: PR
+  grandes_rios:
+    name: Grandes Rios
+    uf: PR
+  guapirama:
+    name: Guapirama
+    uf: PR
+  guaraci:
+    name: Guaraci
+    uf: PR
+  ibaiti:
+    name: Ibaiti
+    uf: PR
+  ibipora:
+    name: Ibiporã
+    uf: PR
+  itambaraca:
+    name: Itambaracá
+    uf: PR
+  ivaipora:
+    name: Ivaiporã
+    uf: PR
+  jaboti:
+    name: Jaboti
+    uf: PR
+  jacarezinho:
+    name: Jacarezinho
+    uf: PR
+  jaguapita:
+    name: Jaguapitã
+    uf: PR
+  jandaia_do_sul:
+    name: Jandaia do Sul
+    uf: PR
+  japira:
+    name: Japira
+    uf: PR
+  jardim_alegre:
+    name: Jardim Alegre
+    uf: PR
+  jataizinho:
+    name: Jataizinho
+    uf: PR
+  joaquim_tavora:
+    name: Joaquim Távora
+    uf: PR
+  jundiai_do_sul:
+    name: Jundiaí do Sul
+    uf: PR
+  kalore:
+    name: Kaloré
+    uf: PR
+  leopolis:
+    name: Leópolis
+    uf: PR
+  lidianopolis:
+    name: Lidianópolis
+    uf: PR
+  londrina:
+    name: Londrina
+    uf: PR
+  lunardelli:
+    name: Lunardelli
+    uf: PR
+  lupionopolis:
+    name: Lupionópolis
+    uf: PR
+  manoel_ribas:
+    name: Manoel Ribas
+    uf: PR
+  marilandia_do_sul:
+    name: Marilândia do Sul
+    uf: PR
+  marumbi:
+    name: Marumbi
+    uf: PR
+  maua_da_serra:
+    name: Mauá da Serra
+    uf: PR
+  miraselva:
+    name: Miraselva
+    uf: PR
+  nova_america_da_colina:
+    name: Nova América da Colina
+    uf: PR
+  nova_fatima:
+    name: Nova Fátima
+    uf: PR
+  nova_santa_barbara:
+    name: Nova Santa Bárbara
+    uf: PR
+  novo_itacolomi:
+    name: Novo Itacolomi
+    uf: PR
+  pinhalao:
+    name: Pinhalão
+    uf: PR
+  pitangueiras:
+    name: Pitangueiras
+    uf: PR
+  porecatu:
+    name: Porecatu
+    uf: PR
+  prado_ferreira:
+    name: Prado Ferreira
+    uf: PR
+  primeiro_de_maio:
+    name: Primeiro de Maio
+    uf: PR
+  quatigua:
+    name: Quatiguá
+    uf: PR
+  rancho_alegre:
+    name: Rancho Alegre
+    uf: PR
+  ribeirao_claro:
+    name: Ribeirão Claro
+    uf: PR
+  ribeirao_do_pinhal:
+    name: Ribeirão do Pinhal
+    uf: PR
+  rio_bom:
+    name: Rio Bom
+    uf: PR
+  rio_branco_do_ivai:
+    name: Rio Branco do Ivaí
+    uf: PR
+  rolandia:
+    name: Rolândia
+    uf: PR
+  rosario_do_ivai:
+    name: Rosário do Ivaí
+    uf: PR
+  sabaudia:
+    name: Sabáudia
+    uf: PR
+  salto_do_itarare:
+    name: Salto do Itararé
+    uf: PR
+  santa_amelia:
+    name: Santa Amélia
+    uf: PR
+  santa_cecilia_do_pavao:
+    name: Santa Cecília do Pavão
+    uf: PR
+  santa_mariana:
+    name: Santa Mariana
+    uf: PR
+  santana_do_itarare:
+    name: Santana do Itararé
+    uf: PR
+  santo_antonio_da_platina:
+    name: Santo Antônio da Platina
+    uf: PR
+  santo_antonio_do_paraiso:
+    name: Santo Antônio do Paraíso
+    uf: PR
+  sao_jeronimo_da_serra:
+    name: São Jerônimo da Serra
+    uf: PR
+  sao_joao_do_ivai:
+    name: São João do Ivaí
+    uf: PR
+  sao_jose_da_boa_vista:
+    name: São José da Boa Vista
+    uf: PR
+  sao_pedro_do_ivai:
+    name: São Pedro do Ivaí
+    uf: PR
+  sao_sebastiao_da_amoreira:
+    name: São Sebastião da Amoreira
+    uf: PR
+  sapopema:
+    name: Sapopema
+    uf: PR
+  sertaneja:
+    name: Sertaneja
+    uf: PR
+  sertanopolis:
+    name: Sertanópolis
+    uf: PR
+  siqueira_campos:
+    name: Siqueira Campos
+    uf: PR
+  tamarana:
+    name: Tamarana
+    uf: PR
+  tomazina:
+    name: Tomazina
+    uf: PR
+  urai:
+    name: Uraí
+    uf: PR
+  wenceslau_braz:
+    name: Wenceslau Braz
+    uf: PR
+  altamira_do_parana:
+    name: Altamira do Paraná
+    uf: PR
+  alto_paraiso:
+    name: Alto Paraíso
+    uf: PR
+  alto_parana:
+    name: Alto Paraná
+    uf: PR
+  alto_piquiri:
+    name: Alto Piquiri
+    uf: PR
+  altonia:
+    name: Altônia
+    uf: PR
+  amapora:
+    name: Amaporã
+    uf: PR
+  angulo:
+    name: Ângulo
+    uf: PR
+  araruna:
+    name: Araruna
+    uf: PR
+  astorga:
+    name: Astorga
+    uf: PR
+  atalaia:
+    name: Atalaia
+    uf: PR
+  barbosa_ferraz:
+    name: Barbosa Ferraz
+    uf: PR
+  boa_esperanca:
+    name: Boa Esperança
+    uf: PR
+  brasilandia_do_sul:
+    name: Brasilândia do Sul
+    uf: PR
+  cafezal_do_sul:
+    name: Cafezal do Sul
+    uf: PR
+  campina_da_lagoa:
+    name: Campina da Lagoa
+    uf: PR
+  campo_mourao:
+    name: Campo Mourão
+    uf: PR
+  cianorte:
+    name: Cianorte
+    uf: PR
+  cidade_gaucha:
+    name: Cidade Gaúcha
+    uf: PR
+  colorado:
+    name: Colorado
+    uf: PR
+  corumbatai_do_sul:
+    name: Corumbataí do Sul
+    uf: PR
+  cruzeiro_do_oeste:
+    name: Cruzeiro do Oeste
+    uf: PR
+  cruzeiro_do_sul:
+    name: Cruzeiro do Sul
+    uf: PR
+  diamante_do_norte:
+    name: Diamante do Norte
+    uf: PR
+  douradina:
+    name: Douradina
+    uf: PR
+  doutor_camargo:
+    name: Doutor Camargo
+    uf: PR
+  engenheiro_beltrao:
+    name: Engenheiro Beltrão
+    uf: PR
+  esperanca_nova:
+    name: Esperança Nova
+    uf: PR
+  farol:
+    name: Farol
+    uf: PR
+  fenix:
+    name: Fênix
+    uf: PR
+  florai:
+    name: Floraí
+    uf: PR
+  floresta:
+    name: Floresta
+    uf: PR
+  florida:
+    name: Flórida
+    uf: PR
+  francisco_alves:
+    name: Francisco Alves
+    uf: PR
+  goioere:
+    name: Goioerê
+    uf: PR
+  guairaca:
+    name: Guairaçá
+    uf: PR
+  guaporema:
+    name: Guaporema
+    uf: PR
+  icaraima:
+    name: Icaraíma
+    uf: PR
+  iguaracu:
+    name: Iguaraçu
+    uf: PR
+  inaja:
+    name: Inajá
+    uf: PR
+  indianopolis:
+    name: Indianópolis
+    uf: PR
+  ipora:
+    name: Iporã
+    uf: PR
+  iretama:
+    name: Iretama
+    uf: PR
+  itaguaje:
+    name: Itaguajé
+    uf: PR
+  itambe:
+    name: Itambé
+    uf: PR
+  itauna_do_sul:
+    name: Itaúna do Sul
+    uf: PR
+  ivate:
+    name: Ivaté
+    uf: PR
+  ivatuba:
+    name: Ivatuba
+    uf: PR
+  janiopolis:
+    name: Janiópolis
+    uf: PR
+  japura:
+    name: Japurá
+    uf: PR
+  jardim_olinda:
+    name: Jardim Olinda
+    uf: PR
+  juranda:
+    name: Juranda
+    uf: PR
+  jussara:
+    name: Jussara
+    uf: PR
+  loanda:
+    name: Loanda
+    uf: PR
+  lobato:
+    name: Lobato
+    uf: PR
+  luiziana:
+    name: Luiziana
+    uf: PR
+  mambore:
+    name: Mamborê
+    uf: PR
+  mandaguacu:
+    name: Mandaguaçu
+    uf: PR
+  mandaguari:
+    name: Mandaguari
+    uf: PR
+  maria_helena:
+    name: Maria Helena
+    uf: PR
+  marialva:
+    name: Marialva
+    uf: PR
+  marilena:
+    name: Marilena
+    uf: PR
+  mariluz:
+    name: Mariluz
     uf: PR
   maringa:
     name: Maringá
     uf: PR
-  umuarama:
-    name: Umuarama
+  mirador:
+    name: Mirador
+    uf: PR
+  moreira_sales:
+    name: Moreira Sales
+    uf: PR
+  munhoz_de_melo:
+    name: Munhoz de Melo
+    uf: PR
+  nossa_senhora_das_gracas:
+    name: Nossa Senhora das Graças
+    uf: PR
+  nova_alianca_do_ivai:
+    name: Nova Aliança do Ivaí
+    uf: PR
+  nova_cantu:
+    name: Nova Cantu
+    uf: PR
+  nova_esperanca:
+    name: Nova Esperança
+    uf: PR
+  nova_londrina:
+    name: Nova Londrina
+    uf: PR
+  nova_olimpia:
+    name: Nova Olímpia
+    uf: PR
+  ourizona:
+    name: Ourizona
+    uf: PR
+  paicandu:
+    name: Paiçandu
+    uf: PR
+  paraiso_do_norte:
+    name: Paraíso do Norte
+    uf: PR
+  paranacity:
+    name: Paranacity
+    uf: PR
+  paranapoema:
+    name: Paranapoema
     uf: PR
   paranavai:
     name: Paranavaí
     uf: PR
+  peabiru:
+    name: Peabiru
+    uf: PR
+  perobal:
+    name: Perobal
+    uf: PR
+  perola:
+    name: Pérola
+    uf: PR
+  planaltina_do_parana:
+    name: Planaltina do Paraná
+    uf: PR
+  porto_rico:
+    name: Porto Rico
+    uf: PR
+  presidente_castelo_branco:
+    name: Presidente Castelo Branco
+    uf: PR
+  quarto_centenario:
+    name: Quarto Centenário
+    uf: PR
+  querencia_do_norte:
+    name: Querência do Norte
+    uf: PR
+  quinta_do_sol:
+    name: Quinta do Sol
+    uf: PR
+  rancho_alegre_d_oeste:
+    name: Rancho Alegre D'Oeste
+    uf: PR
+  roncador:
+    name: Roncador
+    uf: PR
+  rondon:
+    name: Rondon
+    uf: PR
+  santa_cruz_de_monte_castelo:
+    name: Santa Cruz de Monte Castelo
+    uf: PR
+  santa_fe:
+    name: Santa Fé
+    uf: PR
+  santa_ines:
+    name: Santa Inês
+    uf: PR
+  santa_isabel_do_ivai:
+    name: Santa Isabel do Ivaí
+    uf: PR
+  santa_monica:
+    name: Santa Mônica
+    uf: PR
+  santo_antonio_do_caiua:
+    name: Santo Antônio do Caiuá
+    uf: PR
+  santo_inacio:
+    name: Santo Inácio
+    uf: PR
+  sao_carlos_do_ivai:
+    name: São Carlos do Ivaí
+    uf: PR
+  sao_joao_do_caiua:
+    name: São João do Caiuá
+    uf: PR
+  sao_jorge_do_ivai:
+    name: São Jorge do Ivaí
+    uf: PR
+  sao_jorge_do_patrocinio:
+    name: São Jorge do Patrocínio
+    uf: PR
+  sao_manoel_do_parana:
+    name: São Manoel do Paraná
+    uf: PR
+  sao_pedro_do_parana:
+    name: São Pedro do Paraná
+    uf: PR
+  sao_tome:
+    name: São Tomé
+    uf: PR
+  sarandi:
+    name: Sarandi
+    uf: PR
+  tamboara:
+    name: Tamboara
+    uf: PR
+  tapejara:
+    name: Tapejara
+    uf: PR
+  tapira:
+    name: Tapira
+    uf: PR
+  terra_boa:
+    name: Terra Boa
+    uf: PR
+  terra_rica:
+    name: Terra Rica
+    uf: PR
+  tuneiras_do_oeste:
+    name: Tuneiras do Oeste
+    uf: PR
+  ubirata:
+    name: Ubiratã
+    uf: PR
+  umuarama:
+    name: Umuarama
+    uf: PR
+  uniflor:
+    name: Uniflor
+    uf: PR
+  xambre:
+    name: Xambrê
+    uf: PR
+  ampere:
+    name: Ampére
+    uf: PR
+  anahy:
+    name: Anahy
+    uf: PR
+  assis_chateaubriand:
+    name: Assis Chateaubriand
+    uf: PR
+  barracao:
+    name: Barracão
+    uf: PR
+  bela_vista_da_caroba:
+    name: Bela Vista da Caroba
+    uf: PR
+  boa_esperanca_do_iguacu:
+    name: Boa Esperança do Iguaçu
+    uf: PR
+  boa_vista_da_aparecida:
+    name: Boa Vista da Aparecida
+    uf: PR
+  bom_jesus_do_sul:
+    name: Bom Jesus do Sul
+    uf: PR
+  bom_sucesso_do_sul:
+    name: Bom Sucesso do Sul
+    uf: PR
+  braganey:
+    name: Braganey
+    uf: PR
+  cafelandia:
+    name: Cafelândia
+    uf: PR
+  campo_bonito:
+    name: Campo Bonito
+    uf: PR
+  capanema:
+    name: Capanema
+    uf: PR
+  capitao_leonidas_marques:
+    name: Capitão Leônidas Marques
+    uf: PR
   cascavel:
     name: Cascavel
+    uf: PR
+  catanduvas:
+    name: Catanduvas
+    uf: PR
+  ceu_azul:
+    name: Céu Azul
+    uf: PR
+  chopinzinho:
+    name: Chopinzinho
+    uf: PR
+  clevelandia:
+    name: Clevelândia
+    uf: PR
+  corbelia:
+    name: Corbélia
+    uf: PR
+  coronel_domingos_soares:
+    name: Coronel Domingos Soares
+    uf: PR
+  coronel_vivida:
+    name: Coronel Vivida
+    uf: PR
+  cruzeiro_do_iguacu:
+    name: Cruzeiro do Iguaçu
+    uf: PR
+  diamante_d_oeste:
+    name: Diamante D'Oeste
+    uf: PR
+  diamante_do_sul:
+    name: Diamante do Sul
+    uf: PR
+  dois_vizinhos:
+    name: Dois Vizinhos
+    uf: PR
+  eneas_marques:
+    name: Enéas Marques
+    uf: PR
+  entre_rios_do_oeste:
+    name: Entre Rios do Oeste
+    uf: PR
+  espigao_alto_do_iguacu:
+    name: Espigão Alto do Iguaçu
+    uf: PR
+  flor_da_serra_do_sul:
+    name: Flor da Serra do Sul
+    uf: PR
+  formosa_do_oeste:
+    name: Formosa do Oeste
     uf: PR
   foz_do_iguacu:
     name: Foz do Iguaçu
     uf: PR
+  francisco_beltrao:
+    name: Francisco Beltrão
+    uf: PR
+  guaira:
+    name: Guaíra
+    uf: PR
+  guaraniacu:
+    name: Guaraniaçu
+    uf: PR
+  honorio_serpa:
+    name: Honório Serpa
+    uf: PR
+  ibema:
+    name: Ibema
+    uf: PR
+  iguatu:
+    name: Iguatu
+    uf: PR
+  iracema_do_oeste:
+    name: Iracema do Oeste
+    uf: PR
+  itaipulandia:
+    name: Itaipulândia
+    uf: PR
+  itapejara_d_oeste:
+    name: Itapejara d'Oeste
+    uf: PR
+  jesuitas:
+    name: Jesuítas
+    uf: PR
+  laranjeiras_do_sul:
+    name: Laranjeiras do Sul
+    uf: PR
+  lindoeste:
+    name: Lindoeste
+    uf: PR
+  manfrinopolis:
+    name: Manfrinópolis
+    uf: PR
+  mangueirinha:
+    name: Mangueirinha
+    uf: PR
+  marechal_candido_rondon:
+    name: Marechal Cândido Rondon
+    uf: PR
+  mariopolis:
+    name: Mariópolis
+    uf: PR
+  maripa:
+    name: Maripá
+    uf: PR
+  marmeleiro:
+    name: Marmeleiro
+    uf: PR
+  marquinho:
+    name: Marquinho
+    uf: PR
+  matelandia:
+    name: Matelândia
+    uf: PR
+  medianeira:
+    name: Medianeira
+    uf: PR
+  mercedes:
+    name: Mercedes
+    uf: PR
+  missal:
+    name: Missal
+    uf: PR
+  nova_aurora:
+    name: Nova Aurora
+    uf: PR
+  nova_esperanca_do_sudoeste:
+    name: Nova Esperança do Sudoeste
+    uf: PR
+  nova_laranjeiras:
+    name: Nova Laranjeiras
+    uf: PR
+  nova_prata_do_iguacu:
+    name: Nova Prata do Iguaçu
+    uf: PR
+  nova_santa_rosa:
+    name: Nova Santa Rosa
+    uf: PR
+  ouro_verde_do_oeste:
+    name: Ouro Verde do Oeste
+    uf: PR
+  palmas:
+    name: Palmas
+    uf: PR
+  palotina:
+    name: Palotina
+    uf: PR
+  pato_bragado:
+    name: Pato Bragado
+    uf: PR
+  pato_branco:
+    name: Pato Branco
+    uf: PR
+  perola_d_oeste:
+    name: Pérola d'Oeste
+    uf: PR
+  pinhal_de_sao_bento:
+    name: Pinhal de São Bento
+    uf: PR
+  planalto:
+    name: Planalto
+    uf: PR
+  porto_barreiro:
+    name: Porto Barreiro
+    uf: PR
+  pranchita:
+    name: Pranchita
+    uf: PR
+  quatro_pontes:
+    name: Quatro Pontes
+    uf: PR
+  quedas_do_iguacu:
+    name: Quedas do Iguaçu
+    uf: PR
+  ramilandia:
+    name: Ramilândia
+    uf: PR
+  realeza:
+    name: Realeza
+    uf: PR
+  renascenca:
+    name: Renascença
+    uf: PR
+  rio_bonito_do_iguacu:
+    name: Rio Bonito do Iguaçu
+    uf: PR
+  salgado_filho:
+    name: Salgado Filho
+    uf: PR
+  salto_do_lontra:
+    name: Salto do Lontra
+    uf: PR
+  santa_helena:
+    name: Santa Helena
+    uf: PR
+  santa_izabel_do_oeste:
+    name: Santa Izabel do Oeste
+    uf: PR
+  santa_lucia:
+    name: Santa Lúcia
+    uf: PR
+  santa_tereza_do_oeste:
+    name: Santa Tereza do Oeste
+    uf: PR
+  santa_terezinha_de_itaipu:
+    name: Santa Terezinha de Itaipu
+    uf: PR
+  santo_antonio_do_sudoeste:
+    name: Santo Antônio do Sudoeste
+    uf: PR
+  sao_joao:
+    name: São João
+    uf: PR
+  sao_jorge_d_oeste:
+    name: São Jorge d'Oeste
+    uf: PR
+  sao_jose_das_palmeiras:
+    name: São José das Palmeiras
+    uf: PR
+  sao_miguel_do_iguacu:
+    name: São Miguel do Iguaçu
+    uf: PR
+  sao_pedro_do_iguacu:
+    name: São Pedro do Iguaçu
+    uf: PR
+  saudade_do_iguacu:
+    name: Saudade do Iguaçu
+    uf: PR
+  serranopolis_do_iguacu:
+    name: Serranópolis do Iguaçu
+    uf: PR
+  sulina:
+    name: Sulina
+    uf: PR
+  terra_roxa:
+    name: Terra Roxa
+    uf: PR
   toledo:
     name: Toledo
     uf: PR
+  tres_barras_do_parana:
+    name: Três Barras do Paraná
+    uf: PR
+  tupassi:
+    name: Tupãssi
+    uf: PR
+  vera_cruz_do_oeste:
+    name: Vera Cruz do Oeste
+    uf: PR
+  vere:
+    name: Verê
+    uf: PR
+  virmond:
+    name: Virmond
+    uf: PR
+  vitorino:
+    name: Vitorino
+    uf: PR
+  boa_ventura_de_sao_roque:
+    name: Boa Ventura de São Roque
+    uf: PR
+  campina_do_simao:
+    name: Campina do Simão
+    uf: PR
+  candoi:
+    name: Candói
+    uf: PR
+  cantagalo:
+    name: Cantagalo
+    uf: PR
+  foz_do_jordao:
+    name: Foz do Jordão
+    uf: PR
+  goioxim:
+    name: Goioxim
+    uf: PR
+  guamiranga:
+    name: Guamiranga
+    uf: PR
+  guarapuava:
+    name: Guarapuava
+    uf: PR
+  inacio_martins:
+    name: Inácio Martins
+    uf: PR
+  laranjal:
+    name: Laranjal
+    uf: PR
+  mato_rico:
+    name: Mato Rico
+    uf: PR
+  nova_tebas:
+    name: Nova Tebas
+    uf: PR
+  palmital:
+    name: Palmital
+    uf: PR
+  pinhao:
+    name: Pinhão
+    uf: PR
+  pitanga:
+    name: Pitanga
+    uf: PR
+  prudentopolis:
+    name: Prudentópolis
+    uf: PR
+  reserva_do_iguacu:
+    name: Reserva do Iguaçu
+    uf: PR
+  santa_maria_do_oeste:
+    name: Santa Maria do Oeste
+    uf: PR
+  turvo:
+    name: Turvo
+    uf: PR
 zones:
   z_curitiba:
-    name: Curitiba
-    municipality: null
-    coastal: false
-    decisions:
-    - calor
-    - chuva
-    - deslocamento
-  z_litoral:
-    name: Litoral
+    name: Região de Curitiba
     municipality: null
     coastal: true
     decisions:
     - calor
     - chuva
     - deslocamento
-  z_campos_gerais:
-    name: Campos Gerais
+  z_ponta_grossa:
+    name: Região de Ponta Grossa
     municipality: null
     coastal: false
     decisions:
     - calor
     - chuva
     - deslocamento
-  z_norte:
-    name: Norte
+  z_londrina:
+    name: Região de Londrina
     municipality: null
     coastal: false
     decisions:
     - calor
     - chuva
     - deslocamento
-  z_noroeste:
-    name: Noroeste
+  z_maringa:
+    name: Região de Maringá
     municipality: null
     coastal: false
     decisions:
     - calor
     - chuva
     - deslocamento
-  z_oeste:
-    name: Oeste
+  z_cascavel:
+    name: Região de Cascavel
+    municipality: null
+    coastal: false
+    decisions:
+    - calor
+    - chuva
+    - deslocamento
+  z_guarapuava:
+    name: Região de Guarapuava
     municipality: null
     coastal: false
     decisions:
@@ -112,31 +1256,193 @@ zones:
     - chuva
     - deslocamento
 locations:
-- id: curitiba
-  name: Curitiba
+- id: adrianopolis
+  name: Adrianópolis
   zone: z_curitiba
-  municipality: curitiba
+  municipality: adrianopolis
   type: city
-  latitude: -25.4195
-  longitude: -49.2646
+  latitude: -24.6606
+  longitude: -48.9922
   aliases:
-  - curitiba
+  - adrianópolis
+  - adrianopolis
   sample_tier: 1
   spatial_fit: alto
-  ibge: 4106902
-- id: sao_jose_dos_pinhais
-  name: São José dos Pinhais
+  ibge: 4100202
+  regiao_intermediaria_ibge: 4101
+- id: agudos_do_sul
+  name: Agudos do Sul
   zone: z_curitiba
-  municipality: sao_jose_dos_pinhais
+  municipality: agudos_do_sul
   type: city
-  latitude: -25.5313
-  longitude: -49.2031
+  latitude: -25.9899
+  longitude: -49.3343
   aliases:
-  - sao jose dos pinhais
-  - são josé dos pinhais
+  - agudos do sul
   sample_tier: 2
-  spatial_fit: medio
-  ibge: 4125506
+  spatial_fit: alto
+  ibge: 4100301
+  regiao_intermediaria_ibge: 4101
+- id: almirante_tamandare
+  name: Almirante Tamandaré
+  zone: z_curitiba
+  municipality: almirante_tamandare
+  type: city
+  latitude: -25.3188
+  longitude: -49.3037
+  aliases:
+  - almirante tamandaré
+  - almirante tamandare
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4100400
+  regiao_intermediaria_ibge: 4101
+- id: antonina
+  name: Antonina
+  zone: z_curitiba
+  municipality: antonina
+  type: city
+  latitude: -25.4386
+  longitude: -48.7191
+  aliases:
+  - antonina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101200
+  regiao_intermediaria_ibge: 4101
+- id: antonio_olinto
+  name: Antônio Olinto
+  zone: z_curitiba
+  municipality: antonio_olinto
+  type: city
+  latitude: -25.9804
+  longitude: -50.1972
+  aliases:
+  - antônio olinto
+  - antonio olinto
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101309
+  regiao_intermediaria_ibge: 4101
+- id: araucaria
+  name: Araucária
+  zone: z_curitiba
+  municipality: araucaria
+  type: city
+  latitude: -25.5859
+  longitude: -49.4047
+  aliases:
+  - araucária
+  - araucaria
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101804
+  regiao_intermediaria_ibge: 4101
+- id: balsa_nova
+  name: Balsa Nova
+  zone: z_curitiba
+  municipality: balsa_nova
+  type: city
+  latitude: -25.5804
+  longitude: -49.6291
+  aliases:
+  - balsa nova
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102307
+  regiao_intermediaria_ibge: 4101
+- id: bituruna
+  name: Bituruna
+  zone: z_curitiba
+  municipality: bituruna
+  type: city
+  latitude: -26.1607
+  longitude: -51.5518
+  aliases:
+  - bituruna
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102901
+  regiao_intermediaria_ibge: 4101
+- id: bocaiuva_do_sul
+  name: Bocaiúva do Sul
+  zone: z_curitiba
+  municipality: bocaiuva_do_sul
+  type: city
+  latitude: -25.2066
+  longitude: -49.1141
+  aliases:
+  - bocaiúva do sul
+  - bocaiuva do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103107
+  regiao_intermediaria_ibge: 4101
+- id: campina_grande_do_sul
+  name: Campina Grande do Sul
+  zone: z_curitiba
+  municipality: campina_grande_do_sul
+  type: city
+  latitude: -25.3044
+  longitude: -49.0551
+  aliases:
+  - campina grande do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104006
+  regiao_intermediaria_ibge: 4101
+- id: campo_do_tenente
+  name: Campo do Tenente
+  zone: z_curitiba
+  municipality: campo_do_tenente
+  type: city
+  latitude: -25.98
+  longitude: -49.6844
+  aliases:
+  - campo do tenente
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104105
+  regiao_intermediaria_ibge: 4101
+- id: campo_largo
+  name: Campo Largo
+  zone: z_curitiba
+  municipality: campo_largo
+  type: city
+  latitude: -25.4525
+  longitude: -49.529
+  aliases:
+  - campo largo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104204
+  regiao_intermediaria_ibge: 4101
+- id: campo_magro
+  name: Campo Magro
+  zone: z_curitiba
+  municipality: campo_magro
+  type: city
+  latitude: -25.3687
+  longitude: -49.4501
+  aliases:
+  - campo magro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104253
+  regiao_intermediaria_ibge: 4101
+- id: cerro_azul
+  name: Cerro Azul
+  zone: z_curitiba
+  municipality: cerro_azul
+  type: city
+  latitude: -26.0891
+  longitude: -52.8691
+  aliases:
+  - cerro azul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105201
+  regiao_intermediaria_ibge: 4101
 - id: colombo
   name: Colombo
   zone: z_curitiba
@@ -147,36 +1453,104 @@ locations:
   aliases:
   - colombo
   sample_tier: 2
-  spatial_fit: medio
-  ibge: 4105805
-- id: paranagua
-  name: Paranaguá
-  zone: z_litoral
-  municipality: paranagua
-  type: city
-  latitude: -25.5161
-  longitude: -48.5225
-  aliases:
-  - paranagua
-  - paranaguá
-  sample_tier: 1
   spatial_fit: alto
-  ibge: 4118204
-- id: matinhos
-  name: Matinhos
-  zone: z_litoral
-  municipality: matinhos
+  ibge: 4105805
+  regiao_intermediaria_ibge: 4101
+- id: contenda
+  name: Contenda
+  zone: z_curitiba
+  municipality: contenda
   type: city
-  latitude: -25.8237
-  longitude: -48.549
+  latitude: -25.6788
+  longitude: -49.535
   aliases:
-  - matinhos
+  - contenda
   sample_tier: 2
-  spatial_fit: medio
-  ibge: 4115705
+  spatial_fit: alto
+  ibge: 4106209
+  regiao_intermediaria_ibge: 4101
+- id: cruz_machado
+  name: Cruz Machado
+  zone: z_curitiba
+  municipality: cruz_machado
+  type: city
+  latitude: -26.0166
+  longitude: -51.343
+  aliases:
+  - cruz machado
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106803
+  regiao_intermediaria_ibge: 4101
+- id: curitiba
+  name: Curitiba
+  zone: z_curitiba
+  municipality: curitiba
+  type: city
+  latitude: -25.4195
+  longitude: -49.2646
+  aliases:
+  - curitiba
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106902
+  regiao_intermediaria_ibge: 4101
+- id: doutor_ulysses
+  name: Doutor Ulysses
+  zone: z_curitiba
+  municipality: doutor_ulysses
+  type: city
+  latitude: -24.5665
+  longitude: -49.4219
+  aliases:
+  - doutor ulysses
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128633
+  regiao_intermediaria_ibge: 4101
+- id: fazenda_rio_grande
+  name: Fazenda Rio Grande
+  zone: z_curitiba
+  municipality: fazenda_rio_grande
+  type: city
+  latitude: -25.6624
+  longitude: -49.3073
+  aliases:
+  - fazenda rio grande
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107652
+  regiao_intermediaria_ibge: 4101
+- id: general_carneiro
+  name: General Carneiro
+  zone: z_curitiba
+  municipality: general_carneiro
+  type: city
+  latitude: -26.425
+  longitude: -51.3172
+  aliases:
+  - general carneiro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108502
+  regiao_intermediaria_ibge: 4101
+- id: guaraquecaba
+  name: Guaraqueçaba
+  zone: z_curitiba
+  municipality: guaraquecaba
+  type: city
+  latitude: -25.3071
+  longitude: -48.3204
+  aliases:
+  - guaraqueçaba
+  - guaraquecaba
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109500
+  regiao_intermediaria_ibge: 4101
 - id: guaratuba
   name: Guaratuba
-  zone: z_litoral
+  zone: z_curitiba
   municipality: guaratuba
   type: city
   latitude: -25.8817
@@ -184,23 +1558,334 @@ locations:
   aliases:
   - guaratuba
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4109609
-- id: ponta_grossa
-  name: Ponta Grossa
-  zone: z_campos_gerais
-  municipality: ponta_grossa
+  regiao_intermediaria_ibge: 4101
+- id: itaperucu
+  name: Itaperuçu
+  zone: z_curitiba
+  municipality: itaperucu
   type: city
-  latitude: -25.0916
-  longitude: -50.1668
+  latitude: -25.2193
+  longitude: -49.3454
   aliases:
-  - ponta grossa
+  - itaperuçu
+  - itaperucu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111258
+  regiao_intermediaria_ibge: 4101
+- id: lapa
+  name: Lapa
+  zone: z_curitiba
+  municipality: lapa
+  type: city
+  latitude: -25.7671
+  longitude: -49.7168
+  aliases:
+  - lapa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113205
+  regiao_intermediaria_ibge: 4101
+- id: mandirituba
+  name: Mandirituba
+  zone: z_curitiba
+  municipality: mandirituba
+  type: city
+  latitude: -25.777
+  longitude: -49.3282
+  aliases:
+  - mandirituba
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114302
+  regiao_intermediaria_ibge: 4101
+- id: matinhos
+  name: Matinhos
+  zone: z_curitiba
+  municipality: matinhos
+  type: city
+  latitude: -25.8237
+  longitude: -48.549
+  aliases:
+  - matinhos
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115705
+  regiao_intermediaria_ibge: 4101
+- id: morretes
+  name: Morretes
+  zone: z_curitiba
+  municipality: morretes
+  type: city
+  latitude: -25.4744
+  longitude: -48.8345
+  aliases:
+  - morretes
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116208
+  regiao_intermediaria_ibge: 4101
+- id: paranagua
+  name: Paranaguá
+  zone: z_curitiba
+  municipality: paranagua
+  type: city
+  latitude: -25.5161
+  longitude: -48.5225
+  aliases:
+  - paranaguá
+  - paranagua
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118204
+  regiao_intermediaria_ibge: 4101
+- id: paula_freitas
+  name: Paula Freitas
+  zone: z_curitiba
+  municipality: paula_freitas
+  type: city
+  latitude: -26.2105
+  longitude: -50.931
+  aliases:
+  - paula freitas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118600
+  regiao_intermediaria_ibge: 4101
+- id: paulo_frontin
+  name: Paulo Frontin
+  zone: z_curitiba
+  municipality: paulo_frontin
+  type: city
+  latitude: -26.0466
+  longitude: -50.8304
+  aliases:
+  - paulo frontin
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118709
+  regiao_intermediaria_ibge: 4101
+- id: pien
+  name: Piên
+  zone: z_curitiba
+  municipality: pien
+  type: city
+  latitude: -26.0965
+  longitude: -49.4336
+  aliases:
+  - piên
+  - pien
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119103
+  regiao_intermediaria_ibge: 4101
+- id: pinhais
+  name: Pinhais
+  zone: z_curitiba
+  municipality: pinhais
+  type: city
+  latitude: -25.4429
+  longitude: -49.1927
+  aliases:
+  - pinhais
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119152
+  regiao_intermediaria_ibge: 4101
+- id: piraquara
+  name: Piraquara
+  zone: z_curitiba
+  municipality: piraquara
+  type: city
+  latitude: -25.4422
+  longitude: -49.0624
+  aliases:
+  - piraquara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119509
+  regiao_intermediaria_ibge: 4101
+- id: pontal_do_parana
+  name: Pontal do Paraná
+  zone: z_curitiba
+  municipality: pontal_do_parana
+  type: city
+  latitude: -25.6735
+  longitude: -48.5111
+  aliases:
+  - pontal do paraná
+  - pontal do parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119954
+  regiao_intermediaria_ibge: 4101
+- id: porto_vitoria
+  name: Porto Vitória
+  zone: z_curitiba
+  municipality: porto_vitoria
+  type: city
+  latitude: -26.1674
+  longitude: -51.231
+  aliases:
+  - porto vitória
+  - porto vitoria
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120309
+  regiao_intermediaria_ibge: 4101
+- id: quatro_barras
+  name: Quatro Barras
+  zone: z_curitiba
+  municipality: quatro_barras
+  type: city
+  latitude: -25.3673
+  longitude: -49.0763
+  aliases:
+  - quatro barras
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120804
+  regiao_intermediaria_ibge: 4101
+- id: quitandinha
+  name: Quitandinha
+  zone: z_curitiba
+  municipality: quitandinha
+  type: city
+  latitude: -25.8734
+  longitude: -49.4973
+  aliases:
+  - quitandinha
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121208
+  regiao_intermediaria_ibge: 4101
+- id: rio_branco_do_sul
+  name: Rio Branco do Sul
+  zone: z_curitiba
+  municipality: rio_branco_do_sul
+  type: city
+  latitude: -25.1892
+  longitude: -49.3115
+  aliases:
+  - rio branco do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122206
+  regiao_intermediaria_ibge: 4101
+- id: rio_negro
+  name: Rio Negro
+  zone: z_curitiba
+  municipality: rio_negro
+  type: city
+  latitude: -26.095
+  longitude: -49.7982
+  aliases:
+  - rio negro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122305
+  regiao_intermediaria_ibge: 4101
+- id: sao_jose_dos_pinhais
+  name: São José dos Pinhais
+  zone: z_curitiba
+  municipality: sao_jose_dos_pinhais
+  type: city
+  latitude: -25.5313
+  longitude: -49.2031
+  aliases:
+  - são josé dos pinhais
+  - sao jose dos pinhais
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125506
+  regiao_intermediaria_ibge: 4101
+- id: sao_mateus_do_sul
+  name: São Mateus do Sul
+  zone: z_curitiba
+  municipality: sao_mateus_do_sul
+  type: city
+  latitude: -25.8677
+  longitude: -50.384
+  aliases:
+  - são mateus do sul
+  - sao mateus do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125605
+  regiao_intermediaria_ibge: 4101
+- id: tijucas_do_sul
+  name: Tijucas do Sul
+  zone: z_curitiba
+  municipality: tijucas_do_sul
+  type: city
+  latitude: -25.9311
+  longitude: -49.195
+  aliases:
+  - tijucas do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127601
+  regiao_intermediaria_ibge: 4101
+- id: tunas_do_parana
+  name: Tunas do Paraná
+  zone: z_curitiba
+  municipality: tunas_do_parana
+  type: city
+  latitude: -24.9731
+  longitude: -49.0879
+  aliases:
+  - tunas do paraná
+  - tunas do parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127882
+  regiao_intermediaria_ibge: 4101
+- id: uniao_da_vitoria
+  name: União da Vitória
+  zone: z_curitiba
+  municipality: uniao_da_vitoria
+  type: city
+  latitude: -26.2273
+  longitude: -51.0873
+  aliases:
+  - união da vitória
+  - uniao da vitoria
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128203
+  regiao_intermediaria_ibge: 4101
+- id: arapoti
+  name: Arapoti
+  zone: z_ponta_grossa
+  municipality: arapoti
+  type: city
+  latitude: -24.1548
+  longitude: -49.8285
+  aliases:
+  - arapoti
   sample_tier: 1
   spatial_fit: alto
-  ibge: 4119905
+  ibge: 4101606
+  regiao_intermediaria_ibge: 4106
+- id: carambei
+  name: Carambeí
+  zone: z_ponta_grossa
+  municipality: carambei
+  type: city
+  latitude: -24.9152
+  longitude: -50.0986
+  aliases:
+  - carambeí
+  - carambei
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104659
+  regiao_intermediaria_ibge: 4106
 - id: castro
   name: Castro
-  zone: z_campos_gerais
+  zone: z_ponta_grossa
   municipality: castro
   type: city
   latitude: -24.7891
@@ -208,36 +1893,361 @@ locations:
   aliases:
   - castro
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4104907
+  regiao_intermediaria_ibge: 4106
+- id: curiuva
+  name: Curiúva
+  zone: z_ponta_grossa
+  municipality: curiuva
+  type: city
+  latitude: -24.0362
+  longitude: -50.4576
+  aliases:
+  - curiúva
+  - curiuva
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107009
+  regiao_intermediaria_ibge: 4106
+- id: fernandes_pinheiro
+  name: Fernandes Pinheiro
+  zone: z_ponta_grossa
+  municipality: fernandes_pinheiro
+  type: city
+  latitude: -25.4107
+  longitude: -50.5456
+  aliases:
+  - fernandes pinheiro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107736
+  regiao_intermediaria_ibge: 4106
+- id: imbau
+  name: Imbaú
+  zone: z_ponta_grossa
+  municipality: imbau
+  type: city
+  latitude: -24.448
+  longitude: -50.7533
+  aliases:
+  - imbaú
+  - imbau
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110078
+  regiao_intermediaria_ibge: 4106
+- id: imbituva
+  name: Imbituva
+  zone: z_ponta_grossa
+  municipality: imbituva
+  type: city
+  latitude: -25.2285
+  longitude: -50.5989
+  aliases:
+  - imbituva
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110102
+  regiao_intermediaria_ibge: 4106
+- id: ipiranga
+  name: Ipiranga
+  zone: z_ponta_grossa
+  municipality: ipiranga
+  type: city
+  latitude: -25.0238
+  longitude: -50.5794
+  aliases:
+  - ipiranga
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110508
+  regiao_intermediaria_ibge: 4106
+- id: irati
+  name: Irati
+  zone: z_ponta_grossa
+  municipality: irati
+  type: city
+  latitude: -25.4697
+  longitude: -50.6493
+  aliases:
+  - irati
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110706
+  regiao_intermediaria_ibge: 4106
+- id: ivai
+  name: Ivaí
+  zone: z_ponta_grossa
+  municipality: ivai
+  type: city
+  latitude: -25.0067
+  longitude: -50.857
+  aliases:
+  - ivaí
+  - ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111407
+  regiao_intermediaria_ibge: 4106
+- id: jaguariaiva
+  name: Jaguariaíva
+  zone: z_ponta_grossa
+  municipality: jaguariaiva
+  type: city
+  latitude: -24.2439
+  longitude: -49.7066
+  aliases:
+  - jaguariaíva
+  - jaguariaiva
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112009
+  regiao_intermediaria_ibge: 4106
+- id: mallet
+  name: Mallet
+  zone: z_ponta_grossa
+  municipality: mallet
+  type: city
+  latitude: -25.8806
+  longitude: -50.8173
+  aliases:
+  - mallet
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113908
+  regiao_intermediaria_ibge: 4106
+- id: ortigueira
+  name: Ortigueira
+  zone: z_ponta_grossa
+  municipality: ortigueira
+  type: city
+  latitude: -24.2058
+  longitude: -50.9185
+  aliases:
+  - ortigueira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117305
+  regiao_intermediaria_ibge: 4106
+- id: palmeira
+  name: Palmeira
+  zone: z_ponta_grossa
+  municipality: palmeira
+  type: city
+  latitude: -25.4257
+  longitude: -50.007
+  aliases:
+  - palmeira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117701
+  regiao_intermediaria_ibge: 4106
+- id: pirai_do_sul
+  name: Piraí do Sul
+  zone: z_ponta_grossa
+  municipality: pirai_do_sul
+  type: city
+  latitude: -24.5306
+  longitude: -49.9433
+  aliases:
+  - piraí do sul
+  - pirai do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119400
+  regiao_intermediaria_ibge: 4106
+- id: ponta_grossa
+  name: Ponta Grossa
+  zone: z_ponta_grossa
+  municipality: ponta_grossa
+  type: city
+  latitude: -25.0916
+  longitude: -50.1668
+  aliases:
+  - ponta grossa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119905
+  regiao_intermediaria_ibge: 4106
+- id: porto_amazonas
+  name: Porto Amazonas
+  zone: z_ponta_grossa
+  municipality: porto_amazonas
+  type: city
+  latitude: -25.54
+  longitude: -49.8946
+  aliases:
+  - porto amazonas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120101
+  regiao_intermediaria_ibge: 4106
+- id: reboucas
+  name: Rebouças
+  zone: z_ponta_grossa
+  municipality: reboucas
+  type: city
+  latitude: -25.6232
+  longitude: -50.6877
+  aliases:
+  - rebouças
+  - reboucas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121505
+  regiao_intermediaria_ibge: 4106
+- id: reserva
+  name: Reserva
+  zone: z_ponta_grossa
+  municipality: reserva
+  type: city
+  latitude: -24.6492
+  longitude: -50.8466
+  aliases:
+  - reserva
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121703
+  regiao_intermediaria_ibge: 4106
+- id: rio_azul
+  name: Rio Azul
+  zone: z_ponta_grossa
+  municipality: rio_azul
+  type: city
+  latitude: -25.7306
+  longitude: -50.7985
+  aliases:
+  - rio azul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122008
+  regiao_intermediaria_ibge: 4106
+- id: sao_joao_do_triunfo
+  name: São João do Triunfo
+  zone: z_ponta_grossa
+  municipality: sao_joao_do_triunfo
+  type: city
+  latitude: -25.683
+  longitude: -50.2949
+  aliases:
+  - são joão do triunfo
+  - sao joao do triunfo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125100
+  regiao_intermediaria_ibge: 4106
+- id: senges
+  name: Sengés
+  zone: z_ponta_grossa
+  municipality: senges
+  type: city
+  latitude: -24.1129
+  longitude: -49.4616
+  aliases:
+  - sengés
+  - senges
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126306
+  regiao_intermediaria_ibge: 4106
+- id: teixeira_soares
+  name: Teixeira Soares
+  zone: z_ponta_grossa
+  municipality: teixeira_soares
+  type: city
+  latitude: -25.3701
+  longitude: -50.4571
+  aliases:
+  - teixeira soares
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127007
+  regiao_intermediaria_ibge: 4106
 - id: telemaco_borba
   name: Telêmaco Borba
-  zone: z_campos_gerais
+  zone: z_ponta_grossa
   municipality: telemaco_borba
   type: city
   latitude: -24.3245
   longitude: -50.6176
   aliases:
-  - telemaco borba
   - telêmaco borba
+  - telemaco borba
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4127106
-- id: londrina
-  name: Londrina
-  zone: z_norte
-  municipality: londrina
+  regiao_intermediaria_ibge: 4106
+- id: tibagi
+  name: Tibagi
+  zone: z_ponta_grossa
+  municipality: tibagi
   type: city
-  latitude: -23.304
-  longitude: -51.1691
+  latitude: -24.5153
+  longitude: -50.4176
   aliases:
-  - londrina
+  - tibagi
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127502
+  regiao_intermediaria_ibge: 4106
+- id: ventania
+  name: Ventania
+  zone: z_ponta_grossa
+  municipality: ventania
+  type: city
+  latitude: -24.2458
+  longitude: -50.2376
+  aliases:
+  - ventania
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128534
+  regiao_intermediaria_ibge: 4106
+- id: abatia
+  name: Abatiá
+  zone: z_londrina
+  municipality: abatia
+  type: city
+  latitude: -23.3049
+  longitude: -50.3133
+  aliases:
+  - abatiá
+  - abatia
   sample_tier: 1
   spatial_fit: alto
-  ibge: 4113700
+  ibge: 4100103
+  regiao_intermediaria_ibge: 4105
+- id: alvorada_do_sul
+  name: Alvorada do Sul
+  zone: z_londrina
+  municipality: alvorada_do_sul
+  type: city
+  latitude: -22.7813
+  longitude: -51.2297
+  aliases:
+  - alvorada do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4100806
+  regiao_intermediaria_ibge: 4105
+- id: andira
+  name: Andirá
+  zone: z_londrina
+  municipality: andira
+  type: city
+  latitude: -23.0533
+  longitude: -50.2304
+  aliases:
+  - andirá
+  - andira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101101
+  regiao_intermediaria_ibge: 4105
 - id: apucarana
   name: Apucarana
-  zone: z_norte
+  zone: z_londrina
   municipality: apucarana
   type: city
   latitude: -23.55
@@ -245,37 +2255,2746 @@ locations:
   aliases:
   - apucarana
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4101408
+  regiao_intermediaria_ibge: 4105
+- id: arapongas
+  name: Arapongas
+  zone: z_londrina
+  municipality: arapongas
+  type: city
+  latitude: -23.4153
+  longitude: -51.4259
+  aliases:
+  - arapongas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101507
+  regiao_intermediaria_ibge: 4105
+- id: arapua
+  name: Arapuã
+  zone: z_londrina
+  municipality: arapua
+  type: city
+  latitude: -24.3132
+  longitude: -51.7856
+  aliases:
+  - arapuã
+  - arapua
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101655
+  regiao_intermediaria_ibge: 4105
+- id: ariranha_do_ivai
+  name: Ariranha do Ivaí
+  zone: z_londrina
+  municipality: ariranha_do_ivai
+  type: city
+  latitude: -24.3857
+  longitude: -51.5839
+  aliases:
+  - ariranha do ivaí
+  - ariranha do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101853
+  regiao_intermediaria_ibge: 4105
+- id: assai
+  name: Assaí
+  zone: z_londrina
+  municipality: assai
+  type: city
+  latitude: -23.3697
+  longitude: -50.8459
+  aliases:
+  - assaí
+  - assai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101903
+  regiao_intermediaria_ibge: 4105
+- id: bandeirantes
+  name: Bandeirantes
+  zone: z_londrina
+  municipality: bandeirantes
+  type: city
+  latitude: -23.1078
+  longitude: -50.3704
+  aliases:
+  - bandeirantes
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102406
+  regiao_intermediaria_ibge: 4105
+- id: barra_do_jacare
+  name: Barra do Jacaré
+  zone: z_londrina
+  municipality: barra_do_jacare
+  type: city
+  latitude: -23.116
+  longitude: -50.1842
+  aliases:
+  - barra do jacaré
+  - barra do jacare
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102703
+  regiao_intermediaria_ibge: 4105
+- id: bela_vista_do_paraiso
+  name: Bela Vista do Paraíso
+  zone: z_londrina
+  municipality: bela_vista_do_paraiso
+  type: city
+  latitude: -22.9937
+  longitude: -51.1927
+  aliases:
+  - bela vista do paraíso
+  - bela vista do paraiso
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102802
+  regiao_intermediaria_ibge: 4105
+- id: bom_sucesso
+  name: Bom Sucesso
+  zone: z_londrina
+  municipality: bom_sucesso
+  type: city
+  latitude: -23.7063
+  longitude: -51.7671
+  aliases:
+  - bom sucesso
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103206
+  regiao_intermediaria_ibge: 4105
+- id: borrazopolis
+  name: Borrazópolis
+  zone: z_londrina
+  municipality: borrazopolis
+  type: city
+  latitude: -23.9366
+  longitude: -51.5875
+  aliases:
+  - borrazópolis
+  - borrazopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103305
+  regiao_intermediaria_ibge: 4105
+- id: cafeara
+  name: Cafeara
+  zone: z_londrina
+  municipality: cafeara
+  type: city
+  latitude: -22.789
+  longitude: -51.7142
+  aliases:
+  - cafeara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103404
+  regiao_intermediaria_ibge: 4105
+- id: california
+  name: Califórnia
+  zone: z_londrina
+  municipality: california
+  type: city
+  latitude: -23.6566
+  longitude: -51.3574
+  aliases:
+  - califórnia
+  - california
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103503
+  regiao_intermediaria_ibge: 4105
+- id: cambara
+  name: Cambará
+  zone: z_londrina
+  municipality: cambara
+  type: city
+  latitude: -23.0423
+  longitude: -50.0753
+  aliases:
+  - cambará
+  - cambara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103602
+  regiao_intermediaria_ibge: 4105
+- id: cambe
+  name: Cambé
+  zone: z_londrina
+  municipality: cambe
+  type: city
+  latitude: -23.2766
+  longitude: -51.2798
+  aliases:
+  - cambé
+  - cambe
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103701
+  regiao_intermediaria_ibge: 4105
+- id: cambira
+  name: Cambira
+  zone: z_londrina
+  municipality: cambira
+  type: city
+  latitude: -23.589
+  longitude: -51.5792
+  aliases:
+  - cambira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103800
+  regiao_intermediaria_ibge: 4105
+- id: candido_de_abreu
+  name: Cândido de Abreu
+  zone: z_londrina
+  municipality: candido_de_abreu
+  type: city
+  latitude: -24.5649
+  longitude: -51.3372
+  aliases:
+  - cândido de abreu
+  - candido de abreu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104402
+  regiao_intermediaria_ibge: 4105
+- id: carlopolis
+  name: Carlópolis
+  zone: z_londrina
+  municipality: carlopolis
+  type: city
+  latitude: -23.4269
+  longitude: -49.7235
+  aliases:
+  - carlópolis
+  - carlopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104709
+  regiao_intermediaria_ibge: 4105
+- id: centenario_do_sul
+  name: Centenário do Sul
+  zone: z_londrina
+  municipality: centenario_do_sul
+  type: city
+  latitude: -22.8188
+  longitude: -51.5973
+  aliases:
+  - centenário do sul
+  - centenario do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105102
+  regiao_intermediaria_ibge: 4105
+- id: congonhinhas
+  name: Congonhinhas
+  zone: z_londrina
+  municipality: congonhinhas
+  type: city
+  latitude: -23.5493
+  longitude: -50.5569
+  aliases:
+  - congonhinhas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106001
+  regiao_intermediaria_ibge: 4105
+- id: conselheiro_mairinck
+  name: Conselheiro Mairinck
+  zone: z_londrina
+  municipality: conselheiro_mairinck
+  type: city
+  latitude: -23.623
+  longitude: -50.1707
+  aliases:
+  - conselheiro mairinck
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106100
+  regiao_intermediaria_ibge: 4105
 - id: cornelio_procopio
   name: Cornélio Procópio
-  zone: z_norte
+  zone: z_londrina
   municipality: cornelio_procopio
   type: city
   latitude: -23.1829
   longitude: -50.6498
   aliases:
-  - cornelio procopio
   - cornélio procópio
+  - cornelio procopio
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4106407
+  regiao_intermediaria_ibge: 4105
+- id: cruzmaltina
+  name: Cruzmaltina
+  zone: z_londrina
+  municipality: cruzmaltina
+  type: city
+  latitude: -24.0132
+  longitude: -51.4563
+  aliases:
+  - cruzmaltina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106852
+  regiao_intermediaria_ibge: 4105
+- id: faxinal
+  name: Faxinal
+  zone: z_londrina
+  municipality: faxinal
+  type: city
+  latitude: -24.0077
+  longitude: -51.3227
+  aliases:
+  - faxinal
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107603
+  regiao_intermediaria_ibge: 4105
+- id: figueira
+  name: Figueira
+  zone: z_londrina
+  municipality: figueira
+  type: city
+  latitude: -23.8455
+  longitude: -50.4031
+  aliases:
+  - figueira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107751
+  regiao_intermediaria_ibge: 4105
+- id: florestopolis
+  name: Florestópolis
+  zone: z_londrina
+  municipality: florestopolis
+  type: city
+  latitude: -22.8623
+  longitude: -51.3882
+  aliases:
+  - florestópolis
+  - florestopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108007
+  regiao_intermediaria_ibge: 4105
+- id: godoy_moreira
+  name: Godoy Moreira
+  zone: z_londrina
+  municipality: godoy_moreira
+  type: city
+  latitude: -24.173
+  longitude: -51.9246
+  aliases:
+  - godoy moreira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108551
+  regiao_intermediaria_ibge: 4105
+- id: grandes_rios
+  name: Grandes Rios
+  zone: z_londrina
+  municipality: grandes_rios
+  type: city
+  latitude: -24.1466
+  longitude: -51.5094
+  aliases:
+  - grandes rios
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108700
+  regiao_intermediaria_ibge: 4105
+- id: guapirama
+  name: Guapirama
+  zone: z_londrina
+  municipality: guapirama
+  type: city
+  latitude: -23.5203
+  longitude: -50.0407
+  aliases:
+  - guapirama
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109005
+  regiao_intermediaria_ibge: 4105
+- id: guaraci
+  name: Guaraci
+  zone: z_londrina
+  municipality: guaraci
+  type: city
+  latitude: -22.9694
+  longitude: -51.6504
+  aliases:
+  - guaraci
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109203
+  regiao_intermediaria_ibge: 4105
+- id: ibaiti
+  name: Ibaiti
+  zone: z_londrina
+  municipality: ibaiti
+  type: city
+  latitude: -23.8478
+  longitude: -50.1932
+  aliases:
+  - ibaiti
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109708
+  regiao_intermediaria_ibge: 4105
+- id: ibipora
+  name: Ibiporã
+  zone: z_londrina
+  municipality: ibipora
+  type: city
+  latitude: -23.2659
+  longitude: -51.0522
+  aliases:
+  - ibiporã
+  - ibipora
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109807
+  regiao_intermediaria_ibge: 4105
+- id: itambaraca
+  name: Itambaracá
+  zone: z_londrina
+  municipality: itambaraca
+  type: city
+  latitude: -23.0181
+  longitude: -50.4097
+  aliases:
+  - itambaracá
+  - itambaraca
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111001
+  regiao_intermediaria_ibge: 4105
+- id: ivaipora
+  name: Ivaiporã
+  zone: z_londrina
+  municipality: ivaipora
+  type: city
+  latitude: -24.2485
+  longitude: -51.6754
+  aliases:
+  - ivaiporã
+  - ivaipora
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111506
+  regiao_intermediaria_ibge: 4105
+- id: jaboti
+  name: Jaboti
+  zone: z_londrina
+  municipality: jaboti
+  type: city
+  latitude: -23.7435
+  longitude: -50.0729
+  aliases:
+  - jaboti
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111704
+  regiao_intermediaria_ibge: 4105
+- id: jacarezinho
+  name: Jacarezinho
+  zone: z_londrina
+  municipality: jacarezinho
+  type: city
+  latitude: -23.1591
+  longitude: -49.9739
+  aliases:
+  - jacarezinho
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111803
+  regiao_intermediaria_ibge: 4105
+- id: jaguapita
+  name: Jaguapitã
+  zone: z_londrina
+  municipality: jaguapita
+  type: city
+  latitude: -23.1104
+  longitude: -51.5342
+  aliases:
+  - jaguapitã
+  - jaguapita
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111902
+  regiao_intermediaria_ibge: 4105
+- id: jandaia_do_sul
+  name: Jandaia do Sul
+  zone: z_londrina
+  municipality: jandaia_do_sul
+  type: city
+  latitude: -23.6011
+  longitude: -51.6448
+  aliases:
+  - jandaia do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112108
+  regiao_intermediaria_ibge: 4105
+- id: japira
+  name: Japira
+  zone: z_londrina
+  municipality: japira
+  type: city
+  latitude: -23.8142
+  longitude: -50.1422
+  aliases:
+  - japira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112306
+  regiao_intermediaria_ibge: 4105
+- id: jardim_alegre
+  name: Jardim Alegre
+  zone: z_londrina
+  municipality: jardim_alegre
+  type: city
+  latitude: -24.1809
+  longitude: -51.6902
+  aliases:
+  - jardim alegre
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112504
+  regiao_intermediaria_ibge: 4105
+- id: jataizinho
+  name: Jataizinho
+  zone: z_londrina
+  municipality: jataizinho
+  type: city
+  latitude: -23.2578
+  longitude: -50.9777
+  aliases:
+  - jataizinho
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112702
+  regiao_intermediaria_ibge: 4105
+- id: joaquim_tavora
+  name: Joaquim Távora
+  zone: z_londrina
+  municipality: joaquim_tavora
+  type: city
+  latitude: -23.4987
+  longitude: -49.909
+  aliases:
+  - joaquim távora
+  - joaquim tavora
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112801
+  regiao_intermediaria_ibge: 4105
+- id: jundiai_do_sul
+  name: Jundiaí do Sul
+  zone: z_londrina
+  municipality: jundiai_do_sul
+  type: city
+  latitude: -23.4357
+  longitude: -50.2496
+  aliases:
+  - jundiaí do sul
+  - jundiai do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112900
+  regiao_intermediaria_ibge: 4105
+- id: kalore
+  name: Kaloré
+  zone: z_londrina
+  municipality: kalore
+  type: city
+  latitude: -23.8188
+  longitude: -51.6687
+  aliases:
+  - kaloré
+  - kalore
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113106
+  regiao_intermediaria_ibge: 4105
+- id: leopolis
+  name: Leópolis
+  zone: z_londrina
+  municipality: leopolis
+  type: city
+  latitude: -23.0818
+  longitude: -50.7511
+  aliases:
+  - leópolis
+  - leopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113403
+  regiao_intermediaria_ibge: 4105
+- id: lidianopolis
+  name: Lidianópolis
+  zone: z_londrina
+  municipality: lidianopolis
+  type: city
+  latitude: -24.11
+  longitude: -51.6506
+  aliases:
+  - lidianópolis
+  - lidianopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113429
+  regiao_intermediaria_ibge: 4105
+- id: londrina
+  name: Londrina
+  zone: z_londrina
+  municipality: londrina
+  type: city
+  latitude: -23.304
+  longitude: -51.1691
+  aliases:
+  - londrina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113700
+  regiao_intermediaria_ibge: 4105
+- id: lunardelli
+  name: Lunardelli
+  zone: z_londrina
+  municipality: lunardelli
+  type: city
+  latitude: -24.0821
+  longitude: -51.7368
+  aliases:
+  - lunardelli
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113759
+  regiao_intermediaria_ibge: 4105
+- id: lupionopolis
+  name: Lupionópolis
+  zone: z_londrina
+  municipality: lupionopolis
+  type: city
+  latitude: -22.755
+  longitude: -51.6601
+  aliases:
+  - lupionópolis
+  - lupionopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113809
+  regiao_intermediaria_ibge: 4105
+- id: manoel_ribas
+  name: Manoel Ribas
+  zone: z_londrina
+  municipality: manoel_ribas
+  type: city
+  latitude: -24.5144
+  longitude: -51.6658
+  aliases:
+  - manoel ribas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114500
+  regiao_intermediaria_ibge: 4105
+- id: marilandia_do_sul
+  name: Marilândia do Sul
+  zone: z_londrina
+  municipality: marilandia_do_sul
+  type: city
+  latitude: -23.7425
+  longitude: -51.3137
+  aliases:
+  - marilândia do sul
+  - marilandia do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114906
+  regiao_intermediaria_ibge: 4105
+- id: marumbi
+  name: Marumbi
+  zone: z_londrina
+  municipality: marumbi
+  type: city
+  latitude: -23.7058
+  longitude: -51.6404
+  aliases:
+  - marumbi
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115507
+  regiao_intermediaria_ibge: 4105
+- id: maua_da_serra
+  name: Mauá da Serra
+  zone: z_londrina
+  municipality: maua_da_serra
+  type: city
+  latitude: -23.8988
+  longitude: -51.2277
+  aliases:
+  - mauá da serra
+  - maua da serra
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115754
+  regiao_intermediaria_ibge: 4105
+- id: miraselva
+  name: Miraselva
+  zone: z_londrina
+  municipality: miraselva
+  type: city
+  latitude: -22.9657
+  longitude: -51.4846
+  aliases:
+  - miraselva
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116000
+  regiao_intermediaria_ibge: 4105
+- id: nova_america_da_colina
+  name: Nova América da Colina
+  zone: z_londrina
+  municipality: nova_america_da_colina
+  type: city
+  latitude: -23.3308
+  longitude: -50.7168
+  aliases:
+  - nova américa da colina
+  - nova america da colina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116604
+  regiao_intermediaria_ibge: 4105
+- id: nova_fatima
+  name: Nova Fátima
+  zone: z_londrina
+  municipality: nova_fatima
+  type: city
+  latitude: -23.4324
+  longitude: -50.5665
+  aliases:
+  - nova fátima
+  - nova fatima
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117008
+  regiao_intermediaria_ibge: 4105
+- id: nova_santa_barbara
+  name: Nova Santa Bárbara
+  zone: z_londrina
+  municipality: nova_santa_barbara
+  type: city
+  latitude: -23.5865
+  longitude: -50.7598
+  aliases:
+  - nova santa bárbara
+  - nova santa barbara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117214
+  regiao_intermediaria_ibge: 4105
+- id: novo_itacolomi
+  name: Novo Itacolomi
+  zone: z_londrina
+  municipality: novo_itacolomi
+  type: city
+  latitude: -23.7631
+  longitude: -51.5079
+  aliases:
+  - novo itacolomi
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117297
+  regiao_intermediaria_ibge: 4105
+- id: pinhalao
+  name: Pinhalão
+  zone: z_londrina
+  municipality: pinhalao
+  type: city
+  latitude: -23.7982
+  longitude: -50.0536
+  aliases:
+  - pinhalão
+  - pinhalao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119202
+  regiao_intermediaria_ibge: 4105
+- id: pitangueiras
+  name: Pitangueiras
+  zone: z_londrina
+  municipality: pitangueiras
+  type: city
+  latitude: -23.2281
+  longitude: -51.5873
+  aliases:
+  - pitangueiras
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119657
+  regiao_intermediaria_ibge: 4105
+- id: porecatu
+  name: Porecatu
+  zone: z_londrina
+  municipality: porecatu
+  type: city
+  latitude: -22.7537
+  longitude: -51.3795
+  aliases:
+  - porecatu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120002
+  regiao_intermediaria_ibge: 4105
+- id: prado_ferreira
+  name: Prado Ferreira
+  zone: z_londrina
+  municipality: prado_ferreira
+  type: city
+  latitude: -23.0357
+  longitude: -51.4429
+  aliases:
+  - prado ferreira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120333
+  regiao_intermediaria_ibge: 4105
+- id: primeiro_de_maio
+  name: Primeiro de Maio
+  zone: z_londrina
+  municipality: primeiro_de_maio
+  type: city
+  latitude: -22.8517
+  longitude: -51.0293
+  aliases:
+  - primeiro de maio
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120507
+  regiao_intermediaria_ibge: 4105
+- id: quatigua
+  name: Quatiguá
+  zone: z_londrina
+  municipality: quatigua
+  type: city
+  latitude: -23.5671
+  longitude: -49.916
+  aliases:
+  - quatiguá
+  - quatigua
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120705
+  regiao_intermediaria_ibge: 4105
+- id: rancho_alegre
+  name: Rancho Alegre
+  zone: z_londrina
+  municipality: rancho_alegre
+  type: city
+  latitude: -23.0676
+  longitude: -50.9145
+  aliases:
+  - rancho alegre
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121307
+  regiao_intermediaria_ibge: 4105
+- id: ribeirao_claro
+  name: Ribeirão Claro
+  zone: z_londrina
+  municipality: ribeirao_claro
+  type: city
+  latitude: -23.1941
+  longitude: -49.7597
+  aliases:
+  - ribeirão claro
+  - ribeirao claro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121802
+  regiao_intermediaria_ibge: 4105
+- id: ribeirao_do_pinhal
+  name: Ribeirão do Pinhal
+  zone: z_londrina
+  municipality: ribeirao_do_pinhal
+  type: city
+  latitude: -23.4091
+  longitude: -50.3601
+  aliases:
+  - ribeirão do pinhal
+  - ribeirao do pinhal
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121901
+  regiao_intermediaria_ibge: 4105
+- id: rio_bom
+  name: Rio Bom
+  zone: z_londrina
+  municipality: rio_bom
+  type: city
+  latitude: -23.7606
+  longitude: -51.4122
+  aliases:
+  - rio bom
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122107
+  regiao_intermediaria_ibge: 4105
+- id: rio_branco_do_ivai
+  name: Rio Branco do Ivaí
+  zone: z_londrina
+  municipality: rio_branco_do_ivai
+  type: city
+  latitude: -24.3244
+  longitude: -51.3187
+  aliases:
+  - rio branco do ivaí
+  - rio branco do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122172
+  regiao_intermediaria_ibge: 4105
+- id: rolandia
+  name: Rolândia
+  zone: z_londrina
+  municipality: rolandia
+  type: city
+  latitude: -23.3101
+  longitude: -51.3659
+  aliases:
+  - rolândia
+  - rolandia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122404
+  regiao_intermediaria_ibge: 4105
+- id: rosario_do_ivai
+  name: Rosário do Ivaí
+  zone: z_londrina
+  municipality: rosario_do_ivai
+  type: city
+  latitude: -24.2682
+  longitude: -51.272
+  aliases:
+  - rosário do ivaí
+  - rosario do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122651
+  regiao_intermediaria_ibge: 4105
+- id: sabaudia
+  name: Sabáudia
+  zone: z_londrina
+  municipality: sabaudia
+  type: city
+  latitude: -23.3155
+  longitude: -51.555
+  aliases:
+  - sabáudia
+  - sabaudia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122701
+  regiao_intermediaria_ibge: 4105
+- id: salto_do_itarare
+  name: Salto do Itararé
+  zone: z_londrina
+  municipality: salto_do_itarare
+  type: city
+  latitude: -23.6074
+  longitude: -49.6354
+  aliases:
+  - salto do itararé
+  - salto do itarare
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122909
+  regiao_intermediaria_ibge: 4105
+- id: santa_amelia
+  name: Santa Amélia
+  zone: z_londrina
+  municipality: santa_amelia
+  type: city
+  latitude: -23.2654
+  longitude: -50.4288
+  aliases:
+  - santa amélia
+  - santa amelia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123105
+  regiao_intermediaria_ibge: 4105
+- id: santa_cecilia_do_pavao
+  name: Santa Cecília do Pavão
+  zone: z_londrina
+  municipality: santa_cecilia_do_pavao
+  type: city
+  latitude: -23.5201
+  longitude: -50.7835
+  aliases:
+  - santa cecília do pavão
+  - santa cecilia do pavao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123204
+  regiao_intermediaria_ibge: 4105
+- id: santa_mariana
+  name: Santa Mariana
+  zone: z_londrina
+  municipality: santa_mariana
+  type: city
+  latitude: -23.1465
+  longitude: -50.5167
+  aliases:
+  - santa mariana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123907
+  regiao_intermediaria_ibge: 4105
+- id: santana_do_itarare
+  name: Santana do Itararé
+  zone: z_londrina
+  municipality: santana_do_itarare
+  type: city
+  latitude: -23.7587
+  longitude: -49.6293
+  aliases:
+  - santana do itararé
+  - santana do itarare
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124004
+  regiao_intermediaria_ibge: 4105
+- id: santo_antonio_da_platina
+  name: Santo Antônio da Platina
+  zone: z_londrina
+  municipality: santo_antonio_da_platina
+  type: city
+  latitude: -23.2959
+  longitude: -50.0815
+  aliases:
+  - santo antônio da platina
+  - santo antonio da platina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124103
+  regiao_intermediaria_ibge: 4105
+- id: santo_antonio_do_paraiso
+  name: Santo Antônio do Paraíso
+  zone: z_londrina
+  municipality: santo_antonio_do_paraiso
+  type: city
+  latitude: -23.4969
+  longitude: -50.6455
+  aliases:
+  - santo antônio do paraíso
+  - santo antonio do paraiso
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124301
+  regiao_intermediaria_ibge: 4105
+- id: sao_jeronimo_da_serra
+  name: São Jerônimo da Serra
+  zone: z_londrina
+  municipality: sao_jeronimo_da_serra
+  type: city
+  latitude: -23.7218
+  longitude: -50.7475
+  aliases:
+  - são jerônimo da serra
+  - sao jeronimo da serra
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124707
+  regiao_intermediaria_ibge: 4105
+- id: sao_joao_do_ivai
+  name: São João do Ivaí
+  zone: z_londrina
+  municipality: sao_joao_do_ivai
+  type: city
+  latitude: -23.9833
+  longitude: -51.8215
+  aliases:
+  - são joão do ivaí
+  - sao joao do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125001
+  regiao_intermediaria_ibge: 4105
+- id: sao_jose_da_boa_vista
+  name: São José da Boa Vista
+  zone: z_londrina
+  municipality: sao_jose_da_boa_vista
+  type: city
+  latitude: -23.9122
+  longitude: -49.6577
+  aliases:
+  - são josé da boa vista
+  - sao jose da boa vista
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125407
+  regiao_intermediaria_ibge: 4105
+- id: sao_pedro_do_ivai
+  name: São Pedro do Ivaí
+  zone: z_londrina
+  municipality: sao_pedro_do_ivai
+  type: city
+  latitude: -23.8634
+  longitude: -51.8568
+  aliases:
+  - são pedro do ivaí
+  - sao pedro do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125803
+  regiao_intermediaria_ibge: 4105
+- id: sao_sebastiao_da_amoreira
+  name: São Sebastião da Amoreira
+  zone: z_londrina
+  municipality: sao_sebastiao_da_amoreira
+  type: city
+  latitude: -23.4656
+  longitude: -50.7625
+  aliases:
+  - são sebastião da amoreira
+  - sao sebastiao da amoreira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126009
+  regiao_intermediaria_ibge: 4105
+- id: sapopema
+  name: Sapopema
+  zone: z_londrina
+  municipality: sapopema
+  type: city
+  latitude: -23.9078
+  longitude: -50.5801
+  aliases:
+  - sapopema
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126207
+  regiao_intermediaria_ibge: 4105
+- id: sertaneja
+  name: Sertaneja
+  zone: z_londrina
+  municipality: sertaneja
+  type: city
+  latitude: -23.0361
+  longitude: -50.8317
+  aliases:
+  - sertaneja
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126405
+  regiao_intermediaria_ibge: 4105
+- id: sertanopolis
+  name: Sertanópolis
+  zone: z_londrina
+  municipality: sertanopolis
+  type: city
+  latitude: -23.0571
+  longitude: -51.0399
+  aliases:
+  - sertanópolis
+  - sertanopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126504
+  regiao_intermediaria_ibge: 4105
+- id: siqueira_campos
+  name: Siqueira Campos
+  zone: z_londrina
+  municipality: siqueira_campos
+  type: city
+  latitude: -23.6875
+  longitude: -49.8304
+  aliases:
+  - siqueira campos
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126603
+  regiao_intermediaria_ibge: 4105
+- id: tamarana
+  name: Tamarana
+  zone: z_londrina
+  municipality: tamarana
+  type: city
+  latitude: -23.7204
+  longitude: -51.0991
+  aliases:
+  - tamarana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126678
+  regiao_intermediaria_ibge: 4105
+- id: tomazina
+  name: Tomazina
+  zone: z_londrina
+  municipality: tomazina
+  type: city
+  latitude: -23.7796
+  longitude: -49.9499
+  aliases:
+  - tomazina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127809
+  regiao_intermediaria_ibge: 4105
+- id: urai
+  name: Uraí
+  zone: z_londrina
+  municipality: urai
+  type: city
+  latitude: -23.2
+  longitude: -50.7939
+  aliases:
+  - uraí
+  - urai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128401
+  regiao_intermediaria_ibge: 4105
+- id: wenceslau_braz
+  name: Wenceslau Braz
+  zone: z_londrina
+  municipality: wenceslau_braz
+  type: city
+  latitude: -23.8742
+  longitude: -49.8032
+  aliases:
+  - wenceslau braz
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128500
+  regiao_intermediaria_ibge: 4105
+- id: altamira_do_parana
+  name: Altamira do Paraná
+  zone: z_maringa
+  municipality: altamira_do_parana
+  type: city
+  latitude: -24.7983
+  longitude: -52.7128
+  aliases:
+  - altamira do paraná
+  - altamira do parana
+  sample_tier: 1
+  spatial_fit: alto
+  ibge: 4100459
+  regiao_intermediaria_ibge: 4104
+- id: alto_paraiso
+  name: Alto Paraíso
+  zone: z_maringa
+  municipality: alto_paraiso
+  type: city
+  latitude: -26.1146
+  longitude: -52.7469
+  aliases:
+  - alto paraíso
+  - alto paraiso
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128625
+  regiao_intermediaria_ibge: 4104
+- id: alto_parana
+  name: Alto Paraná
+  zone: z_maringa
+  municipality: alto_parana
+  type: city
+  latitude: -23.1312
+  longitude: -52.3189
+  aliases:
+  - alto paraná
+  - alto parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4100608
+  regiao_intermediaria_ibge: 4104
+- id: alto_piquiri
+  name: Alto Piquiri
+  zone: z_maringa
+  municipality: alto_piquiri
+  type: city
+  latitude: -24.0224
+  longitude: -53.44
+  aliases:
+  - alto piquiri
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4100707
+  regiao_intermediaria_ibge: 4104
+- id: altonia
+  name: Altônia
+  zone: z_maringa
+  municipality: altonia
+  type: city
+  latitude: -23.8759
+  longitude: -53.8958
+  aliases:
+  - altônia
+  - altonia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4100509
+  regiao_intermediaria_ibge: 4104
+- id: amapora
+  name: Amaporã
+  zone: z_maringa
+  municipality: amapora
+  type: city
+  latitude: -23.0943
+  longitude: -52.7866
+  aliases:
+  - amaporã
+  - amapora
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4100905
+  regiao_intermediaria_ibge: 4104
+- id: angulo
+  name: Ângulo
+  zone: z_maringa
+  municipality: angulo
+  type: city
+  latitude: -23.1946
+  longitude: -51.9154
+  aliases:
+  - ângulo
+  - angulo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101150
+  regiao_intermediaria_ibge: 4104
+- id: araruna
+  name: Araruna
+  zone: z_maringa
+  municipality: araruna
+  type: city
+  latitude: -23.9315
+  longitude: -52.5021
+  aliases:
+  - araruna
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101705
+  regiao_intermediaria_ibge: 4104
+- id: astorga
+  name: Astorga
+  zone: z_maringa
+  municipality: astorga
+  type: city
+  latitude: -23.2318
+  longitude: -51.6668
+  aliases:
+  - astorga
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102109
+  regiao_intermediaria_ibge: 4104
+- id: atalaia
+  name: Atalaia
+  zone: z_maringa
+  municipality: atalaia
+  type: city
+  latitude: -23.1517
+  longitude: -52.0551
+  aliases:
+  - atalaia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102208
+  regiao_intermediaria_ibge: 4104
+- id: barbosa_ferraz
+  name: Barbosa Ferraz
+  zone: z_maringa
+  municipality: barbosa_ferraz
+  type: city
+  latitude: -24.0334
+  longitude: -52.004
+  aliases:
+  - barbosa ferraz
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102505
+  regiao_intermediaria_ibge: 4104
+- id: boa_esperanca
+  name: Boa Esperança
+  zone: z_maringa
+  municipality: boa_esperanca
+  type: city
+  latitude: -24.2467
+  longitude: -52.7876
+  aliases:
+  - boa esperança
+  - boa esperanca
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103008
+  regiao_intermediaria_ibge: 4104
+- id: brasilandia_do_sul
+  name: Brasilândia do Sul
+  zone: z_maringa
+  municipality: brasilandia_do_sul
+  type: city
+  latitude: -24.1978
+  longitude: -53.5275
+  aliases:
+  - brasilândia do sul
+  - brasilandia do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103370
+  regiao_intermediaria_ibge: 4104
+- id: cafezal_do_sul
+  name: Cafezal do Sul
+  zone: z_maringa
+  municipality: cafezal_do_sul
+  type: city
+  latitude: -23.9005
+  longitude: -53.5124
+  aliases:
+  - cafezal do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103479
+  regiao_intermediaria_ibge: 4104
+- id: campina_da_lagoa
+  name: Campina da Lagoa
+  zone: z_maringa
+  municipality: campina_da_lagoa
+  type: city
+  latitude: -24.5893
+  longitude: -52.7976
+  aliases:
+  - campina da lagoa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103909
+  regiao_intermediaria_ibge: 4104
+- id: campo_mourao
+  name: Campo Mourão
+  zone: z_maringa
+  municipality: campo_mourao
+  type: city
+  latitude: -24.0463
+  longitude: -52.378
+  aliases:
+  - campo mourão
+  - campo mourao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104303
+  regiao_intermediaria_ibge: 4104
+- id: cianorte
+  name: Cianorte
+  zone: z_maringa
+  municipality: cianorte
+  type: city
+  latitude: -23.6599
+  longitude: -52.6054
+  aliases:
+  - cianorte
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105508
+  regiao_intermediaria_ibge: 4104
+- id: cidade_gaucha
+  name: Cidade Gaúcha
+  zone: z_maringa
+  municipality: cidade_gaucha
+  type: city
+  latitude: -23.3772
+  longitude: -52.9436
+  aliases:
+  - cidade gaúcha
+  - cidade gaucha
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105607
+  regiao_intermediaria_ibge: 4104
+- id: colorado
+  name: Colorado
+  zone: z_maringa
+  municipality: colorado
+  type: city
+  latitude: -22.8374
+  longitude: -51.9743
+  aliases:
+  - colorado
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105904
+  regiao_intermediaria_ibge: 4104
+- id: corumbatai_do_sul
+  name: Corumbataí do Sul
+  zone: z_maringa
+  municipality: corumbatai_do_sul
+  type: city
+  latitude: -24.101
+  longitude: -52.1177
+  aliases:
+  - corumbataí do sul
+  - corumbatai do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106555
+  regiao_intermediaria_ibge: 4104
+- id: cruzeiro_do_oeste
+  name: Cruzeiro do Oeste
+  zone: z_maringa
+  municipality: cruzeiro_do_oeste
+  type: city
+  latitude: -23.7799
+  longitude: -53.0774
+  aliases:
+  - cruzeiro do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106605
+  regiao_intermediaria_ibge: 4104
+- id: cruzeiro_do_sul
+  name: Cruzeiro do Sul
+  zone: z_maringa
+  municipality: cruzeiro_do_sul
+  type: city
+  latitude: -22.9624
+  longitude: -52.1622
+  aliases:
+  - cruzeiro do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106704
+  regiao_intermediaria_ibge: 4104
+- id: diamante_do_norte
+  name: Diamante do Norte
+  zone: z_maringa
+  municipality: diamante_do_norte
+  type: city
+  latitude: -22.655
+  longitude: -52.8617
+  aliases:
+  - diamante do norte
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107108
+  regiao_intermediaria_ibge: 4104
+- id: douradina
+  name: Douradina
+  zone: z_maringa
+  municipality: douradina
+  type: city
+  latitude: -23.3807
+  longitude: -53.2918
+  aliases:
+  - douradina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107256
+  regiao_intermediaria_ibge: 4104
+- id: doutor_camargo
+  name: Doutor Camargo
+  zone: z_maringa
+  municipality: doutor_camargo
+  type: city
+  latitude: -23.5582
+  longitude: -52.2178
+  aliases:
+  - doutor camargo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107306
+  regiao_intermediaria_ibge: 4104
+- id: engenheiro_beltrao
+  name: Engenheiro Beltrão
+  zone: z_maringa
+  municipality: engenheiro_beltrao
+  type: city
+  latitude: -23.797
+  longitude: -52.2659
+  aliases:
+  - engenheiro beltrão
+  - engenheiro beltrao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107504
+  regiao_intermediaria_ibge: 4104
+- id: esperanca_nova
+  name: Esperança Nova
+  zone: z_maringa
+  municipality: esperanca_nova
+  type: city
+  latitude: -23.7238
+  longitude: -53.811
+  aliases:
+  - esperança nova
+  - esperanca nova
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107520
+  regiao_intermediaria_ibge: 4104
+- id: farol
+  name: Farol
+  zone: z_maringa
+  municipality: farol
+  type: city
+  latitude: -24.0958
+  longitude: -52.6217
+  aliases:
+  - farol
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107553
+  regiao_intermediaria_ibge: 4104
+- id: fenix
+  name: Fênix
+  zone: z_maringa
+  municipality: fenix
+  type: city
+  latitude: -23.9135
+  longitude: -51.9805
+  aliases:
+  - fênix
+  - fenix
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107702
+  regiao_intermediaria_ibge: 4104
+- id: florai
+  name: Floraí
+  zone: z_maringa
+  municipality: florai
+  type: city
+  latitude: -23.3178
+  longitude: -52.3029
+  aliases:
+  - floraí
+  - florai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107801
+  regiao_intermediaria_ibge: 4104
+- id: floresta
+  name: Floresta
+  zone: z_maringa
+  municipality: floresta
+  type: city
+  latitude: -23.6031
+  longitude: -52.0807
+  aliases:
+  - floresta
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107900
+  regiao_intermediaria_ibge: 4104
+- id: florida
+  name: Flórida
+  zone: z_maringa
+  municipality: florida
+  type: city
+  latitude: -23.0847
+  longitude: -51.9546
+  aliases:
+  - flórida
+  - florida
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108106
+  regiao_intermediaria_ibge: 4104
+- id: francisco_alves
+  name: Francisco Alves
+  zone: z_maringa
+  municipality: francisco_alves
+  type: city
+  latitude: -24.0667
+  longitude: -53.8461
+  aliases:
+  - francisco alves
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108320
+  regiao_intermediaria_ibge: 4104
+- id: goioere
+  name: Goioerê
+  zone: z_maringa
+  municipality: goioere
+  type: city
+  latitude: -24.1835
+  longitude: -53.0248
+  aliases:
+  - goioerê
+  - goioere
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108601
+  regiao_intermediaria_ibge: 4104
+- id: guairaca
+  name: Guairaçá
+  zone: z_maringa
+  municipality: guairaca
+  type: city
+  latitude: -22.932
+  longitude: -52.6906
+  aliases:
+  - guairaçá
+  - guairaca
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108908
+  regiao_intermediaria_ibge: 4104
+- id: guaporema
+  name: Guaporema
+  zone: z_maringa
+  municipality: guaporema
+  type: city
+  latitude: -23.3402
+  longitude: -52.7786
+  aliases:
+  - guaporema
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109104
+  regiao_intermediaria_ibge: 4104
+- id: icaraima
+  name: Icaraíma
+  zone: z_maringa
+  municipality: icaraima
+  type: city
+  latitude: -23.3944
+  longitude: -53.615
+  aliases:
+  - icaraíma
+  - icaraima
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109906
+  regiao_intermediaria_ibge: 4104
+- id: iguaracu
+  name: Iguaraçu
+  zone: z_maringa
+  municipality: iguaracu
+  type: city
+  latitude: -23.1949
+  longitude: -51.8256
+  aliases:
+  - iguaraçu
+  - iguaracu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110003
+  regiao_intermediaria_ibge: 4104
+- id: inaja
+  name: Inajá
+  zone: z_maringa
+  municipality: inaja
+  type: city
+  latitude: -22.7509
+  longitude: -52.1995
+  aliases:
+  - inajá
+  - inaja
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110300
+  regiao_intermediaria_ibge: 4104
+- id: indianopolis
+  name: Indianópolis
+  zone: z_maringa
+  municipality: indianopolis
+  type: city
+  latitude: -23.4762
+  longitude: -52.6989
+  aliases:
+  - indianópolis
+  - indianopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110409
+  regiao_intermediaria_ibge: 4104
+- id: ipora
+  name: Iporã
+  zone: z_maringa
+  municipality: ipora
+  type: city
+  latitude: -24.0083
+  longitude: -53.706
+  aliases:
+  - iporã
+  - ipora
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110607
+  regiao_intermediaria_ibge: 4104
+- id: iretama
+  name: Iretama
+  zone: z_maringa
+  municipality: iretama
+  type: city
+  latitude: -24.4253
+  longitude: -52.1012
+  aliases:
+  - iretama
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110805
+  regiao_intermediaria_ibge: 4104
+- id: itaguaje
+  name: Itaguajé
+  zone: z_maringa
+  municipality: itaguaje
+  type: city
+  latitude: -22.6183
+  longitude: -51.9674
+  aliases:
+  - itaguajé
+  - itaguaje
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110904
+  regiao_intermediaria_ibge: 4104
+- id: itambe
+  name: Itambé
+  zone: z_maringa
+  municipality: itambe
+  type: city
+  latitude: -23.6601
+  longitude: -51.9912
+  aliases:
+  - itambé
+  - itambe
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111100
+  regiao_intermediaria_ibge: 4104
+- id: itauna_do_sul
+  name: Itaúna do Sul
+  zone: z_maringa
+  municipality: itauna_do_sul
+  type: city
+  latitude: -22.7289
+  longitude: -52.8874
+  aliases:
+  - itaúna do sul
+  - itauna do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111308
+  regiao_intermediaria_ibge: 4104
+- id: ivate
+  name: Ivaté
+  zone: z_maringa
+  municipality: ivate
+  type: city
+  latitude: -23.4072
+  longitude: -53.3687
+  aliases:
+  - ivaté
+  - ivate
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111555
+  regiao_intermediaria_ibge: 4104
+- id: ivatuba
+  name: Ivatuba
+  zone: z_maringa
+  municipality: ivatuba
+  type: city
+  latitude: -23.6187
+  longitude: -52.2203
+  aliases:
+  - ivatuba
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111605
+  regiao_intermediaria_ibge: 4104
+- id: janiopolis
+  name: Janiópolis
+  zone: z_maringa
+  municipality: janiopolis
+  type: city
+  latitude: -24.1401
+  longitude: -52.7784
+  aliases:
+  - janiópolis
+  - janiopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112207
+  regiao_intermediaria_ibge: 4104
+- id: japura
+  name: Japurá
+  zone: z_maringa
+  municipality: japura
+  type: city
+  latitude: -23.4693
+  longitude: -52.5557
+  aliases:
+  - japurá
+  - japura
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112405
+  regiao_intermediaria_ibge: 4104
+- id: jardim_olinda
+  name: Jardim Olinda
+  zone: z_maringa
+  municipality: jardim_olinda
+  type: city
+  latitude: -22.5523
+  longitude: -52.0503
+  aliases:
+  - jardim olinda
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112603
+  regiao_intermediaria_ibge: 4104
+- id: juranda
+  name: Juranda
+  zone: z_maringa
+  municipality: juranda
+  type: city
+  latitude: -24.4209
+  longitude: -52.8413
+  aliases:
+  - juranda
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112959
+  regiao_intermediaria_ibge: 4104
+- id: jussara
+  name: Jussara
+  zone: z_maringa
+  municipality: jussara
+  type: city
+  latitude: -23.6219
+  longitude: -52.4693
+  aliases:
+  - jussara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113007
+  regiao_intermediaria_ibge: 4104
+- id: loanda
+  name: Loanda
+  zone: z_maringa
+  municipality: loanda
+  type: city
+  latitude: -22.9232
+  longitude: -53.1362
+  aliases:
+  - loanda
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113502
+  regiao_intermediaria_ibge: 4104
+- id: lobato
+  name: Lobato
+  zone: z_maringa
+  municipality: lobato
+  type: city
+  latitude: -23.0058
+  longitude: -51.9524
+  aliases:
+  - lobato
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113601
+  regiao_intermediaria_ibge: 4104
+- id: luiziana
+  name: Luiziana
+  zone: z_maringa
+  municipality: luiziana
+  type: city
+  latitude: -24.2853
+  longitude: -52.269
+  aliases:
+  - luiziana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113734
+  regiao_intermediaria_ibge: 4104
+- id: mambore
+  name: Mamborê
+  zone: z_maringa
+  municipality: mambore
+  type: city
+  latitude: -24.317
+  longitude: -52.5271
+  aliases:
+  - mamborê
+  - mambore
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114005
+  regiao_intermediaria_ibge: 4104
+- id: mandaguacu
+  name: Mandaguaçu
+  zone: z_maringa
+  municipality: mandaguacu
+  type: city
+  latitude: -23.3458
+  longitude: -52.0944
+  aliases:
+  - mandaguaçu
+  - mandaguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114104
+  regiao_intermediaria_ibge: 4104
+- id: mandaguari
+  name: Mandaguari
+  zone: z_maringa
+  municipality: mandaguari
+  type: city
+  latitude: -23.5446
+  longitude: -51.671
+  aliases:
+  - mandaguari
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114203
+  regiao_intermediaria_ibge: 4104
+- id: maria_helena
+  name: Maria Helena
+  zone: z_maringa
+  municipality: maria_helena
+  type: city
+  latitude: -23.6158
+  longitude: -53.2053
+  aliases:
+  - maria helena
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114708
+  regiao_intermediaria_ibge: 4104
+- id: marialva
+  name: Marialva
+  zone: z_maringa
+  municipality: marialva
+  type: city
+  latitude: -23.4843
+  longitude: -51.7928
+  aliases:
+  - marialva
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114807
+  regiao_intermediaria_ibge: 4104
+- id: marilena
+  name: Marilena
+  zone: z_maringa
+  municipality: marilena
+  type: city
+  latitude: -22.7336
+  longitude: -53.0402
+  aliases:
+  - marilena
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115002
+  regiao_intermediaria_ibge: 4104
+- id: mariluz
+  name: Mariluz
+  zone: z_maringa
+  municipality: mariluz
+  type: city
+  latitude: -24.0089
+  longitude: -53.1432
+  aliases:
+  - mariluz
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115101
+  regiao_intermediaria_ibge: 4104
 - id: maringa
   name: Maringá
-  zone: z_noroeste
+  zone: z_maringa
   municipality: maringa
   type: city
   latitude: -23.4205
   longitude: -51.9333
   aliases:
-  - maringa
   - maringá
-  sample_tier: 1
+  - maringa
+  sample_tier: 2
   spatial_fit: alto
   ibge: 4115200
+  regiao_intermediaria_ibge: 4104
+- id: mirador
+  name: Mirador
+  zone: z_maringa
+  municipality: mirador
+  type: city
+  latitude: -23.255
+  longitude: -52.7761
+  aliases:
+  - mirador
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115903
+  regiao_intermediaria_ibge: 4104
+- id: moreira_sales
+  name: Moreira Sales
+  zone: z_maringa
+  municipality: moreira_sales
+  type: city
+  latitude: -24.0509
+  longitude: -53.0102
+  aliases:
+  - moreira sales
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116109
+  regiao_intermediaria_ibge: 4104
+- id: munhoz_de_melo
+  name: Munhoz de Melo
+  zone: z_maringa
+  municipality: munhoz_de_melo
+  type: city
+  latitude: -23.1487
+  longitude: -51.7737
+  aliases:
+  - munhoz de melo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116307
+  regiao_intermediaria_ibge: 4104
+- id: nossa_senhora_das_gracas
+  name: Nossa Senhora das Graças
+  zone: z_maringa
+  municipality: nossa_senhora_das_gracas
+  type: city
+  latitude: -22.9129
+  longitude: -51.7978
+  aliases:
+  - nossa senhora das graças
+  - nossa senhora das gracas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116406
+  regiao_intermediaria_ibge: 4104
+- id: nova_alianca_do_ivai
+  name: Nova Aliança do Ivaí
+  zone: z_maringa
+  municipality: nova_alianca_do_ivai
+  type: city
+  latitude: -23.1763
+  longitude: -52.6032
+  aliases:
+  - nova aliança do ivaí
+  - nova alianca do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116505
+  regiao_intermediaria_ibge: 4104
+- id: nova_cantu
+  name: Nova Cantu
+  zone: z_maringa
+  municipality: nova_cantu
+  type: city
+  latitude: -24.6723
+  longitude: -52.5661
+  aliases:
+  - nova cantu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116802
+  regiao_intermediaria_ibge: 4104
+- id: nova_esperanca
+  name: Nova Esperança
+  zone: z_maringa
+  municipality: nova_esperanca
+  type: city
+  latitude: -23.182
+  longitude: -52.2031
+  aliases:
+  - nova esperança
+  - nova esperanca
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116901
+  regiao_intermediaria_ibge: 4104
+- id: nova_londrina
+  name: Nova Londrina
+  zone: z_maringa
+  municipality: nova_londrina
+  type: city
+  latitude: -22.7639
+  longitude: -52.9868
+  aliases:
+  - nova londrina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117107
+  regiao_intermediaria_ibge: 4104
+- id: nova_olimpia
+  name: Nova Olímpia
+  zone: z_maringa
+  municipality: nova_olimpia
+  type: city
+  latitude: -23.4703
+  longitude: -53.0898
+  aliases:
+  - nova olímpia
+  - nova olimpia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117206
+  regiao_intermediaria_ibge: 4104
+- id: ourizona
+  name: Ourizona
+  zone: z_maringa
+  municipality: ourizona
+  type: city
+  latitude: -23.4053
+  longitude: -52.1964
+  aliases:
+  - ourizona
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117404
+  regiao_intermediaria_ibge: 4104
+- id: paicandu
+  name: Paiçandu
+  zone: z_maringa
+  municipality: paicandu
+  type: city
+  latitude: -23.4555
+  longitude: -52.046
+  aliases:
+  - paiçandu
+  - paicandu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117503
+  regiao_intermediaria_ibge: 4104
+- id: paraiso_do_norte
+  name: Paraíso do Norte
+  zone: z_maringa
+  municipality: paraiso_do_norte
+  type: city
+  latitude: -23.2824
+  longitude: -52.6054
+  aliases:
+  - paraíso do norte
+  - paraiso do norte
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118006
+  regiao_intermediaria_ibge: 4104
+- id: paranacity
+  name: Paranacity
+  zone: z_maringa
+  municipality: paranacity
+  type: city
+  latitude: -22.9297
+  longitude: -52.1549
+  aliases:
+  - paranacity
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118105
+  regiao_intermediaria_ibge: 4104
+- id: paranapoema
+  name: Paranapoema
+  zone: z_maringa
+  municipality: paranapoema
+  type: city
+  latitude: -22.6412
+  longitude: -52.0905
+  aliases:
+  - paranapoema
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118303
+  regiao_intermediaria_ibge: 4104
+- id: paranavai
+  name: Paranavaí
+  zone: z_maringa
+  municipality: paranavai
+  type: city
+  latitude: -23.0816
+  longitude: -52.4617
+  aliases:
+  - paranavaí
+  - paranavai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118402
+  regiao_intermediaria_ibge: 4104
+- id: peabiru
+  name: Peabiru
+  zone: z_maringa
+  municipality: peabiru
+  type: city
+  latitude: -23.914
+  longitude: -52.3431
+  aliases:
+  - peabiru
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118808
+  regiao_intermediaria_ibge: 4104
+- id: perobal
+  name: Perobal
+  zone: z_maringa
+  municipality: perobal
+  type: city
+  latitude: -23.8949
+  longitude: -53.4098
+  aliases:
+  - perobal
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118857
+  regiao_intermediaria_ibge: 4104
+- id: perola
+  name: Pérola
+  zone: z_maringa
+  municipality: perola
+  type: city
+  latitude: -23.8039
+  longitude: -53.6834
+  aliases:
+  - pérola
+  - perola
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118907
+  regiao_intermediaria_ibge: 4104
+- id: planaltina_do_parana
+  name: Planaltina do Paraná
+  zone: z_maringa
+  municipality: planaltina_do_parana
+  type: city
+  latitude: -23.0101
+  longitude: -52.9162
+  aliases:
+  - planaltina do paraná
+  - planaltina do parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119707
+  regiao_intermediaria_ibge: 4104
+- id: porto_rico
+  name: Porto Rico
+  zone: z_maringa
+  municipality: porto_rico
+  type: city
+  latitude: -22.7747
+  longitude: -53.2677
+  aliases:
+  - porto rico
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120200
+  regiao_intermediaria_ibge: 4104
+- id: presidente_castelo_branco
+  name: Presidente Castelo Branco
+  zone: z_maringa
+  municipality: presidente_castelo_branco
+  type: city
+  latitude: -23.2782
+  longitude: -52.1536
+  aliases:
+  - presidente castelo branco
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120408
+  regiao_intermediaria_ibge: 4104
+- id: quarto_centenario
+  name: Quarto Centenário
+  zone: z_maringa
+  municipality: quarto_centenario
+  type: city
+  latitude: -24.2775
+  longitude: -53.0759
+  aliases:
+  - quarto centenário
+  - quarto centenario
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120655
+  regiao_intermediaria_ibge: 4104
+- id: querencia_do_norte
+  name: Querência do Norte
+  zone: z_maringa
+  municipality: querencia_do_norte
+  type: city
+  latitude: -23.0838
+  longitude: -53.483
+  aliases:
+  - querência do norte
+  - querencia do norte
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121000
+  regiao_intermediaria_ibge: 4104
+- id: quinta_do_sol
+  name: Quinta do Sol
+  zone: z_maringa
+  municipality: quinta_do_sol
+  type: city
+  latitude: -23.8533
+  longitude: -52.1309
+  aliases:
+  - quinta do sol
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121109
+  regiao_intermediaria_ibge: 4104
+- id: rancho_alegre_d_oeste
+  name: Rancho Alegre D'Oeste
+  zone: z_maringa
+  municipality: rancho_alegre_d_oeste
+  type: city
+  latitude: -24.3065
+  longitude: -52.9552
+  aliases:
+  - rancho alegre d'oeste
+  - rancho alegre d oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121356
+  regiao_intermediaria_ibge: 4104
+- id: roncador
+  name: Roncador
+  zone: z_maringa
+  municipality: roncador
+  type: city
+  latitude: -24.5958
+  longitude: -52.2716
+  aliases:
+  - roncador
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122503
+  regiao_intermediaria_ibge: 4104
+- id: rondon
+  name: Rondon
+  zone: z_maringa
+  municipality: rondon
+  type: city
+  latitude: -23.412
+  longitude: -52.7659
+  aliases:
+  - rondon
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122602
+  regiao_intermediaria_ibge: 4104
+- id: santa_cruz_de_monte_castelo
+  name: Santa Cruz de Monte Castelo
+  zone: z_maringa
+  municipality: santa_cruz_de_monte_castelo
+  type: city
+  latitude: -22.9582
+  longitude: -53.2949
+  aliases:
+  - santa cruz de monte castelo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123303
+  regiao_intermediaria_ibge: 4104
+- id: santa_fe
+  name: Santa Fé
+  zone: z_maringa
+  municipality: santa_fe
+  type: city
+  latitude: -23.04
+  longitude: -51.808
+  aliases:
+  - santa fé
+  - santa fe
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123402
+  regiao_intermediaria_ibge: 4104
+- id: santa_ines
+  name: Santa Inês
+  zone: z_maringa
+  municipality: santa_ines
+  type: city
+  latitude: -22.6376
+  longitude: -51.9024
+  aliases:
+  - santa inês
+  - santa ines
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123600
+  regiao_intermediaria_ibge: 4104
+- id: santa_isabel_do_ivai
+  name: Santa Isabel do Ivaí
+  zone: z_maringa
+  municipality: santa_isabel_do_ivai
+  type: city
+  latitude: -23.0025
+  longitude: -53.1989
+  aliases:
+  - santa isabel do ivaí
+  - santa isabel do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123709
+  regiao_intermediaria_ibge: 4104
+- id: santa_monica
+  name: Santa Mônica
+  zone: z_maringa
+  municipality: santa_monica
+  type: city
+  latitude: -23.108
+  longitude: -53.1103
+  aliases:
+  - santa mônica
+  - santa monica
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123956
+  regiao_intermediaria_ibge: 4104
+- id: santo_antonio_do_caiua
+  name: Santo Antônio do Caiuá
+  zone: z_maringa
+  municipality: santo_antonio_do_caiua
+  type: city
+  latitude: -22.7351
+  longitude: -52.344
+  aliases:
+  - santo antônio do caiuá
+  - santo antonio do caiua
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124202
+  regiao_intermediaria_ibge: 4104
+- id: santo_inacio
+  name: Santo Inácio
+  zone: z_maringa
+  municipality: santo_inacio
+  type: city
+  latitude: -22.6957
+  longitude: -51.7969
+  aliases:
+  - santo inácio
+  - santo inacio
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124509
+  regiao_intermediaria_ibge: 4104
+- id: sao_carlos_do_ivai
+  name: São Carlos do Ivaí
+  zone: z_maringa
+  municipality: sao_carlos_do_ivai
+  type: city
+  latitude: -23.3158
+  longitude: -52.4761
+  aliases:
+  - são carlos do ivaí
+  - sao carlos do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124608
+  regiao_intermediaria_ibge: 4104
+- id: sao_joao_do_caiua
+  name: São João do Caiuá
+  zone: z_maringa
+  municipality: sao_joao_do_caiua
+  type: city
+  latitude: -22.8535
+  longitude: -52.3411
+  aliases:
+  - são joão do caiuá
+  - sao joao do caiua
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124905
+  regiao_intermediaria_ibge: 4104
+- id: sao_jorge_do_ivai
+  name: São Jorge do Ivaí
+  zone: z_maringa
+  municipality: sao_jorge_do_ivai
+  type: city
+  latitude: -23.4336
+  longitude: -52.2929
+  aliases:
+  - são jorge do ivaí
+  - sao jorge do ivai
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125308
+  regiao_intermediaria_ibge: 4104
+- id: sao_jorge_do_patrocinio
+  name: São Jorge do Patrocínio
+  zone: z_maringa
+  municipality: sao_jorge_do_patrocinio
+  type: city
+  latitude: -23.7647
+  longitude: -53.8823
+  aliases:
+  - são jorge do patrocínio
+  - sao jorge do patrocinio
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125357
+  regiao_intermediaria_ibge: 4104
+- id: sao_manoel_do_parana
+  name: São Manoel do Paraná
+  zone: z_maringa
+  municipality: sao_manoel_do_parana
+  type: city
+  latitude: -23.3941
+  longitude: -52.6454
+  aliases:
+  - são manoel do paraná
+  - sao manoel do parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125555
+  regiao_intermediaria_ibge: 4104
+- id: sao_pedro_do_parana
+  name: São Pedro do Paraná
+  zone: z_maringa
+  municipality: sao_pedro_do_parana
+  type: city
+  latitude: -22.8239
+  longitude: -53.2241
+  aliases:
+  - são pedro do paraná
+  - sao pedro do parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125902
+  regiao_intermediaria_ibge: 4104
+- id: sao_tome
+  name: São Tomé
+  zone: z_maringa
+  municipality: sao_tome
+  type: city
+  latitude: -23.5349
+  longitude: -52.5901
+  aliases:
+  - são tomé
+  - sao tome
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126108
+  regiao_intermediaria_ibge: 4104
+- id: sarandi
+  name: Sarandi
+  zone: z_maringa
+  municipality: sarandi
+  type: city
+  latitude: -23.4441
+  longitude: -51.876
+  aliases:
+  - sarandi
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126256
+  regiao_intermediaria_ibge: 4104
+- id: tamboara
+  name: Tamboara
+  zone: z_maringa
+  municipality: tamboara
+  type: city
+  latitude: -23.2036
+  longitude: -52.4743
+  aliases:
+  - tamboara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126702
+  regiao_intermediaria_ibge: 4104
+- id: tapejara
+  name: Tapejara
+  zone: z_maringa
+  municipality: tapejara
+  type: city
+  latitude: -23.7315
+  longitude: -52.8735
+  aliases:
+  - tapejara
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126801
+  regiao_intermediaria_ibge: 4104
+- id: tapira
+  name: Tapira
+  zone: z_maringa
+  municipality: tapira
+  type: city
+  latitude: -23.3193
+  longitude: -53.0684
+  aliases:
+  - tapira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126900
+  regiao_intermediaria_ibge: 4104
+- id: terra_boa
+  name: Terra Boa
+  zone: z_maringa
+  municipality: terra_boa
+  type: city
+  latitude: -23.7683
+  longitude: -52.447
+  aliases:
+  - terra boa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127205
+  regiao_intermediaria_ibge: 4104
+- id: terra_rica
+  name: Terra Rica
+  zone: z_maringa
+  municipality: terra_rica
+  type: city
+  latitude: -22.7111
+  longitude: -52.6188
+  aliases:
+  - terra rica
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127304
+  regiao_intermediaria_ibge: 4104
+- id: tuneiras_do_oeste
+  name: Tuneiras do Oeste
+  zone: z_maringa
+  municipality: tuneiras_do_oeste
+  type: city
+  latitude: -23.8648
+  longitude: -52.8769
+  aliases:
+  - tuneiras do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127908
+  regiao_intermediaria_ibge: 4104
+- id: ubirata
+  name: Ubiratã
+  zone: z_maringa
+  municipality: ubirata
+  type: city
+  latitude: -24.5393
+  longitude: -52.9865
+  aliases:
+  - ubiratã
+  - ubirata
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128005
+  regiao_intermediaria_ibge: 4104
 - id: umuarama
   name: Umuarama
-  zone: z_noroeste
+  zone: z_maringa
   municipality: umuarama
   type: city
   latitude: -23.7656
@@ -283,49 +5002,1290 @@ locations:
   aliases:
   - umuarama
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4128104
-- id: paranavai
-  name: Paranavaí
-  zone: z_noroeste
-  municipality: paranavai
+  regiao_intermediaria_ibge: 4104
+- id: uniflor
+  name: Uniflor
+  zone: z_maringa
+  municipality: uniflor
   type: city
-  latitude: -23.0816
-  longitude: -52.4617
+  latitude: -23.0868
+  longitude: -52.1573
   aliases:
-  - paranavai
-  - paranavaí
+  - uniflor
   sample_tier: 2
-  spatial_fit: medio
-  ibge: 4118402
+  spatial_fit: alto
+  ibge: 4128302
+  regiao_intermediaria_ibge: 4104
+- id: xambre
+  name: Xambrê
+  zone: z_maringa
+  municipality: xambre
+  type: city
+  latitude: -23.7364
+  longitude: -53.4884
+  aliases:
+  - xambrê
+  - xambre
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128807
+  regiao_intermediaria_ibge: 4104
+- id: ampere
+  name: Ampére
+  zone: z_cascavel
+  municipality: ampere
+  type: city
+  latitude: -25.9168
+  longitude: -53.4686
+  aliases:
+  - ampére
+  - ampere
+  sample_tier: 1
+  spatial_fit: alto
+  ibge: 4101002
+  regiao_intermediaria_ibge: 4103
+- id: anahy
+  name: Anahy
+  zone: z_cascavel
+  municipality: anahy
+  type: city
+  latitude: -24.6449
+  longitude: -53.1332
+  aliases:
+  - anahy
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4101051
+  regiao_intermediaria_ibge: 4103
+- id: assis_chateaubriand
+  name: Assis Chateaubriand
+  zone: z_cascavel
+  municipality: assis_chateaubriand
+  type: city
+  latitude: -24.4168
+  longitude: -53.5213
+  aliases:
+  - assis chateaubriand
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102000
+  regiao_intermediaria_ibge: 4103
+- id: barracao
+  name: Barracão
+  zone: z_cascavel
+  municipality: barracao
+  type: city
+  latitude: -26.2502
+  longitude: -53.6324
+  aliases:
+  - barracão
+  - barracao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102604
+  regiao_intermediaria_ibge: 4103
+- id: bela_vista_da_caroba
+  name: Bela Vista da Caroba
+  zone: z_cascavel
+  municipality: bela_vista_da_caroba
+  type: city
+  latitude: -25.8842
+  longitude: -53.6725
+  aliases:
+  - bela vista da caroba
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4102752
+  regiao_intermediaria_ibge: 4103
+- id: boa_esperanca_do_iguacu
+  name: Boa Esperança do Iguaçu
+  zone: z_cascavel
+  municipality: boa_esperanca_do_iguacu
+  type: city
+  latitude: -25.6324
+  longitude: -53.2108
+  aliases:
+  - boa esperança do iguaçu
+  - boa esperanca do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103024
+  regiao_intermediaria_ibge: 4103
+- id: boa_vista_da_aparecida
+  name: Boa Vista da Aparecida
+  zone: z_cascavel
+  municipality: boa_vista_da_aparecida
+  type: city
+  latitude: -25.4308
+  longitude: -53.4117
+  aliases:
+  - boa vista da aparecida
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103057
+  regiao_intermediaria_ibge: 4103
+- id: bom_jesus_do_sul
+  name: Bom Jesus do Sul
+  zone: z_cascavel
+  municipality: bom_jesus_do_sul
+  type: city
+  latitude: -26.1958
+  longitude: -53.5955
+  aliases:
+  - bom jesus do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103156
+  regiao_intermediaria_ibge: 4103
+- id: bom_sucesso_do_sul
+  name: Bom Sucesso do Sul
+  zone: z_cascavel
+  municipality: bom_sucesso_do_sul
+  type: city
+  latitude: -26.0731
+  longitude: -52.8353
+  aliases:
+  - bom sucesso do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103222
+  regiao_intermediaria_ibge: 4103
+- id: braganey
+  name: Braganey
+  zone: z_cascavel
+  municipality: braganey
+  type: city
+  latitude: -24.8173
+  longitude: -53.1218
+  aliases:
+  - braganey
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103354
+  regiao_intermediaria_ibge: 4103
+- id: cafelandia
+  name: Cafelândia
+  zone: z_cascavel
+  municipality: cafelandia
+  type: city
+  latitude: -24.6189
+  longitude: -53.3207
+  aliases:
+  - cafelândia
+  - cafelandia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103453
+  regiao_intermediaria_ibge: 4103
+- id: campo_bonito
+  name: Campo Bonito
+  zone: z_cascavel
+  municipality: campo_bonito
+  type: city
+  latitude: -25.0294
+  longitude: -52.9939
+  aliases:
+  - campo bonito
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104055
+  regiao_intermediaria_ibge: 4103
+- id: capanema
+  name: Capanema
+  zone: z_cascavel
+  municipality: capanema
+  type: city
+  latitude: -25.6691
+  longitude: -53.8055
+  aliases:
+  - capanema
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104501
+  regiao_intermediaria_ibge: 4103
+- id: capitao_leonidas_marques
+  name: Capitão Leônidas Marques
+  zone: z_cascavel
+  municipality: capitao_leonidas_marques
+  type: city
+  latitude: -25.4816
+  longitude: -53.6112
+  aliases:
+  - capitão leônidas marques
+  - capitao leonidas marques
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104600
+  regiao_intermediaria_ibge: 4103
 - id: cascavel
   name: Cascavel
-  zone: z_oeste
+  zone: z_cascavel
   municipality: cascavel
   type: city
   latitude: -24.9573
   longitude: -53.459
   aliases:
   - cascavel
-  sample_tier: 1
+  sample_tier: 2
   spatial_fit: alto
   ibge: 4104808
+  regiao_intermediaria_ibge: 4103
+- id: catanduvas
+  name: Catanduvas
+  zone: z_cascavel
+  municipality: catanduvas
+  type: city
+  latitude: -25.2044
+  longitude: -53.1548
+  aliases:
+  - catanduvas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105003
+  regiao_intermediaria_ibge: 4103
+- id: ceu_azul
+  name: Céu Azul
+  zone: z_cascavel
+  municipality: ceu_azul
+  type: city
+  latitude: -25.1489
+  longitude: -53.8415
+  aliases:
+  - céu azul
+  - ceu azul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105300
+  regiao_intermediaria_ibge: 4103
+- id: chopinzinho
+  name: Chopinzinho
+  zone: z_cascavel
+  municipality: chopinzinho
+  type: city
+  latitude: -25.8515
+  longitude: -52.5173
+  aliases:
+  - chopinzinho
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105409
+  regiao_intermediaria_ibge: 4103
+- id: clevelandia
+  name: Clevelândia
+  zone: z_cascavel
+  municipality: clevelandia
+  type: city
+  latitude: -26.4043
+  longitude: -52.3508
+  aliases:
+  - clevelândia
+  - clevelandia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4105706
+  regiao_intermediaria_ibge: 4103
+- id: corbelia
+  name: Corbélia
+  zone: z_cascavel
+  municipality: corbelia
+  type: city
+  latitude: -24.7971
+  longitude: -53.3006
+  aliases:
+  - corbélia
+  - corbelia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106308
+  regiao_intermediaria_ibge: 4103
+- id: coronel_domingos_soares
+  name: Coronel Domingos Soares
+  zone: z_cascavel
+  municipality: coronel_domingos_soares
+  type: city
+  latitude: -26.2277
+  longitude: -52.0356
+  aliases:
+  - coronel domingos soares
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106456
+  regiao_intermediaria_ibge: 4103
+- id: coronel_vivida
+  name: Coronel Vivida
+  zone: z_cascavel
+  municipality: coronel_vivida
+  type: city
+  latitude: -25.9767
+  longitude: -52.5641
+  aliases:
+  - coronel vivida
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106506
+  regiao_intermediaria_ibge: 4103
+- id: cruzeiro_do_iguacu
+  name: Cruzeiro do Iguaçu
+  zone: z_cascavel
+  municipality: cruzeiro_do_iguacu
+  type: city
+  latitude: -25.6192
+  longitude: -53.1285
+  aliases:
+  - cruzeiro do iguaçu
+  - cruzeiro do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4106571
+  regiao_intermediaria_ibge: 4103
+- id: diamante_d_oeste
+  name: Diamante D'Oeste
+  zone: z_cascavel
+  municipality: diamante_d_oeste
+  type: city
+  latitude: -24.9419
+  longitude: -54.1052
+  aliases:
+  - diamante d'oeste
+  - diamante d oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107157
+  regiao_intermediaria_ibge: 4103
+- id: diamante_do_sul
+  name: Diamante do Sul
+  zone: z_cascavel
+  municipality: diamante_do_sul
+  type: city
+  latitude: -25.035
+  longitude: -52.6768
+  aliases:
+  - diamante do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107124
+  regiao_intermediaria_ibge: 4103
+- id: dois_vizinhos
+  name: Dois Vizinhos
+  zone: z_cascavel
+  municipality: dois_vizinhos
+  type: city
+  latitude: -25.7407
+  longitude: -53.057
+  aliases:
+  - dois vizinhos
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107207
+  regiao_intermediaria_ibge: 4103
+- id: eneas_marques
+  name: Enéas Marques
+  zone: z_cascavel
+  municipality: eneas_marques
+  type: city
+  latitude: -25.9445
+  longitude: -53.1659
+  aliases:
+  - enéas marques
+  - eneas marques
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107405
+  regiao_intermediaria_ibge: 4103
+- id: entre_rios_do_oeste
+  name: Entre Rios do Oeste
+  zone: z_cascavel
+  municipality: entre_rios_do_oeste
+  type: city
+  latitude: -24.7042
+  longitude: -54.2385
+  aliases:
+  - entre rios do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107538
+  regiao_intermediaria_ibge: 4103
+- id: espigao_alto_do_iguacu
+  name: Espigão Alto do Iguaçu
+  zone: z_cascavel
+  municipality: espigao_alto_do_iguacu
+  type: city
+  latitude: -25.4216
+  longitude: -52.8348
+  aliases:
+  - espigão alto do iguaçu
+  - espigao alto do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107546
+  regiao_intermediaria_ibge: 4103
+- id: flor_da_serra_do_sul
+  name: Flor da Serra do Sul
+  zone: z_cascavel
+  municipality: flor_da_serra_do_sul
+  type: city
+  latitude: -26.2523
+  longitude: -53.3092
+  aliases:
+  - flor da serra do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4107850
+  regiao_intermediaria_ibge: 4103
+- id: formosa_do_oeste
+  name: Formosa do Oeste
+  zone: z_cascavel
+  municipality: formosa_do_oeste
+  type: city
+  latitude: -24.2951
+  longitude: -53.3114
+  aliases:
+  - formosa do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108205
+  regiao_intermediaria_ibge: 4103
 - id: foz_do_iguacu
   name: Foz do Iguaçu
-  zone: z_oeste
+  zone: z_cascavel
   municipality: foz_do_iguacu
   type: city
   latitude: -25.5427
   longitude: -54.5827
   aliases:
-  - foz do iguacu
   - foz do iguaçu
+  - foz do iguacu
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4108304
+  regiao_intermediaria_ibge: 4103
+- id: francisco_beltrao
+  name: Francisco Beltrão
+  zone: z_cascavel
+  municipality: francisco_beltrao
+  type: city
+  latitude: -26.0817
+  longitude: -53.0535
+  aliases:
+  - francisco beltrão
+  - francisco beltrao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108403
+  regiao_intermediaria_ibge: 4103
+- id: guaira
+  name: Guaíra
+  zone: z_cascavel
+  municipality: guaira
+  type: city
+  latitude: -24.085
+  longitude: -54.2573
+  aliases:
+  - guaíra
+  - guaira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108809
+  regiao_intermediaria_ibge: 4103
+- id: guaraniacu
+  name: Guaraniaçu
+  zone: z_cascavel
+  municipality: guaraniacu
+  type: city
+  latitude: -25.0968
+  longitude: -52.8755
+  aliases:
+  - guaraniaçu
+  - guaraniacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109302
+  regiao_intermediaria_ibge: 4103
+- id: honorio_serpa
+  name: Honório Serpa
+  zone: z_cascavel
+  municipality: honorio_serpa
+  type: city
+  latitude: -26.139
+  longitude: -52.3848
+  aliases:
+  - honório serpa
+  - honorio serpa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109658
+  regiao_intermediaria_ibge: 4103
+- id: ibema
+  name: Ibema
+  zone: z_cascavel
+  municipality: ibema
+  type: city
+  latitude: -25.1193
+  longitude: -53.0072
+  aliases:
+  - ibema
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109757
+  regiao_intermediaria_ibge: 4103
+- id: iguatu
+  name: Iguatu
+  zone: z_cascavel
+  municipality: iguatu
+  type: city
+  latitude: -24.7153
+  longitude: -53.0827
+  aliases:
+  - iguatu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110052
+  regiao_intermediaria_ibge: 4103
+- id: iracema_do_oeste
+  name: Iracema do Oeste
+  zone: z_cascavel
+  municipality: iracema_do_oeste
+  type: city
+  latitude: -24.4262
+  longitude: -53.3528
+  aliases:
+  - iracema do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110656
+  regiao_intermediaria_ibge: 4103
+- id: itaipulandia
+  name: Itaipulândia
+  zone: z_cascavel
+  municipality: itaipulandia
+  type: city
+  latitude: -25.1366
+  longitude: -54.3001
+  aliases:
+  - itaipulândia
+  - itaipulandia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110953
+  regiao_intermediaria_ibge: 4103
+- id: itapejara_d_oeste
+  name: Itapejara d'Oeste
+  zone: z_cascavel
+  municipality: itapejara_d_oeste
+  type: city
+  latitude: -25.9619
+  longitude: -52.8152
+  aliases:
+  - itapejara d'oeste
+  - itapejara d oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4111209
+  regiao_intermediaria_ibge: 4103
+- id: jesuitas
+  name: Jesuítas
+  zone: z_cascavel
+  municipality: jesuitas
+  type: city
+  latitude: -24.3839
+  longitude: -53.3849
+  aliases:
+  - jesuítas
+  - jesuitas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4112751
+  regiao_intermediaria_ibge: 4103
+- id: laranjeiras_do_sul
+  name: Laranjeiras do Sul
+  zone: z_cascavel
+  municipality: laranjeiras_do_sul
+  type: city
+  latitude: -25.4077
+  longitude: -52.4109
+  aliases:
+  - laranjeiras do sul
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113304
+  regiao_intermediaria_ibge: 4103
+- id: lindoeste
+  name: Lindoeste
+  zone: z_cascavel
+  municipality: lindoeste
+  type: city
+  latitude: -25.2596
+  longitude: -53.5733
+  aliases:
+  - lindoeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113452
+  regiao_intermediaria_ibge: 4103
+- id: manfrinopolis
+  name: Manfrinópolis
+  zone: z_cascavel
+  municipality: manfrinopolis
+  type: city
+  latitude: -26.1441
+  longitude: -53.3113
+  aliases:
+  - manfrinópolis
+  - manfrinopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114351
+  regiao_intermediaria_ibge: 4103
+- id: mangueirinha
+  name: Mangueirinha
+  zone: z_cascavel
+  municipality: mangueirinha
+  type: city
+  latitude: -25.9421
+  longitude: -52.1743
+  aliases:
+  - mangueirinha
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114401
+  regiao_intermediaria_ibge: 4103
+- id: marechal_candido_rondon
+  name: Marechal Cândido Rondon
+  zone: z_cascavel
+  municipality: marechal_candido_rondon
+  type: city
+  latitude: -24.557
+  longitude: -54.0571
+  aliases:
+  - marechal cândido rondon
+  - marechal candido rondon
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4114609
+  regiao_intermediaria_ibge: 4103
+- id: mariopolis
+  name: Mariópolis
+  zone: z_cascavel
+  municipality: mariopolis
+  type: city
+  latitude: -26.355
+  longitude: -52.5532
+  aliases:
+  - mariópolis
+  - mariopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115309
+  regiao_intermediaria_ibge: 4103
+- id: maripa
+  name: Maripá
+  zone: z_cascavel
+  municipality: maripa
+  type: city
+  latitude: -24.42
+  longitude: -53.8286
+  aliases:
+  - maripá
+  - maripa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115358
+  regiao_intermediaria_ibge: 4103
+- id: marmeleiro
+  name: Marmeleiro
+  zone: z_cascavel
+  municipality: marmeleiro
+  type: city
+  latitude: -26.1472
+  longitude: -53.0267
+  aliases:
+  - marmeleiro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115408
+  regiao_intermediaria_ibge: 4103
+- id: marquinho
+  name: Marquinho
+  zone: z_cascavel
+  municipality: marquinho
+  type: city
+  latitude: -25.112
+  longitude: -52.2497
+  aliases:
+  - marquinho
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115457
+  regiao_intermediaria_ibge: 4103
+- id: matelandia
+  name: Matelândia
+  zone: z_cascavel
+  municipality: matelandia
+  type: city
+  latitude: -25.2496
+  longitude: -53.9935
+  aliases:
+  - matelândia
+  - matelandia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115606
+  regiao_intermediaria_ibge: 4103
+- id: medianeira
+  name: Medianeira
+  zone: z_cascavel
+  municipality: medianeira
+  type: city
+  latitude: -25.2977
+  longitude: -54.0943
+  aliases:
+  - medianeira
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115804
+  regiao_intermediaria_ibge: 4103
+- id: mercedes
+  name: Mercedes
+  zone: z_cascavel
+  municipality: mercedes
+  type: city
+  latitude: -24.4538
+  longitude: -54.1618
+  aliases:
+  - mercedes
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115853
+  regiao_intermediaria_ibge: 4103
+- id: missal
+  name: Missal
+  zone: z_cascavel
+  municipality: missal
+  type: city
+  latitude: -25.0919
+  longitude: -54.2477
+  aliases:
+  - missal
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116059
+  regiao_intermediaria_ibge: 4103
+- id: nova_aurora
+  name: Nova Aurora
+  zone: z_cascavel
+  municipality: nova_aurora
+  type: city
+  latitude: -24.5289
+  longitude: -53.2575
+  aliases:
+  - nova aurora
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116703
+  regiao_intermediaria_ibge: 4103
+- id: nova_esperanca_do_sudoeste
+  name: Nova Esperança do Sudoeste
+  zone: z_cascavel
+  municipality: nova_esperanca_do_sudoeste
+  type: city
+  latitude: -25.9004
+  longitude: -53.2618
+  aliases:
+  - nova esperança do sudoeste
+  - nova esperanca do sudoeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4116950
+  regiao_intermediaria_ibge: 4103
+- id: nova_laranjeiras
+  name: Nova Laranjeiras
+  zone: z_cascavel
+  municipality: nova_laranjeiras
+  type: city
+  latitude: -25.3054
+  longitude: -52.5447
+  aliases:
+  - nova laranjeiras
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117057
+  regiao_intermediaria_ibge: 4103
+- id: nova_prata_do_iguacu
+  name: Nova Prata do Iguaçu
+  zone: z_cascavel
+  municipality: nova_prata_do_iguacu
+  type: city
+  latitude: -25.6309
+  longitude: -53.3469
+  aliases:
+  - nova prata do iguaçu
+  - nova prata do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117255
+  regiao_intermediaria_ibge: 4103
+- id: nova_santa_rosa
+  name: Nova Santa Rosa
+  zone: z_cascavel
+  municipality: nova_santa_rosa
+  type: city
+  latitude: -24.4693
+  longitude: -53.9552
+  aliases:
+  - nova santa rosa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117222
+  regiao_intermediaria_ibge: 4103
+- id: ouro_verde_do_oeste
+  name: Ouro Verde do Oeste
+  zone: z_cascavel
+  municipality: ouro_verde_do_oeste
+  type: city
+  latitude: -24.7933
+  longitude: -53.9043
+  aliases:
+  - ouro verde do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117453
+  regiao_intermediaria_ibge: 4103
+- id: palmas
+  name: Palmas
+  zone: z_cascavel
+  municipality: palmas
+  type: city
+  latitude: -26.4839
+  longitude: -51.9888
+  aliases:
+  - palmas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117602
+  regiao_intermediaria_ibge: 4103
+- id: palotina
+  name: Palotina
+  zone: z_cascavel
+  municipality: palotina
+  type: city
+  latitude: -24.2868
+  longitude: -53.8404
+  aliases:
+  - palotina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117909
+  regiao_intermediaria_ibge: 4103
+- id: pato_bragado
+  name: Pato Bragado
+  zone: z_cascavel
+  municipality: pato_bragado
+  type: city
+  latitude: -24.6271
+  longitude: -54.2265
+  aliases:
+  - pato bragado
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118451
+  regiao_intermediaria_ibge: 4103
+- id: pato_branco
+  name: Pato Branco
+  zone: z_cascavel
+  municipality: pato_branco
+  type: city
+  latitude: -26.2292
+  longitude: -52.6706
+  aliases:
+  - pato branco
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4118501
+  regiao_intermediaria_ibge: 4103
+- id: perola_d_oeste
+  name: Pérola d'Oeste
+  zone: z_cascavel
+  municipality: perola_d_oeste
+  type: city
+  latitude: -25.8278
+  longitude: -53.7433
+  aliases:
+  - pérola d'oeste
+  - perola d oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119004
+  regiao_intermediaria_ibge: 4103
+- id: pinhal_de_sao_bento
+  name: Pinhal de São Bento
+  zone: z_cascavel
+  municipality: pinhal_de_sao_bento
+  type: city
+  latitude: -26.0324
+  longitude: -53.482
+  aliases:
+  - pinhal de são bento
+  - pinhal de sao bento
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119251
+  regiao_intermediaria_ibge: 4103
+- id: planalto
+  name: Planalto
+  zone: z_cascavel
+  municipality: planalto
+  type: city
+  latitude: -25.7211
+  longitude: -53.7642
+  aliases:
+  - planalto
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119806
+  regiao_intermediaria_ibge: 4103
+- id: porto_barreiro
+  name: Porto Barreiro
+  zone: z_cascavel
+  municipality: porto_barreiro
+  type: city
+  latitude: -25.5477
+  longitude: -52.4067
+  aliases:
+  - porto barreiro
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120150
+  regiao_intermediaria_ibge: 4103
+- id: pranchita
+  name: Pranchita
+  zone: z_cascavel
+  municipality: pranchita
+  type: city
+  latitude: -26.0209
+  longitude: -53.7397
+  aliases:
+  - pranchita
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120358
+  regiao_intermediaria_ibge: 4103
+- id: quatro_pontes
+  name: Quatro Pontes
+  zone: z_cascavel
+  municipality: quatro_pontes
+  type: city
+  latitude: -24.5752
+  longitude: -53.9759
+  aliases:
+  - quatro pontes
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120853
+  regiao_intermediaria_ibge: 4103
+- id: quedas_do_iguacu
+  name: Quedas do Iguaçu
+  zone: z_cascavel
+  municipality: quedas_do_iguacu
+  type: city
+  latitude: -25.4492
+  longitude: -52.9102
+  aliases:
+  - quedas do iguaçu
+  - quedas do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120903
+  regiao_intermediaria_ibge: 4103
+- id: ramilandia
+  name: Ramilândia
+  zone: z_cascavel
+  municipality: ramilandia
+  type: city
+  latitude: -25.1195
+  longitude: -54.023
+  aliases:
+  - ramilândia
+  - ramilandia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121257
+  regiao_intermediaria_ibge: 4103
+- id: realeza
+  name: Realeza
+  zone: z_cascavel
+  municipality: realeza
+  type: city
+  latitude: -25.7711
+  longitude: -53.526
+  aliases:
+  - realeza
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121406
+  regiao_intermediaria_ibge: 4103
+- id: renascenca
+  name: Renascença
+  zone: z_cascavel
+  municipality: renascenca
+  type: city
+  latitude: -26.1588
+  longitude: -52.9703
+  aliases:
+  - renascença
+  - renascenca
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121604
+  regiao_intermediaria_ibge: 4103
+- id: rio_bonito_do_iguacu
+  name: Rio Bonito do Iguaçu
+  zone: z_cascavel
+  municipality: rio_bonito_do_iguacu
+  type: city
+  latitude: -25.4874
+  longitude: -52.5292
+  aliases:
+  - rio bonito do iguaçu
+  - rio bonito do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122156
+  regiao_intermediaria_ibge: 4103
+- id: salgado_filho
+  name: Salgado Filho
+  zone: z_cascavel
+  municipality: salgado_filho
+  type: city
+  latitude: -26.1777
+  longitude: -53.3631
+  aliases:
+  - salgado filho
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4122800
+  regiao_intermediaria_ibge: 4103
+- id: salto_do_lontra
+  name: Salto do Lontra
+  zone: z_cascavel
+  municipality: salto_do_lontra
+  type: city
+  latitude: -25.7813
+  longitude: -53.3135
+  aliases:
+  - salto do lontra
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123006
+  regiao_intermediaria_ibge: 4103
+- id: santa_helena
+  name: Santa Helena
+  zone: z_cascavel
+  municipality: santa_helena
+  type: city
+  latitude: -24.8585
+  longitude: -54.336
+  aliases:
+  - santa helena
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123501
+  regiao_intermediaria_ibge: 4103
+- id: santa_izabel_do_oeste
+  name: Santa Izabel do Oeste
+  zone: z_cascavel
+  municipality: santa_izabel_do_oeste
+  type: city
+  latitude: -25.8217
+  longitude: -53.4801
+  aliases:
+  - santa izabel do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123808
+  regiao_intermediaria_ibge: 4103
+- id: santa_lucia
+  name: Santa Lúcia
+  zone: z_cascavel
+  municipality: santa_lucia
+  type: city
+  latitude: -25.4104
+  longitude: -53.5638
+  aliases:
+  - santa lúcia
+  - santa lucia
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123824
+  regiao_intermediaria_ibge: 4103
+- id: santa_tereza_do_oeste
+  name: Santa Tereza do Oeste
+  zone: z_cascavel
+  municipality: santa_tereza_do_oeste
+  type: city
+  latitude: -25.0543
+  longitude: -53.6274
+  aliases:
+  - santa tereza do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124020
+  regiao_intermediaria_ibge: 4103
+- id: santa_terezinha_de_itaipu
+  name: Santa Terezinha de Itaipu
+  zone: z_cascavel
+  municipality: santa_terezinha_de_itaipu
+  type: city
+  latitude: -25.4391
+  longitude: -54.402
+  aliases:
+  - santa terezinha de itaipu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124053
+  regiao_intermediaria_ibge: 4103
+- id: santo_antonio_do_sudoeste
+  name: Santo Antônio do Sudoeste
+  zone: z_cascavel
+  municipality: santo_antonio_do_sudoeste
+  type: city
+  latitude: -26.0737
+  longitude: -53.7251
+  aliases:
+  - santo antônio do sudoeste
+  - santo antonio do sudoeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124400
+  regiao_intermediaria_ibge: 4103
+- id: sao_joao
+  name: São João
+  zone: z_cascavel
+  municipality: sao_joao
+  type: city
+  latitude: -25.8214
+  longitude: -52.7252
+  aliases:
+  - são joão
+  - sao joao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4124806
+  regiao_intermediaria_ibge: 4103
+- id: sao_jorge_d_oeste
+  name: São Jorge d'Oeste
+  zone: z_cascavel
+  municipality: sao_jorge_d_oeste
+  type: city
+  latitude: -25.7085
+  longitude: -52.9204
+  aliases:
+  - são jorge d'oeste
+  - sao jorge d oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125209
+  regiao_intermediaria_ibge: 4103
+- id: sao_jose_das_palmeiras
+  name: São José das Palmeiras
+  zone: z_cascavel
+  municipality: sao_jose_das_palmeiras
+  type: city
+  latitude: -24.8369
+  longitude: -54.0572
+  aliases:
+  - são josé das palmeiras
+  - sao jose das palmeiras
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125456
+  regiao_intermediaria_ibge: 4103
+- id: sao_miguel_do_iguacu
+  name: São Miguel do Iguaçu
+  zone: z_cascavel
+  municipality: sao_miguel_do_iguacu
+  type: city
+  latitude: -25.3492
+  longitude: -54.2405
+  aliases:
+  - são miguel do iguaçu
+  - sao miguel do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125704
+  regiao_intermediaria_ibge: 4103
+- id: sao_pedro_do_iguacu
+  name: São Pedro do Iguaçu
+  zone: z_cascavel
+  municipality: sao_pedro_do_iguacu
+  type: city
+  latitude: -24.9373
+  longitude: -53.8521
+  aliases:
+  - são pedro do iguaçu
+  - sao pedro do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4125753
+  regiao_intermediaria_ibge: 4103
+- id: saudade_do_iguacu
+  name: Saudade do Iguaçu
+  zone: z_cascavel
+  municipality: saudade_do_iguacu
+  type: city
+  latitude: -25.6917
+  longitude: -52.6184
+  aliases:
+  - saudade do iguaçu
+  - saudade do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126272
+  regiao_intermediaria_ibge: 4103
+- id: serranopolis_do_iguacu
+  name: Serranópolis do Iguaçu
+  zone: z_cascavel
+  municipality: serranopolis_do_iguacu
+  type: city
+  latitude: -25.3799
+  longitude: -54.0518
+  aliases:
+  - serranópolis do iguaçu
+  - serranopolis do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126355
+  regiao_intermediaria_ibge: 4103
+- id: sulina
+  name: Sulina
+  zone: z_cascavel
+  municipality: sulina
+  type: city
+  latitude: -25.7066
+  longitude: -52.7299
+  aliases:
+  - sulina
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4126652
+  regiao_intermediaria_ibge: 4103
+- id: terra_roxa
+  name: Terra Roxa
+  zone: z_cascavel
+  municipality: terra_roxa
+  type: city
+  latitude: -24.1575
+  longitude: -54.0988
+  aliases:
+  - terra roxa
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127403
+  regiao_intermediaria_ibge: 4103
 - id: toledo
   name: Toledo
-  zone: z_oeste
+  zone: z_cascavel
   municipality: toledo
   type: city
   latitude: -24.7246
@@ -333,9 +6293,344 @@ locations:
   aliases:
   - toledo
   sample_tier: 2
-  spatial_fit: medio
+  spatial_fit: alto
   ibge: 4127700
+  regiao_intermediaria_ibge: 4103
+- id: tres_barras_do_parana
+  name: Três Barras do Paraná
+  zone: z_cascavel
+  municipality: tres_barras_do_parana
+  type: city
+  latitude: -25.4185
+  longitude: -53.1833
+  aliases:
+  - três barras do paraná
+  - tres barras do parana
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127858
+  regiao_intermediaria_ibge: 4103
+- id: tupassi
+  name: Tupãssi
+  zone: z_cascavel
+  municipality: tupassi
+  type: city
+  latitude: -24.5879
+  longitude: -53.5105
+  aliases:
+  - tupãssi
+  - tupassi
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127957
+  regiao_intermediaria_ibge: 4103
+- id: vera_cruz_do_oeste
+  name: Vera Cruz do Oeste
+  zone: z_cascavel
+  municipality: vera_cruz_do_oeste
+  type: city
+  latitude: -25.0577
+  longitude: -53.8771
+  aliases:
+  - vera cruz do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128559
+  regiao_intermediaria_ibge: 4103
+- id: vere
+  name: Verê
+  zone: z_cascavel
+  municipality: vere
+  type: city
+  latitude: -25.8772
+  longitude: -52.9051
+  aliases:
+  - verê
+  - vere
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128609
+  regiao_intermediaria_ibge: 4103
+- id: virmond
+  name: Virmond
+  zone: z_cascavel
+  municipality: virmond
+  type: city
+  latitude: -25.3829
+  longitude: -52.1987
+  aliases:
+  - virmond
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128658
+  regiao_intermediaria_ibge: 4103
+- id: vitorino
+  name: Vitorino
+  zone: z_cascavel
+  municipality: vitorino
+  type: city
+  latitude: -26.2683
+  longitude: -52.7843
+  aliases:
+  - vitorino
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4128708
+  regiao_intermediaria_ibge: 4103
+- id: boa_ventura_de_sao_roque
+  name: Boa Ventura de São Roque
+  zone: z_guarapuava
+  municipality: boa_ventura_de_sao_roque
+  type: city
+  latitude: -24.8688
+  longitude: -51.6276
+  aliases:
+  - boa ventura de são roque
+  - boa ventura de sao roque
+  sample_tier: 1
+  spatial_fit: alto
+  ibge: 4103040
+  regiao_intermediaria_ibge: 4102
+- id: campina_do_simao
+  name: Campina do Simão
+  zone: z_guarapuava
+  municipality: campina_do_simao
+  type: city
+  latitude: -25.0802
+  longitude: -51.8237
+  aliases:
+  - campina do simão
+  - campina do simao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4103958
+  regiao_intermediaria_ibge: 4102
+- id: candoi
+  name: Candói
+  zone: z_guarapuava
+  municipality: candoi
+  type: city
+  latitude: -25.5758
+  longitude: -52.0409
+  aliases:
+  - candói
+  - candoi
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104428
+  regiao_intermediaria_ibge: 4102
+- id: cantagalo
+  name: Cantagalo
+  zone: z_guarapuava
+  municipality: cantagalo
+  type: city
+  latitude: -25.3734
+  longitude: -52.1198
+  aliases:
+  - cantagalo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4104451
+  regiao_intermediaria_ibge: 4102
+- id: foz_do_jordao
+  name: Foz do Jordão
+  zone: z_guarapuava
+  municipality: foz_do_jordao
+  type: city
+  latitude: -25.7371
+  longitude: -52.1188
+  aliases:
+  - foz do jordão
+  - foz do jordao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108452
+  regiao_intermediaria_ibge: 4102
+- id: goioxim
+  name: Goioxim
+  zone: z_guarapuava
+  municipality: goioxim
+  type: city
+  latitude: -25.1927
+  longitude: -51.9911
+  aliases:
+  - goioxim
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108650
+  regiao_intermediaria_ibge: 4102
+- id: guamiranga
+  name: Guamiranga
+  zone: z_guarapuava
+  municipality: guamiranga
+  type: city
+  latitude: -25.1912
+  longitude: -50.8021
+  aliases:
+  - guamiranga
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4108957
+  regiao_intermediaria_ibge: 4102
+- id: guarapuava
+  name: Guarapuava
+  zone: z_guarapuava
+  municipality: guarapuava
+  type: city
+  latitude: -25.3902
+  longitude: -51.4623
+  aliases:
+  - guarapuava
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4109401
+  regiao_intermediaria_ibge: 4102
+- id: inacio_martins
+  name: Inácio Martins
+  zone: z_guarapuava
+  municipality: inacio_martins
+  type: city
+  latitude: -25.5704
+  longitude: -51.0769
+  aliases:
+  - inácio martins
+  - inacio martins
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4110201
+  regiao_intermediaria_ibge: 4102
+- id: laranjal
+  name: Laranjal
+  zone: z_guarapuava
+  municipality: laranjal
+  type: city
+  latitude: -24.8862
+  longitude: -52.47
+  aliases:
+  - laranjal
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4113254
+  regiao_intermediaria_ibge: 4102
+- id: mato_rico
+  name: Mato Rico
+  zone: z_guarapuava
+  municipality: mato_rico
+  type: city
+  latitude: -24.6995
+  longitude: -52.1454
+  aliases:
+  - mato rico
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4115739
+  regiao_intermediaria_ibge: 4102
+- id: nova_tebas
+  name: Nova Tebas
+  zone: z_guarapuava
+  municipality: nova_tebas
+  type: city
+  latitude: -24.438
+  longitude: -51.9454
+  aliases:
+  - nova tebas
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117271
+  regiao_intermediaria_ibge: 4102
+- id: palmital
+  name: Palmital
+  zone: z_guarapuava
+  municipality: palmital
+  type: city
+  latitude: -24.8853
+  longitude: -52.2029
+  aliases:
+  - palmital
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4117800
+  regiao_intermediaria_ibge: 4102
+- id: pinhao
+  name: Pinhão
+  zone: z_guarapuava
+  municipality: pinhao
+  type: city
+  latitude: -25.6944
+  longitude: -51.6536
+  aliases:
+  - pinhão
+  - pinhao
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119301
+  regiao_intermediaria_ibge: 4102
+- id: pitanga
+  name: Pitanga
+  zone: z_guarapuava
+  municipality: pitanga
+  type: city
+  latitude: -24.7588
+  longitude: -51.7596
+  aliases:
+  - pitanga
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4119608
+  regiao_intermediaria_ibge: 4102
+- id: prudentopolis
+  name: Prudentópolis
+  zone: z_guarapuava
+  municipality: prudentopolis
+  type: city
+  latitude: -25.2111
+  longitude: -50.9754
+  aliases:
+  - prudentópolis
+  - prudentopolis
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4120606
+  regiao_intermediaria_ibge: 4102
+- id: reserva_do_iguacu
+  name: Reserva do Iguaçu
+  zone: z_guarapuava
+  municipality: reserva_do_iguacu
+  type: city
+  latitude: -25.8319
+  longitude: -52.0272
+  aliases:
+  - reserva do iguaçu
+  - reserva do iguacu
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4121752
+  regiao_intermediaria_ibge: 4102
+- id: santa_maria_do_oeste
+  name: Santa Maria do Oeste
+  zone: z_guarapuava
+  municipality: santa_maria_do_oeste
+  type: city
+  latitude: -24.9377
+  longitude: -51.8696
+  aliases:
+  - santa maria do oeste
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4123857
+  regiao_intermediaria_ibge: 4102
+- id: turvo
+  name: Turvo
+  zone: z_guarapuava
+  municipality: turvo
+  type: city
+  latitude: -25.0437
+  longitude: -51.5282
+  aliases:
+  - turvo
+  sample_tier: 2
+  spatial_fit: alto
+  ibge: 4127965
+  regiao_intermediaria_ibge: 4102
 points_of_interest: {}
-ambiguous:
-  castro:
-  - castro
+ambiguous: {}

@@ -36,6 +36,13 @@ def problemas(raiz: Path = RAIZ) -> list[str]:
         return [f'locais.yaml: {exc}']
 
     por_id = {loc['id']: loc for loc in lugares['locations']}
+    if dados.get('rodizio_coleta'):
+        inscritos = [i for _, ids, _ in estado.regioes() for i in ids]
+        if len(inscritos) != len(set(inscritos)) or set(inscritos) != set(por_id):
+            erros.append('rodízio precisa incluir cada município exatamente uma vez')
+        esperado = dados.get('municipios_esperados')
+        if esperado and len(por_id) != esperado:
+            erros.append(f'cadastro incompleto: {len(por_id)} municípios; esperado {esperado}')
     zonas = set(lugares.get('zones') or {})
     for rotulo, ids, reservas in estado.regioes():
         faltam = [i for i in ids if i not in por_id]

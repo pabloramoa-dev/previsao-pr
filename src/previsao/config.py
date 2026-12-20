@@ -6,6 +6,7 @@ e marca vivem em YAML validado e sao lidos por aqui.
 from __future__ import annotations
 
 from functools import lru_cache
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -140,6 +141,29 @@ def location_by_id(loc_id: str) -> dict[str, Any] | None:
         if loc["id"] == loc_id:
             return loc
     return None
+
+
+def ids_em_rodizio(ids: list[str], data_publicacao: str | date | None = None) -> list[str]:
+    """Ordem diária compartilhada pela coleta e pelo quadro (fuso do canal)."""
+    if not ids:
+        return []
+    dia = (date.fromisoformat(data_publicacao) if isinstance(data_publicacao, str)
+           else data_publicacao or datetime.now(estado.fuso()).date())
+    offset = dia.toordinal() % len(ids)
+    return ids[offset:] + ids[:offset]
+
+
+def locations_for_daily_rotation(data_publicacao: str | date | None = None) -> list[dict[str, Any]]:
+    """Uma cidade titular e duas reservas por região, dentre TODO o cadastro.
+
+    Evita consultar centenas de pontos para exibir seis. O cadastro integral
+    continua disponível ao atendimento e às outras consultas por município.
+    """
+    por_id = {l['id']: l for l in load_places()['locations']}
+    escolhidos = []
+    for _, ids, _ in estado.regioes():
+        escolhidos.extend(ids_em_rodizio(ids, data_publicacao)[:3])
+    return [por_id[i] for i in dict.fromkeys(escolhidos)]
 
 
 def source(name: str) -> dict[str, Any]:

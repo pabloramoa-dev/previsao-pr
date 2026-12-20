@@ -4,8 +4,8 @@ O que a pessoa precisa para decidir o dia, nesta ordem:
   1. grande volume de chuva (>= 50 mm)    -> abre o Reel (regra da rede)
   2. ONDE e A QUE HORAS chove              -> horário, nunca só "%"
   3. quanto calor faz de verdade           -> sensação térmica e UV, quando o dado existe
-  4. o quadro das regiões                  -> a voz só diz a faixa
-  5. uma dica prática                      -> água, protetor, guarda-chuva
+  4. o quadro das cidades                  -> mínimas e máximas por cidade
+  5. demais dicas práticas, quando relevantes
   6. CTA curto                             -> a central de atendimento responde
 
 Regras:
@@ -473,27 +473,23 @@ def batidas_util(snapshot, amanha, cidades):
     if forte:
         b.append(batida(forte[0], 'alerta', titulo='VENTO FORTE', detalhe=forte[1]))
 
-    # 5) quadro: a voz só diz a faixa
+    # 5) quadro: cidades e temperaturas sincronizadas com a tela
     base = [c for c in cidades if c.get('regiao') != 'Região dos Lagos'] or cidades
     if not base:
         raise ValueError('quadro vazio')
     lo, hi = round(min(c['max'] for c in base)), round(max(c['max'] for c in base))
     fala = (f'Máxima de {hi} graus em toda a região.' if lo == hi else
             f'Máximas de {lo} a {hi} graus. Confira sua região no quadro.')
+    if _estado is not None and _estado.carregar().get('narrar_cidades_quadro'):
+        from .cinco import fala_resumo
+        fala = fala_resumo(cidades)
     b.append(batida(fala, 'resumo', cidades=cidades,
                     titulo=('AMANHÃ' if amanha else 'HOJE') + ' NA REGIÃO'))
 
     # 6) uma dica prática
     dicas = []
-    if calor_sens or calor_forte or t_max >= 32:
-        dicas.append('beba água')
     if uv is not None and uv >= 8:
         dicas.append('use protetor')
-    if grupos:
-        j = grupos[0]['janela']
-        dicas.append('leve guarda-chuva se for sair ' + PER_FALA[j[1]] if j and j[0] == 'periodo'
-                     else 'leve guarda-chuva se for sair ' + _periodo(_h(j[0])) if j and j[1]
-                     else 'leve guarda-chuva')
     if not grupos and t_max < 22:
         dicas.append('leve um casaco')
     if dicas:

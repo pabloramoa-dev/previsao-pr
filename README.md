@@ -63,3 +63,32 @@ Limites do plantão: precipitação de 20 mm/h, 30 mm/3h, 50 mm/24h; rajadas de 
 Se houver risco corroborado, ou aviso oficial válido para a área consultada, o workflow pode renderizar um Reel com o estúdio e as vozes originais do próprio canal e encaminhar Reel e Story à Meta, com recibos separados para não duplicar. Sem risco ou com validação incompleta, não publica. Para verificar manualmente sem postar, use **Run workflow** com `dry_run=true` (padrão); `dry_run=false` autoriza o mesmo fluxo de publicação, somente quando a validação tiver aprovado o alerta. Alterações no GitHub fazem apenas consulta e não publicam.
 
 Relatórios, recibos e MP4 de cada execução ficam no artifact da execução por 3 dias. O histórico de publicações confirmadas fica em `data/alertas_14h_publicados.json`.
+
+
+## Rodízio estadual e narração do quadro
+
+Desde 20/12/2026, os **399 municípios do Paraná** integram o rodízio.
+O agrupamento usa as seis regiões geográficas intermediárias do IBGE:
+Curitiba (45 municípios), Ponta Grossa (26), Londrina (94), Maringá (115),
+Cascavel (100) e Guarapuava (19). São regiões de cobertura, não apenas as
+seis cidades que lhes dão nome. O Litoral, o Sudoeste e o Centro-Sul estão
+incluídos nesses grupos oficiais.
+
+- Uma cidade por região aparece no quadro, com mínima e máxima narradas.
+- A cada dia local, avança uma posição em cada lista; manhã e noite usam
+  a mesma seleção diária, com a previsão correspondente ao turno.
+- A coleta consulta a titular e duas reservas de cada região (18 pontos),
+  usando a mesma ordem do quadro. Se a titular não tiver dados, usa a reserva
+  com dados reais; nunca empresta a previsão de outra cidade.
+- Com dados disponíveis, todos os municípios aparecem em até 115 dias.
+  Regiões menores reiniciam seu ciclo antes; falhas de dados podem adiar
+  a aparição de um município. O ciclo é determinístico e não avança ao repetir
+  uma execução no mesmo dia.
+- Os conselhos de beber água e levar guarda-chuva foram retirados do boletim.
+  O vídeo pode chegar a 120 segundos, com espaço para detalhar o quadro.
+
+Fontes do cadastro:
+[API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/estados/41/municipios)
+e [coordenadas das sedes municipais, licença MIT](https://github.com/kelvins/municipios-brasileiros/blob/main/csv/municipios.csv).
+O CI confere a inclusão de todos os municípios, sem duplicação, e simula
+um ciclo completo comparando as cidades coletadas, exibidas e narradas.

@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import datetime
+from datetime import date
 from typing import Any
 
 from .. import estado
+from ..config import ids_em_rodizio
 
 MINIMO = 6
 
@@ -48,7 +49,8 @@ def _linha(nome: str, loc: dict[str, Any], regiao: str | None) -> dict[str, Any]
     return row
 
 
-def cinco_regioes(locations: list[dict[str, Any]], minimo: int = MINIMO) -> list[dict[str, Any]]:
+def cinco_regioes(locations: list[dict[str, Any]], minimo: int = MINIMO,
+                  data_publicacao: str | date | None = None) -> list[dict[str, Any]]:
     """Linhas do cartão: seis regiões fixas, com complemento se faltar alguma.
 
     O nome da função foi mantido para não quebrar os importadores existentes.
@@ -58,11 +60,9 @@ def cinco_regioes(locations: list[dict[str, Any]], minimo: int = MINIMO) -> list
     usados: set[str] = set()
     linhas: list[dict[str, Any]] = []
     rodizio = estado.carregar().get('rodizio_municipios', False)
-    dia = datetime.now(estado.fuso()).date().toordinal() if rodizio else 0
     for rotulo, ids, zonas in _regioes():
         if rodizio:
-            offset = dia % len(ids)
-            ids = ids[offset:] + ids[:offset]
+            ids = ids_em_rodizio(ids, data_publicacao)
         escolhido = next((por_id[i] for i in ids if i in por_id and i not in usados), None)
         if escolhido is None and zonas:
             escolhido = next((l for l in validos if l.get('zone') in zonas
@@ -100,6 +100,12 @@ def fala_resumo(linhas: list[dict[str, Any]], quando: str = '',
     palavras) e o cartão já mostra cada número. Ex.: "Niterói, Centro, Zona
     Sul, Zona Norte, Baixada e Campo Grande: de 27 a 36 graus."
     """
+    if estado.carregar().get('narrar_cidades_quadro'):
+        # Usa exatamente os nomes e números exibidos, inclusive no roteiro reserva.
+        prefixo = f'{quando.strip()}. ' if quando.strip() else ''
+        return prefixo + ' '.join(
+            f"{l['nome']}: mínima de {l['min']:.0f} e máxima de {l['max']:.0f} graus."
+            for l in linhas)
     curtos = estado.falado()   # na fala, o nome curto: o cartão já mostra o rótulo
     # Cidade já anunciada em batida anterior não é repetida na fala do cartão
     # (Reel de Sergipe, 13/12/2026: "Porto da Folha" dita duas vezes). O cartão

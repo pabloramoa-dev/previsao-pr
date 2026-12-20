@@ -12,7 +12,7 @@ import argparse
 import json
 from pathlib import Path
 
-from src.previsao import config
+from src.previsao import config, estado
 from src.previsao.collectors import met_no, observations, open_meteo, marine
 from src.previsao.normalizers import snapshot as snap
 
@@ -25,7 +25,9 @@ def main() -> None:
     parser.add_argument("--previous", help="snapshot anterior, para consistencia temporal")
     args = parser.parse_args()
 
-    locations = config.locations_by_tier(args.tier)
+    locations = (config.locations_for_daily_rotation()
+                 if estado.carregar().get('rodizio_coleta')
+                 else config.locations_by_tier(args.tier))
     if not locations:
         raise SystemExit(f"nenhum local no tier {args.tier}")
 
