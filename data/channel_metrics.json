@@ -3,6 +3,22 @@
   "status": "partial",
   "errors": [
     {
+      "media_id": "18489893866118309",
+      "error": "HTTPError"
+    },
+    {
+      "media_id": "18488263372115146",
+      "error": "HTTPError"
+    },
+    {
+      "media_id": "18213672262374878",
+      "error": "HTTPError"
+    },
+    {
+      "media_id": "18038766092917094",
+      "error": "HTTPError"
+    },
+    {
       "media_id": "17905552161387899",
       "error": "HTTPError"
     },
@@ -49,21 +65,9 @@
     {
       "media_id": "18132673921860766",
       "error": "HTTPError"
-    },
-    {
-      "media_id": "18034189715926981",
-      "error": "HTTPError"
-    },
-    {
-      "media_id": "17948732880383230",
-      "error": "HTTPError"
-    },
-    {
-      "media_id": "18006176552816471",
-      "error": "HTTPError"
     }
   ],
-  "updated_at": "2026-12-19T19:07:17.975252+00:00",
+  "updated_at": "2026-12-20T19:20:07.068891+00:00",
   "account": "previsaopr",
   "comparacao_semanal_ganchos": []
 }
