@@ -27,7 +27,7 @@ jobs:
         if: always()
         run: |
           python - <<'PY'
-          import json, os, pathlib, collections
+          import json, os, pathlib, collections, re
           for kind in ('git','dir'):
               p=pathlib.Path(os.environ['RUNNER_TEMP'])/f'gitleaks-{kind}.json'
               if not p.exists():
@@ -35,8 +35,13 @@ jobs:
               items=json.loads(p.read_text()) or []
               counts=collections.Counter((x.get('RuleID',''),x.get('File','')) for x in items)
               for x in items:
-                  if not str(x.get('File','')).endswith('/data/editorial_queue.json') and x.get('File')!='data/editorial_queue.json':
-                      print(json.dumps({'historical_location':x.get('File'),'line':x.get('StartLine'),'commit':x.get('Commit'),'rule':x.get('RuleID')},ensure_ascii=True))
+                  print(json.dumps({'location':x.get('File'),'line':x.get('StartLine'),'commit':x.get('Commit'),'rule':x.get('RuleID')},ensure_ascii=True))
+                  if kind == 'dir' and str(x.get('File','')).endswith('data/editorial_queue.json'):
+                      lines=pathlib.Path('data/editorial_queue.json').read_text().splitlines()
+                      i=int(x.get('StartLine') or 0)-1
+                      if 0 <= i < len(lines):
+                          field=re.match(r'^\\s*"([a-zA-Z_][a-zA-Z_0-9-]{0,63})"\\s*:', lines[i])
+                          print(json.dumps({'json_field':field.group(1) if field else 'unresolved','line':i+1}))
               print(kind, len(items), 'ocorrências; regra, arquivo, quantidade:')
               for (rule,path),count in counts.most_common(100):
                   print(json.dumps({'rule':rule,'path':path,'count':count},ensure_ascii=True))
