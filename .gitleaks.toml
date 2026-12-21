@@ -13,3 +13,12 @@ id = "generic-api-key"
     '^\s*"dedupe_key"\s*:\s*"[a-f0-9]{64}"\s*,?\s*$',
     '^\s*"hook_key"\s*:\s*"[a-f0-9]{20}"\s*,?\s*$'
   ]
+
+  # Exceção estrita para o identificador derivado de data + hook_key
+  # reproduzido por SHA-256; não é token nem credencial.
+  [[rules.allowlists]]
+  description = "Identificador editorial específico, derivação SHA-256 verificada"
+  condition = "AND"
+  paths = ['(^|/)data/editorial_queue\.json$']
+  regexTarget = "secret"
+  regexes = ['^34e18fc3a81b821509de3006b5ba6221b0cdfa07cbe1df140b7bce0272f35a26$']
