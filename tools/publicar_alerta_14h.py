@@ -126,7 +126,7 @@ def main():
         if not rec.get(key):
             pedido={"media_type":tipo}
             if tipo=="REELS":
-                pedido.update(caption=caption,share_to_feed="true",thumb_offset=valor_capa)
+                pedido.update(caption=caption,share_to_feed="true",is_ai_generated="true",thumb_offset=valor_capa)
             if video_url: pedido["video_url"]=video_url
             else: pedido["upload_type"]="resumable"
             created=post(uid+"/media",pedido)
