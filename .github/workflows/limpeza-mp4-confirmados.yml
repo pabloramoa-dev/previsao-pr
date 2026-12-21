@@ -152,9 +152,28 @@ jobs:
               row = max(rows, key=lambda x: dt(x["quando"]))
               return bool(row.get("media_id") and row.get("instagram") is True and row.get("telegram") is True and dt(asset["updated_at"]) <= dt(row["quando"]) < cutoff)
           
+          def alerta_proof(release, asset, ledger):
+              if not re.fullmatch(r"alerta-video-[0-9a-f]+", release["tag_name"]) or asset["name"] != "ALERTA.mp4":
+                  return False
+              matching = [(key, row) for key, row in ledger.items() if isinstance(row, dict) and asset["browser_download_url"] in (row.get("REELS_url"), row.get("STORIES_url"))]
+              if not matching:
+                  return False
+              for key, row in matching:
+                  if row.get("REELS_url") != asset["browser_download_url"] or row.get("STORIES_url") != asset["browser_download_url"]:
+                      return False
+                  if not all(re.fullmatch(r"\d{10,}", str(row.get(k, ""))) for k in ("REELS", "STORIES")):
+                      return False
+                  if not all(row.get(k) is True for k in ("REELS_publish_attempted", "STORIES_publish_attempted")):
+                      return False
+                  end = dt(key[:10] + "T23:59:59-03:00")
+                  if not dt(asset["updated_at"]) <= end < cutoff:
+                      return False
+              return True
+          
           releases = pages(f"repos/{repo}/releases")
           records = json_file("conteudo/publicados.json") if repo.endswith("/caixeiro-na-corrida") else None
           mengao_receipts = json_file("data/publicacoes.json").get("itens", []) if repo.endswith("/mengao-da-sala") else []
+          alerta_ledger = json_file("data/alertas_14h_publicados.json")
           eligible, protected = [], 0
           for release in releases:
               if release.get("draft") or release.get("prerelease"):
@@ -167,7 +186,7 @@ jobs:
                           confirmed = caixeiro_proof(release, asset, records)
                       else:
                           # Stories só são excluídos por confirmação específica; não inferir pela publicação de Reel.
-                          confirmed = "story" not in asset["name"].lower() and release_run_proof(release, asset)
+                          confirmed = alerta_proof(release, asset, alerta_ledger) or ("story" not in asset["name"].lower() and release_run_proof(release, asset))
                   except (ValueError, KeyError, OSError, subprocess.CalledProcessError):
                       confirmed = False
                   if confirmed:
