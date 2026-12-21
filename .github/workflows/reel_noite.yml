@@ -504,18 +504,8 @@ jobs:
           echo "::error::Story não confirmado; Reel preservado. Consultar recibo antes de tentar novamente."
           exit 1
 
-      - name: Limpar Releases temporários antigos
+      - name: Retenção de Releases pela limpeza confirmada
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python - <<'PY'
-          import json, subprocess
-          from datetime import datetime, timedelta, timezone
-          cutoff = datetime.now(timezone.utc) - timedelta(days=7)
-          rows = json.loads(subprocess.check_output(["gh","release","list","--limit","100","--json","tagName,createdAt"], text=True))
-          for row in rows:
-              tag = row["tagName"]
-              if tag.startswith("reel-") and datetime.fromisoformat(row["createdAt"].replace("Z","+00:00")) < cutoff:
-                  subprocess.run(["gh","release","delete",tag,"--yes","--cleanup-tag"],check=True)
-          PY
+        run: echo "A limpeza de MP4s roda separadamente e exige recibo. Releases, tags e pendências preservadas."
