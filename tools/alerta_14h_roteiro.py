@@ -49,7 +49,8 @@ def montar(rel):
             detalhe=f"Pode chover pelo menos {e['valor']:g} {e['unidade'].replace('mm em 1h','milímetros em uma hora').replace('mm em 3h','milímetros em três horas').replace('mm em 24h','milímetros em vinte e quatro horas')}."
         else:
             detalhe="É uma possibilidade, não uma certeza."
-        atrib="Fontes: ICON e GFS via Open-Meteo."
+        from fontes_reserva import rotulo_modelos
+        atrib=rotulo_modelos("Fontes: ICON e GFS via Open-Meteo", "; reserva: MET Norway")+"."
     oficial=""
     if oficiais and rel["modo"] not in ("aviso_oficial_inmet","aviso_oficial_defesa_civil"):
         a=oficiais[0]
@@ -95,7 +96,8 @@ def dados_do_alerta(rel):
     oficial = rel["modo"] in ("aviso_oficial_inmet","aviso_oficial_defesa_civil")
     titulo = TITULOS_ALERTA[e["tipo"]]
     janela = f"DE {inicio:%d/%m %Hh} ATÉ {fim:%d/%m %Hh}"
-    selo = ("AVISO OFICIAL DEFESA CIVIL" if rel["modo"] == "aviso_oficial_defesa_civil" else "AVISO OFICIAL INMET") if oficial else "PREVISÃO • ICON + GFS"
+    from fontes_reserva import rotulo_modelos
+    selo = ("AVISO OFICIAL DEFESA CIVIL" if rel["modo"] == "aviso_oficial_defesa_civil" else "AVISO OFICIAL INMET") if oficial else ("PREVISÃO • 2 MODELOS" if rotulo_modelos("") else "PREVISÃO • ICON + GFS")
 
     # Não inventar milímetros, velocidade ou severidade nos eventos de código
     # meteorológico (temporal/granizo) nem nos avisos oficiais do INMET.
