@@ -318,12 +318,18 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         _BOLETIM['ativo'] = False
         try:
             from src.previsao.editorial import boletim_util as _bu
-            if _bu.aplica(formato):
+            if _bu.aplica(formato) and not snapshot.get('alerta_14h'):   # alerta nunca vira previsão comum
                 batidas = _bu.gerar(snapshot, formato)
                 _BOLETIM['ativo'] = True
                 print('[boletim_util] roteiro útil aplicado')
         except Exception as _erro:
             print(f'[boletim_util] falhou ({_erro!r}); usando o roteiro antigo')
+
+    # Todo vídeo termina com a mesma fala (fala_final.py). Alerta em partes
+    # já vem encerrado pelo próprio roteiro.
+    from fala_final import encerrar
+    if not (snapshot or {}).get('alerta_14h'):
+        batidas = encerrar(batidas)
 
     # 1) voz -> linha do tempo real (com o mesmo corte editorial do Manim)
     segs = narrar(batidas, personagem, work)
@@ -332,7 +338,7 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         duracoes = [s['fim'] - s['ini'] for s in segs]
         restantes, cortadas = cortar_para_janela(
             batidas, duracoes,
-            teto=118.0 if estado.carregar().get('narrar_cidades_quadro') else 38.0)
+            teto=118.0 if estado.carregar().get('narrar_cidades_quadro') else 41.0)
         if cortadas:
             print(f'[duracao] {sum(duracoes):.1f}s excede a janela; cortando {len(cortadas)} batida(s)')
             batidas = restantes
