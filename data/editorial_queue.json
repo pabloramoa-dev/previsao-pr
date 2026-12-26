@@ -52824,7 +52824,7 @@
     "created_at": "2026-12-26T05:40:22.876506-03:00",
     "expires_at": "2026-12-26T07:40:10-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 85.0,
     "language": "forecast"
   },
@@ -52962,7 +52962,7 @@
     "created_at": "2026-12-26T05:40:22.876506-03:00",
     "expires_at": "2026-12-26T07:40:10-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 85.0,
     "language": "forecast"
   },
@@ -53167,7 +53167,7 @@
     "created_at": "2026-12-26T05:40:22.876506-03:00",
     "expires_at": "2026-12-26T07:40:10-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 85.0,
     "language": "forecast"
   },
@@ -53272,6 +53272,778 @@
     "dedupe_key": "ddf3a5f0d6742ea34b65cf3b5d76e14a97324e5c120810eb477d9d659c3ac459",
     "created_at": "2026-12-26T05:40:22.876506-03:00",
     "expires_at": "2026-12-26T07:40:10-03:00",
+    "vetoes": [],
+    "status": "expired",
+    "confidence": 85.0,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "sao_mateus_do_sul",
+      "tijucas_do_sul",
+      "tunas_do_parana",
+      "porto_amazonas",
+      "reboucas",
+      "reserva",
+      "bandeirantes",
+      "barra_do_jacare",
+      "bela_vista_do_paraiso",
+      "nossa_senhora_das_gracas",
+      "nova_alianca_do_ivai",
+      "nova_cantu",
+      "salgado_filho",
+      "salto_do_lontra",
+      "santa_helena",
+      "candoi",
+      "cantagalo",
+      "foz_do_jordao"
+    ],
+    "facts": {
+      "sao_mateus_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tijucas_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tunas_do_parana": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "porto_amazonas": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "reboucas": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "reserva": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bandeirantes": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_jacare": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bela_vista_do_paraiso": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nossa_senhora_das_gracas": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alianca_do_ivai": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_cantu": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salgado_filho": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salto_do_lontra": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_helena": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candoi": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cantagalo": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_jordao": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "forecast": {
+        "2026-12-26": [
+          {
+            "id": "sao_mateus_do_sul",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "tijucas_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "tunas_do_parana",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "porto_amazonas",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "reboucas",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "reserva",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bandeirantes",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barra_do_jacare",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bela_vista_do_paraiso",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nossa_senhora_das_gracas",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_alianca_do_ivai",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_cantu",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "salgado_filho",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "salto_do_lontra",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_helena",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "candoi",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cantagalo",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "foz_do_jordao",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-27": [
+          {
+            "id": "sao_mateus_do_sul",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "tijucas_do_sul",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "tunas_do_parana",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "porto_amazonas",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "reboucas",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "reserva",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bandeirantes",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barra_do_jacare",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bela_vista_do_paraiso",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nossa_senhora_das_gracas",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_alianca_do_ivai",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_cantu",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "salgado_filho",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "salto_do_lontra",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_helena",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "candoi",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cantagalo",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "foz_do_jordao",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "4dc92ad24ab29d7c6730",
+    "dedupe_key": "b093e0f2a23448e7d066d8da9a30071eba948ff883e14c1a7ace1f9cc8240a4f",
+    "created_at": "2026-12-26T17:40:30.798153-03:00",
+    "expires_at": "2026-12-26T19:40:09-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 85.0,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "sao_mateus_do_sul",
+      "tijucas_do_sul",
+      "tunas_do_parana",
+      "porto_amazonas",
+      "reboucas",
+      "reserva",
+      "bandeirantes",
+      "barra_do_jacare",
+      "bela_vista_do_paraiso",
+      "nossa_senhora_das_gracas",
+      "nova_alianca_do_ivai",
+      "nova_cantu",
+      "salgado_filho",
+      "salto_do_lontra",
+      "santa_helena",
+      "candoi",
+      "cantagalo",
+      "foz_do_jordao"
+    ],
+    "facts": {
+      "sao_mateus_do_sul": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tijucas_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tunas_do_parana": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "porto_amazonas": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "reboucas": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "reserva": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bandeirantes": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_jacare": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bela_vista_do_paraiso": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nossa_senhora_das_gracas": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alianca_do_ivai": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_cantu": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salgado_filho": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salto_do_lontra": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_helena": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candoi": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cantagalo": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_jordao": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-27"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "338624656fd490f089df",
+    "dedupe_key": "7d8398fd58208231fd918743d39e9cb9030601142124b02886573779c4c3f484",
+    "created_at": "2026-12-26T17:40:30.798153-03:00",
+    "expires_at": "2026-12-26T19:40:09-03:00",
+    "vetoes": [],
+    "status": "publishing",
+    "confidence": 85.0,
+    "language": "forecast",
+    "claimed_at": "2026-12-26T18:00:11-03:00"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "sao_mateus_do_sul",
+      "bandeirantes",
+      "barra_do_jacare",
+      "nova_cantu",
+      "salto_do_lontra",
+      "santa_helena",
+      "candoi",
+      "cantagalo"
+    ],
+    "facts": {
+      "sao_mateus_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bandeirantes": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_jacare": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_cantu": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salto_do_lontra": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_helena": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candoi": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cantagalo": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "1be3c96ec6cc9d786981",
+    "dedupe_key": "8aaf591f449c9f7d4d2360201cf07c2fd780c85ff871e5978489529fec980311",
+    "created_at": "2026-12-26T17:40:30.798153-03:00",
+    "expires_at": "2026-12-26T19:40:09-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 85.0,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "sao_mateus_do_sul",
+      "tijucas_do_sul",
+      "tunas_do_parana",
+      "porto_amazonas",
+      "reboucas",
+      "reserva",
+      "bandeirantes",
+      "barra_do_jacare",
+      "bela_vista_do_paraiso",
+      "nossa_senhora_das_gracas",
+      "nova_alianca_do_ivai",
+      "nova_cantu",
+      "salgado_filho",
+      "salto_do_lontra",
+      "santa_helena",
+      "candoi",
+      "cantagalo",
+      "foz_do_jordao"
+    ],
+    "facts": {
+      "sao_mateus_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tijucas_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tunas_do_parana": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "porto_amazonas": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "reboucas": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "reserva": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bandeirantes": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_jacare": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bela_vista_do_paraiso": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nossa_senhora_das_gracas": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alianca_do_ivai": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_cantu": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salgado_filho": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salto_do_lontra": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_helena": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candoi": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cantagalo": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "foz_do_jordao": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "38d50bdf18f0f2ffb77f",
+    "dedupe_key": "9218c408f450bb3d6a8ef392779fb550041d077dd4c335ce443000ea3fa32907",
+    "created_at": "2026-12-26T17:40:30.798153-03:00",
+    "expires_at": "2026-12-26T19:40:09-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 85.0,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "sao_mateus_do_sul",
+      "barra_do_jacare"
+    ],
+    "facts": {
+      "sao_mateus_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_jacare": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {
+      "contrast": {
+        "spread": 7.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "sao_mateus_do_sul",
+          "name": "São Mateus do Sul",
+          "value": 25.0
+        },
+        "high": {
+          "id": "barra_do_jacare",
+          "name": "Barra do Jacaré",
+          "value": 32.0
+        },
+        "available_locations": 18
+      }
+    },
+    "total": 16,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "adf8bff5acbaf66cbc89",
+    "dedupe_key": "89a9f060b3f61a3673da3a3f086ebb7653bed3369f1a9c5799cf3c597fa6bef3",
+    "created_at": "2026-12-26T17:40:30.798153-03:00",
+    "expires_at": "2026-12-26T19:40:09-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 85.0,
