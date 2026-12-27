@@ -47,7 +47,7 @@ def fetch(url, params=None):
         return r
     raise RuntimeError("Fonte meteorológica indisponível")
 
-def ler_cap(content, agora):
+def ler_cap(content, agora, horizonte=timedelta(hours=24), tipos=None):
     root=ET.fromstring(content)
     def f(k): return root.findtext("c:"+k,"",NS)
     if root.tag != "{"+NS["c"]+"}alert":
@@ -66,7 +66,7 @@ def ler_cap(content, agora):
         inicio=datetime.fromisoformat(v("onset") or v("effective"))
         fim=datetime.fromisoformat(v("expires"))
         if inicio.tzinfo is None or fim.tzinfo is None or fim<=agora or inicio>=fim: continue
-        if inicio>agora+timedelta(hours=24): continue
+        if inicio>agora+horizonte: continue
         params={p.findtext("c:valueName","",NS):p.findtext("c:value","",NS)
                 for p in info.findall("c:parameter",NS)}
         # Preservar todos os municípios oficiais da UF, não apenas a amostra de previsão.
@@ -77,7 +77,7 @@ def ler_cap(content, agora):
         locais = re.findall(
             r"(?:^|[,;])\s*([^,;]+?)\s*[-/]\s*"+CONFIG["uf"]+r"\b(?:\s*\(\d{7}\))?",
             municipios_oficiais+";"+area_texto, re.I)
-        tipo=TIPOS.get(normal(v("event")))
+        tipo=(tipos or TIPOS).get(normal(v("event")))
         if not tipo: continue
         municipios = sorted({n.strip() for n in locais if n.strip()}, key=normal)
         if not municipios: continue
@@ -244,6 +244,29 @@ def aviso_oficial_prioritario(avisos, agora):
     return candidatos[0] if candidatos else None
 
 
+def anexar_pico(avisos, agora):
+    """Horário provável do pico (ICON e GFS concordando). É opcional: sem ele, o alerta sai igual."""
+    import alerta_completo as ac
+    try:
+        por_modelo=[]
+        for model in MODELOS:
+            params={"latitude":",".join(str(c[1]) for c in CONFIG["cidades"]),
+                    "longitude":",".join(str(c[2]) for c in CONFIG["cidades"]),
+                    "hourly":",".join(HOURLY),"models":model,"timezone":"America/Sao_Paulo",
+                    "forecast_days":3,"wind_speed_unit":"kmh","precipitation_unit":"mm"}
+            j=fetch(FORECAST,params).json()
+            por_modelo.append({c[0]:{t:float(v["precipitation"]) for t,v in por_hora(j[i],agora).items()}
+                               for i,c in enumerate(CONFIG["cidades"])})
+        for a in avisos:
+            nomes=[c[0] for c in CONFIG["cidades"] if c[0] in a["cidades"]]
+            ini=max(datetime.fromisoformat(a["inicio"]),agora); fim=datetime.fromisoformat(a["fim"])
+            p,q=[ac.pico([m[n] for n in nomes],ini,fim) if len(nomes)>=2 else None for m in por_modelo]
+            if p and q and abs(p[0]-q[0])<=timedelta(hours=2):
+                a["pico"]={"inicio":min(p[0],q[0]).isoformat(),"fim":max(p[1],q[1]).isoformat()}
+    except Exception as exc:
+        print("[pico] não estimado:",type(exc).__name__,str(exc)[:160])
+
+
 def verificar(agora=None):
     agora=agora or datetime.now(TZ)
     oficial=fontes(agora)
@@ -251,6 +274,7 @@ def verificar(agora=None):
     avisos,_motivo_politica=_pol_oficiais(avisos,agora)
     if avisos:
         aviso = avisos[0]
+        anexar_pico(avisos,agora)
         return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
                 "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
                 "modelos":[],"url_modelos":FORECAST,"eventos":[{"tipo":item["tipo"],"local":CONFIG["label"],"inicio":item["inicio"],"fim":item["fim"],"aviso_id":item["id"]} for item in avisos],

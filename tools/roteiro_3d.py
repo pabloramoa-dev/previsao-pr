@@ -43,6 +43,9 @@ def main():
     (OUT / "roteiro_3d.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     # cidades e texto oficial só quando o vídeo é sobre o aviso oficial
     avisos = rel.get("avisos_oficiais_correspondentes") or [] if r["oficial"] else []
+    # o 3D mostra as primeiras da lista: as mais conhecidas, e não a ordem alfabética
+    from alerta_completo import ordenar_cidades
+    avisos = [dict(a, cidades=ordenar_cidades(a.get("cidades") or [])) for a in avisos]
     (OUT / "consulta_3d.json").write_text(json.dumps({"avisos_oficiais": avisos}, ensure_ascii=False), encoding="utf-8")
     print("roteiro 3D:", len(r["beats"]), "falas | oficial:", r["oficial"])
 
