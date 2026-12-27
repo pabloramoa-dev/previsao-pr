@@ -64,7 +64,9 @@ _MEDIDA = re.compile(
 
 def texto_oficial(aviso) -> str:
     bruto = html.unescape(re.sub(r"<[^>]+>", " ", str(aviso.get("descricao") or "")))
-    return re.sub(r"\s+", " ", bruto).strip(" []'\"")
+    texto = re.sub(r"\s+", " ", bruto).strip(" []'\"")
+    # O detalhe ao vivo começa com "INMET publica aviso iniciando em: 27/12/2026 08:45." (não é o risco).
+    return re.sub(r"^INMET publica aviso iniciando em:\s*[\d/]+\s+[\d:h]+\s*\.?\s*", "", texto, flags=re.I)
 
 
 def _faixa(m) -> str:

@@ -44,12 +44,13 @@ class Numeros(unittest.TestCase):
         self.assertFalse(v["granizo"])
 
     def test_nao_inventa_o_que_o_aviso_nao_traz(self):
-        texto = "Risco à saúde. Temperatura 5ºC acima da média por período de 3 até 5 dias."
+        texto = "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período de 3 até 5 dias."
         x = ac.agrupar([aviso(texto, evento="Onda de Calor", tipo="calor")])[0]
         b = ac.bloco(x)
         for proibido in ("Vento:", "Chuva:", "Granizo:", "Pico"):
             self.assertNotIn(proibido, b)
-        self.assertIn("Temperatura 5ºC acima da média", b)
+        self.assertIn("O que diz o aviso: Temperatura 5ºC acima da média", b)
+        self.assertNotIn("iniciando em", b)
 
 
 class ReelDeAlerta(unittest.TestCase):
