@@ -348,8 +348,10 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
     segs = narrar(batidas, personagem, work)
     if com_aviso:   # o mesmo vídeo vai para o Story: não pode passar de 60 s
         from alerta_completo import caber_no_story
-        batidas, _mudou = caber_no_story(batidas, [s['fim'] - s['ini'] for s in segs])
-        if _mudou:
+        for _ in range(3):              # corta, narra e mede de novo
+            batidas, _mudou = caber_no_story(batidas, [s['fim'] - s['ini'] for s in segs])
+            if not _mudou:
+                break
             print(f'[alerta_amanha] roteiro ajustado para o Story: {len(batidas)} batidas')
             segs = narrar(batidas, personagem, work)
     if not demo:

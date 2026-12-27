@@ -20,10 +20,11 @@ import re
 import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from politica_alertas import _hora_com_artigo, nivel, orientacao
 
-LIMITE = 2200                    # legenda do Instagram
+LIMITE = 2150                    # legenda do Instagram (2200), com folga para a referência do canal
 TETO_NOITE_S = 58.0              # com alerta, o Reel ainda precisa caber no Story (60 s)
 CORES = {"Extreme": "vermelho", "Severe": "laranja", "Moderate": "amarelo"}
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
@@ -37,6 +38,12 @@ def norm(s) -> str:
 
 def config() -> dict:
     return json.loads(_CONFIG.read_text(encoding="utf-8"))
+
+
+def _fuso():
+    """Fuso do canal (o INMET publica sempre no horário de Brasília)."""
+    nome = config().get("timezone")
+    return ZoneInfo(nome) if nome else None
 
 
 def lista(xs) -> str:
@@ -171,14 +178,22 @@ def ordenar_cidades(cidades, cfg=None) -> list:
 
 
 def _quantas(total, cfg) -> str:
-    if total >= cfg["total_municipios"]:
-        return f"todas as {total} cidades do estado"
+    if total >= cfg["total_municipios"] > 1:
+        return f"todas as {total} cidades {cfg.get('do', 'do estado')}"
     return f"{total} cidades"
+
+
+def _area_inteira(c, cfg) -> str:
+    """Canal com nome próprio para a área toda (ex.: Distrito Federal, que é um município só)."""
+    inteira = len(c) >= cfg["total_municipios"] and norm(cfg["capital"]) in {norm(x) for x in c}
+    return cfg.get("area_inteira", "") if inteira else ""
 
 
 def cidades_escritas(cidades, cfg=None, n=10) -> str:
     cfg = cfg or config()
     c = ordenar_cidades(cidades, cfg)
+    if _area_inteira(c, cfg):
+        return _area_inteira(c, cfg)
     if not c:
         return "o aviso não traz a lista de cidades"
     return lista(c) if len(c) <= n else f"{_quantas(len(c), cfg)}, incluindo {lista(c[:n])}"
@@ -188,7 +203,9 @@ def cidades_faladas(cidades, cfg=None) -> str:
     cfg = cfg or config()
     c = ordenar_cidades(cidades, cfg)
     if not c:
-        return "parte do estado"
+        return cfg.get("parte", "parte do estado")
+    if _area_inteira(c, cfg):
+        return _area_inteira(c, cfg)
     return lista(c) if len(c) <= 4 else f"{_quantas(len(c), cfg)}, incluindo {lista(c[:3])}"
 
 
@@ -226,7 +243,8 @@ def validade_falada(ini, fim, agora) -> str:
         return f"Vale {di}, o dia todo."
     if ini.date() == fim.date():
         art, h = _hora_com_artigo(fim.hour, False)
-        ate = "até o fim do dia" if _fim_do_dia(fim) else f"até {art} {h}" + (f" e {fim.minute}" if fim.minute else "")
+        ate = "até o fim do dia" if _fim_do_dia(fim) else f"até {art} {h}" if not fim.minute else (
+            f"até {art} {h.replace(' horas', '')} e {fim.minute}")
     else:
         ate = f"até o fim do dia de {df}" if _fim_do_dia(fim) else f"até {df}, {_hora_falada(fim)}"
     return f"Vale de {di}, {_hora_falada(ini)}, {ate}."
@@ -261,6 +279,8 @@ def _pico_texto(p, falado=False) -> str:
     if not p:
         return ""
     a, b = (datetime.fromisoformat(x) for x in (p["inicio"], p["fim"]))
+    if _fuso():
+        a, b = a.astimezone(_fuso()), b.astimezone(_fuso())
     if falado:
         def h(d):
             return " ".join(_hora_com_artigo(d.hour, False))
@@ -351,22 +371,25 @@ def _orientar(x) -> str:
     return orientacao(x["evento"] + " " + x["tipo"] + (" granizo" if x["n"]["granizo"] else ""))
 
 
-def _painel(x, titulo=None, cfg=None) -> dict:
+def _painel(x, titulo=None, cfg=None, agora=None) -> dict:
     c = ordenar_cidades(x["cidades"], cfg)
-    onde = lista(c) if len(c) <= 4 else f"{', '.join(c[:4])} +{len(c) - 4}"
+    onde = _area_inteira(c, cfg or config()) or lista(c) if len(c) <= 4 else f"{', '.join(c[:4])} +{len(c) - 4}"
     extras = extras_painel(x["n"])
     if not extras and o_que_diz(x["texto"]):
         extras = [("RISCO", o_que_diz(x["texto"], 90))]
     if x["pico"]:
         a, b = (datetime.fromisoformat(x["pico"][k]) for k in ("inicio", "fim"))
+        if _fuso():
+            a, b = a.astimezone(_fuso()), b.astimezone(_fuso())
         extras.append(("PICO", f"{_hora_escrita(a)} a {_hora_escrita(b)} (estimativa)"))
     validade = ("Sem término informado" if x["sem_hora"] else validade_escrita(x["ini"], x["fim"], curta=True))
-    return dict(titulo=titulo or _titulo(x), detalhe=onde or "Parte do estado",
+    return dict(titulo=titulo or _titulo(x), detalhe=onde or (cfg or config()).get("parte", "parte do estado").capitalize(),
                 grau_alerta=(x["cor"] or "oficial").upper(), fonte_painel=x["fonte"],
                 validade_painel=validade[0].upper() + validade[1:], extras_painel=extras,
                 tema={"temporal": "temporal", "chuva": "chuva", "vento": "vento", "granizo": "granizo",
                       "inundacao": "inundacao", "alagamento": "inundacao", "ciclone": "ciclone",
-                      "calor": "calor"}.get(x["tipo"], ""))
+                      "calor": "calor"}.get(x["tipo"], ""),
+                estado_aviso="VIGENTE" if agora is None or x["ini"] <= agora else "FUTURO")
 
 
 # ------------------------------------------------- Reel de alerta (item 2) ---
@@ -388,13 +411,14 @@ def refazer(beats, legenda, avisos, local, canal, agora, tz=None):
     f2 += ("Em vigor, sem horário de término informado." if x["sem_hora"] else validade_falada(x["ini"], x["fim"], agora))
     if x["pico"]:
         f2 += " " + _pico_texto(x["pico"], falado=True)
-    novos = [dict(tipo="alerta", fala=f1, legenda=f1, quem="bia", dados=_painel(x, cfg=cfg)),
-             dict(tipo="alerta", fala=f2, legenda=f2, quem="bira", dados=_painel(x, cfg=cfg))]
+    f2 = f2.strip()
+    novos = [dict(tipo="alerta", fala=f1, legenda=f1, quem="bia", dados=_painel(x, cfg=cfg, agora=agora)),
+             dict(tipo="alerta", fala=f2, legenda=f2, quem="bira", dados=_painel(x, cfg=cfg, agora=agora))]
     quem = "bia"
     if len(grupos) > 1:
         y = grupos[1]
-        f = f"Também há {_alerta_de(y)} para {cidades_faladas(y['cidades'], cfg)}. {_perigos_falados(y)}"
-        novos.append(dict(tipo="alerta", fala=f, legenda=f, quem=quem, dados=_painel(y, cfg=cfg)))
+        f = f"Também há {_alerta_de(y)} para {cidades_faladas(y['cidades'], cfg)}. {_perigos_falados(y)}".strip()
+        novos.append(dict(tipo="alerta", fala=f, legenda=f, quem=quem, dados=_painel(y, cfg=cfg, agora=agora)))
         quem = "bira"
     f3 = _orientar(x) + " Emergência: Defesa Civil um, nove, nove. Compartilhe este alerta."
     novos.append(dict(tipo="alerta", fala=f3, legenda=f3, quem=quem,
@@ -456,12 +480,13 @@ def _dados_noite(snapshot):
     alvo = (((snapshot or {}).get("forecast") or {}).get("tomorrow") or {}).get("date")
     if not d.get("data") or d["data"] != str(alvo)[:10]:
         return [], []
-    return agrupar(d.get("graves") or []), agrupar(d.get("amarelos") or [])
+    tz = _fuso()
+    return agrupar(d.get("graves") or [], tz), agrupar(d.get("amarelos") or [], tz)
 
 
 def _frase_amarela(x, cfg) -> str:
     total = len(x["cidades"])
-    onde = "todo o estado" if total >= cfg["total_municipios"] else f"{total} cidades"
+    onde = cfg.get("todo", "todo o estado") if total >= cfg["total_municipios"] else f"{total} cidades"
     n = x["n"]
     extra = []
     if n.get("vento"):
@@ -492,7 +517,12 @@ def batidas_noite(snapshot) -> list:
             riscos.append(chuva_falada(n))
         if riscos:
             f1 += ": " + ", ".join(riscos)
-        f1 += "." if poucas else f", principalmente em {lista(c[:3])}."
+        if poucas:
+            f1 += "."
+        elif cfg.get("capital_falada") and norm(c[0]) == norm(cfg["capital"]):   # RJ e SP: mesmo nome do estado
+            f1 += f", principalmente {cfg['capital_falada']}, em " + " e em ".join(c[1:3]) + "."
+        else:
+            f1 += f", principalmente em {lista(c[:3])}."
         agora = datetime.fromisoformat(snapshot["alerta_amanha"]["consultado_em"])
         partes = []
         if chuva_falada(n) and chuva_falada(n) not in f1:
@@ -503,10 +533,10 @@ def batidas_noite(snapshot) -> list:
         partes.append(validade_falada(x["ini"], x["fim"], agora))
         if not poucas:
             partes.append(f"São {len(c)} cidades no aviso do INMET." if len(c) < cfg["total_municipios"]
-                          else "O aviso do INMET vale para todo o estado.")
+                          else f"O aviso do INMET vale para {cfg.get('todo', 'todo o estado')}.")
         if x["pico"]:
             partes.append(_pico_texto(x["pico"], falado=True))
-        f2 = " ".join(partes)
+        f2 = " ".join(p for p in partes if p)
         for f in (f1, f2):
             saida.append(dict(tipo="alerta", fala=f, legenda=f,
                               dados=dict(_painel(x, cfg=cfg), estado_aviso="AMANHÃ", destaque_local=True)))
@@ -542,6 +572,8 @@ def caber_no_story(batidas, duracoes, teto=TETO_NOITE_S):
 
     def acessorio(i, b):
         d = b.get("dados") or {}
+        if d.get("ordem_corte"):               # canal com roteiro próprio diz o que sai antes
+            return d["ordem_corte"]
         if b["tipo"] in ("resumo", "cta") or d.get("fonte_painel") or d.get("aviso_breve"):
             return None
         if b["tipo"] == "nenhum":
@@ -557,19 +589,29 @@ def caber_no_story(batidas, duracoes, teto=TETO_NOITE_S):
         i = min(cand)[1]
         del batidas[i], duracoes[i]
         mudou = True
-    # Se ainda passar, o quadro é narrado de forma mais curta; em último caso, só mostrado.
-    for i, b in enumerate(batidas):
-        if b["tipo"] != "resumo" or sum(duracoes) <= teto:
-            continue
-        cidades = (b.get("dados") or {}).get("cidades") or []
-        curta = " ".join(f"{c['nome']}, {c['min']:.0f} a {c['max']:.0f} graus." for c in cidades)
-        for f in (curta, "Confira no quadro a mínima e a máxima de cada região."):
-            if not f or len(f) >= len(b["fala"]):
-                continue
-            nova = duracoes[i] * len(f) / len(b["fala"])
-            batidas[i], mudou = dict(b, fala=f, legenda=f), True
-            if sum(duracoes) - duracoes[i] + nova <= teto:
-                break
+    def trocar(i, f, folga=1.0):
+        duracoes[i] *= folga * len(f) / len(batidas[i]["fala"])
+        batidas[i] = dict(batidas[i], fala=f, legenda=f)
+
+    # Se ainda passar: 1) o quadro é narrado de forma mais curta; 2) saem frases que já
+    # estão na tela ou na legenda; 3) em último caso, o quadro é só mostrado.
+    for nivel_corte in (1, 2, 3):
+        for i, b in enumerate(batidas):
+            if sum(duracoes) <= teto:
+                return batidas, mudou
+            f = b["fala"]
+            if nivel_corte == 1 and b["tipo"] == "resumo":
+                # Canal com uma fala por cidade informa a versão curta dela em "fala_curta".
+                f = (b.get("dados") or {}).get("fala_curta") or " ".join(
+                    f"{c['nome']}, {c['min']:.0f} a {c['max']:.0f} graus."
+                    for c in (b.get("dados") or {}).get("cidades") or [])
+            elif nivel_corte == 2:
+                f = re.sub(r"\s*(São \d+ cidades no aviso do INMET\.|A madrugada fica mais (?:fria|quente)\.)", "", f)
+            elif nivel_corte == 3 and b["tipo"] == "resumo" and not (b.get("dados") or {}).get("fala_curta"):
+                f = "Confira no quadro a mínima e a máxima de cada região."
+            if f and len(f) < len(b["fala"]):
+                trocar(i, f, 1.15 if nivel_corte == 1 else 1.0)   # números demoram mais que letras
+                mudou = True
     return batidas, mudou
 
 
