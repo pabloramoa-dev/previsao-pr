@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 from tools.alerta_14h import validar, TZ
 
-ROTULOS = {"tornado":"risco de tornado", "inundacao":"risco de inundação", "alagamento":"risco de alagamento", "granizo":"possibilidade de granizo", "temporal":"risco de temporal",
+ROTULOS = {"calor":"onda de calor", "tornado":"risco de tornado", "inundacao":"risco de inundação", "alagamento":"risco de alagamento", "granizo":"possibilidade de granizo", "temporal":"risco de temporal",
            "chuva":"chuva intensa", "vento":"ventos fortes", "ciclone":"risco associado a ciclone"}
 
 def montar(rel):
@@ -79,6 +79,7 @@ def rel_date(rel):
     return date.fromisoformat(rel["data"])
 
 TITULOS_ALERTA = {
+    "calor": "ONDA DE CALOR",
     "tornado":"RISCO DE TORNADO", "inundacao":"RISCO DE INUNDAÇÃO", "alagamento":"RISCO DE ALAGAMENTO",
     "granizo": "RISCO DE GRANIZO",
     "temporal": "RISCO DE TEMPORAL",
