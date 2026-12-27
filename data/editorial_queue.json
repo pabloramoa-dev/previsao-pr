@@ -54692,10 +54692,20 @@
     "created_at": "2026-12-27T05:40:17.210857-03:00",
     "expires_at": "2026-12-27T07:40:08-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 85.0,
     "language": "forecast",
-    "claimed_at": "2026-12-27T06:00:07-03:00"
+    "claimed_at": "2026-12-27T06:00:07-03:00",
+    "published_at": "2026-12-27T06:00:52-03:00",
+    "media_id": "17879148906640081",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Paraná: sensação de até 39 graus e chuva em vários momentos do dia.",
+      "tema": "chuva",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 48.32,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "chove_onde",
