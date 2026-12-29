@@ -57718,10 +57718,20 @@
     "created_at": "2026-12-29T05:40:21.129832-03:00",
     "expires_at": "2026-12-29T07:40:11-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 85.0,
     "language": "forecast",
-    "claimed_at": "2026-12-29T06:00:06-03:00"
+    "claimed_at": "2026-12-29T06:00:06-03:00",
+    "published_at": "2026-12-29T06:00:50-03:00",
+    "media_id": "18096622151222400",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Rio Azul, máxima de 29 graus.",
+      "tema": "calor",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 32.88,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "amanha_no_estado",
