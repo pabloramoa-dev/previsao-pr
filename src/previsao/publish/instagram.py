@@ -7,6 +7,7 @@ from pathlib import Path
 
 import requests
 
+import localizacao_capital
 from .. import estado
 
 
@@ -101,9 +102,12 @@ def create_reel(video_url: str | None, caption: str, *, video_file: Path | None 
         corpo["video_url"] = video_url
     else:
         corpo["upload_type"] = "resumable"
-    r = _post(f"{base_url(version)}/{user}/media", data=corpo, headers={"Authorization": f"Bearer {token}"}, timeout=30)
-    _check_response(r)
-    container = r.json()["id"]
+
+    def criar(dados):
+        r = _post(f"{base_url(version)}/{user}/media", data=dados, headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        _check_response(r)
+        return r.json()
+    container = localizacao_capital.criar(criar, corpo)["id"]
     if video_file is not None:
         if not re.fullmatch(r"[0-9]+", container):
             raise RuntimeError("ID de contêiner inválido")
