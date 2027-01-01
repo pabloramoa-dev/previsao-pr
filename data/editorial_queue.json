@@ -63254,10 +63254,40 @@
     "created_at": "2027-01-01T18:04:26.324608-03:00",
     "expires_at": "2027-01-01T20:04:07-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 85.0,
     "language": "forecast",
-    "claimed_at": "2027-01-01T18:09:25-03:00"
+    "claimed_at": "2027-01-01T18:09:25-03:00",
+    "published_at": "2027-01-01T18:10:25-03:00",
+    "media_id": "18138045178808835",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã tem alerta laranja de acumulado de chuva no Paraná: chuva de 30 a 60 milímetros por hora, ou até 100 no dia, principalmente em Paranaguá, Guaratuba e Matinhos.",
+      "tema": "chuva",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 54.78,
+      "capa_s": 1.6,
+      "aviso": {
+        "evento": "acumulado de chuva",
+        "cor": "laranja",
+        "faladas": [
+          "Paranaguá",
+          "Guaratuba",
+          "Matinhos"
+        ],
+        "cidades": [
+          "Antonina",
+          "Guaraqueçaba",
+          "Guaratuba",
+          "Matinhos",
+          "Morretes",
+          "Paranaguá",
+          "Pontal do Paraná"
+        ],
+        "inicio": "2027-01-02T00:00:00-03:00",
+        "fim": "2027-01-02T23:59:00-03:00"
+      }
+    }
   },
   {
     "format": "chove_onde",
