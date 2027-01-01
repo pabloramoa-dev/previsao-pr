@@ -66,6 +66,7 @@ jobs:
           oficial=r['modo'].startswith('aviso_oficial_')
           publicar=r['publicar']
           chave=dia
+          motivo='consulta sem evento elegível' if not publicar else 'evento elegível'
           if oficial and publicar:
               avisos=r['avisos_oficiais_correspondentes']
               a=avisos[0]
@@ -75,12 +76,20 @@ jobs:
               # Protege também os alertas publicados antes da migração.
               if estado.get(dia,{}).get('REELS') and all(datetime.fromisoformat(a.get('emitido_em',a['inicio'])).astimezone(tz) <= agora.replace(hour=11,minute=0,second=0,microsecond=0) for a in avisos):
                   publicar=False
+                  motivo='alerta anterior à migração já publicado no dia'
               if any(k.endswith('-extra-'+fingerprint) and v.get('REELS') and v.get('STORIES') for k,v in estado.items()):
                   publicar=False
-          elif not (9*60+30 <= agora.hour*60+agora.minute < 12*60) or estado.get(dia,{}).get('REELS'):
+                  motivo='mesmo aviso oficial já publicado em Reels e Stories'
+          elif not (13*60+30 <= agora.hour*60+agora.minute < 15*60):
               publicar=False
+              motivo='fora da janela de 14h BRT para resumo por modelos'
+          elif estado.get(dia,{}).get('REELS'):
+              publicar=False
+              motivo='resumo do dia já publicado'
           if os.environ.get('GITHUB_EVENT_NAME')=='push' and os.environ.get('ALERTA_PUSH_AUTORIZADO')!='true':
               publicar=False
+              motivo='push sem autorização de publicação (teste)'
+          print('Decisão de publicação:', publicar, '| Motivo:', motivo, '| chave:', chave)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('publicar='+str(publicar).lower(),file=f)
               print('chave='+chave,file=f)
@@ -95,7 +104,7 @@ jobs:
           if p.exists():
               r=json.loads(p.read_text())
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-                  print('## Alerta 11h —',r['local'],file=f)
+                  print('## Alerta 14h —',r['local'],file=f)
                   print('Publicar:',r['publicar'],file=f)
                   print('Origem:',r['modo'],file=f)
                   print('Evento:',r['eventos'][:1],file=f)
