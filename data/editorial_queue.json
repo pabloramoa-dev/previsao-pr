@@ -62470,10 +62470,20 @@
     "created_at": "2027-01-01T05:40:15.889927-03:00",
     "expires_at": "2027-01-01T07:40:09-03:00",
     "vetoes": [],
-    "status": "publishing",
+    "status": "published",
     "confidence": 85.0,
     "language": "forecast",
-    "claimed_at": "2027-01-01T06:00:22-03:00"
+    "claimed_at": "2027-01-01T06:00:22-03:00",
+    "published_at": "2027-01-01T06:01:07-03:00",
+    "media_id": "17924583240521305",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Em Almirante Tamandaré, máxima de 24 graus.",
+      "tema": "calor",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 30.35,
+      "capa_s": 0.55
+    }
   },
   {
     "format": "antes_de_sair",
