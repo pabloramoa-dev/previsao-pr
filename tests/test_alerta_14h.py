@@ -177,4 +177,48 @@ class Alertas14h(unittest.TestCase):
                 verificar(datetime(2026,12,1,12,tzinfo=TZ))
         buscar.assert_not_called()
 
+
+    def test_urgente_apos_resumo_sem_duplicar(self):
+        from tools.alerta_14h import urgentes_oficiais
+        from tools.decisao_alertas import decidir, assinatura
+        agora=datetime(2026,12,31,19,30,tzinfo=TZ)
+        a={"id":"206775","tipo":"temporal","evento":"Tempestade local/convectiva",
+           "fonte":"Defesa Civil (IDAP)","severidade":"Severe","cidades":["Lapa"],
+           "inicio":agora.isoformat(),"emitido_em":agora.isoformat(),"fim":(agora+timedelta(hours=3)).isoformat()}
+        self.assertEqual(urgentes_oficiais([a],agora),[a])
+        self.assertFalse(urgentes_oficiais([dict(a,severidade="Moderate")],agora))
+        self.assertFalse(urgentes_oficiais([dict(a,fim=(agora-timedelta(minutes=1)).isoformat())],agora))
+        self.assertFalse(urgentes_oficiais([dict(a,fim=(agora+timedelta(hours=14)).isoformat())],agora))
+        def rel(avisos):
+            return {"data":agora.date().isoformat(),"local":"Paraná","publicar":True,
+                    "modo":"aviso_oficial_defesa_civil","avisos_oficiais_correspondentes":avisos}
+        estado={agora.date().isoformat():{"REELS":"recibo","STORIES":"recibo"}}
+        r=rel([a])
+        ok,chave,_=decidir(r,estado,agora)
+        self.assertTrue(ok)
+        estado[chave]={"REELS":"recibo","STORIES":"recibo","avisos_fingerprints":[assinatura(a)]}
+        self.assertFalse(decidir(rel([a]),estado,agora)[0])
+        novo=dict(a,id="novo",cidades=["Curitiba"])
+        r=rel([a,novo])
+        self.assertTrue(decidir(r,estado,agora)[0])
+        self.assertEqual(r["avisos_oficiais_correspondentes"],[novo])
+        self.assertFalse(decidir(rel([novo]),estado,agora,push=True)[0])
+
+    def test_idap_poligono_e_area_indeterminada(self):
+        from tools.alerta_14h import ler_idap,NS
+        agora=datetime(2026,12,31,19,30,tzinfo=TZ)
+        def cap(area):
+            return (f'<alert xmlns="{NS["c"]}"><identifier>teste</identifier><sender>dc</sender>'
+                    f'<sent>{agora.isoformat()}</sent><status>Actual</status><scope>Public</scope><msgType>Alert</msgType>'
+                    f'<info><senderName>Defesa Civil Paraná</senderName><event>Tempestade local/convectiva</event>'
+                    f'<severity>Severe</severity><expires>{(agora+timedelta(hours=3)).isoformat()}</expires>'
+                    f'<area><areaDesc>Paraná/PR</areaDesc>{area}</area></info></alert>').encode()
+        cidades={"4113205":"Lapa","4106902":"Curitiba"}
+        sedes={"4113205":(-25.77,-49.72),"4106902":(-25.43,-49.27)}
+        p=[]
+        self.assertEqual(ler_idap(cap('<polygon>-25.8,-49.8 -25.8,-49.6 -25.7,-49.6 -25.7,-49.8 -25.8,-49.8</polygon>'),agora,cidades,sedes,p)[0]["cidades"],["Lapa"])
+        self.assertFalse(p)
+        self.assertFalse(ler_idap(cap(""),agora,cidades,sedes,p))
+        self.assertEqual(len(p),1)
+
 if __name__=="__main__": unittest.main()

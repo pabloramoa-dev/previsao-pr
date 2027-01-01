@@ -113,6 +113,13 @@ def main():
         tmp=STATE.with_suffix(".tmp")
         tmp.write_text(json.dumps(estado,ensure_ascii=False,indent=2))
         tmp.replace(STATE)
+    assinaturas=sorted(rel.get("avisos_fingerprints") or [])
+    if assinaturas:
+        anteriores=sorted(rec.get("avisos_fingerprints") or [])
+        if anteriores and anteriores!=assinaturas:
+            raise ValueError("Recibo pertence a uma composição de avisos diferente")
+        rec["avisos_fingerprints"]=assinaturas
+        salvar()
     video_url=args.video_url
     if args.video_file:
         video_url=hosted_video(args.video_file)

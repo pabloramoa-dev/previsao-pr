@@ -19,7 +19,7 @@ HOURLY = ("precipitation", "wind_gusts_10m", "weather_code", "temperature_2m")
 NS = {"c":"urn:oasis:names:tc:emergency:cap:1.2"}
 PRIORIDADE = {"calor":3, "tornado":8, "inundacao":7, "alagamento":6, "ciclone":5, "granizo":4, "temporal":3, "chuva":2, "vento":1}
 TIPOS = {"ONDA DE CALOR":"calor", "TEMPESTADE":"temporal", "CHUVAS INTENSAS":"chuva",
-         "ACUMULADO DE CHUVA":"chuva", "VENDAVAL":"vento", "GRANIZO":"granizo", "CICLONE":"ciclone", "CICLONE EXTRATROPICAL":"ciclone", "CICLONE SUBTROPICAL":"ciclone", "CICLONE TROPICAL":"ciclone"}
+         "TORNADO":"tornado", "ACUMULADO DE CHUVA":"chuva", "VENDAVAL":"vento", "GRANIZO":"granizo", "CICLONE":"ciclone", "CICLONE EXTRATROPICAL":"ciclone", "CICLONE SUBTROPICAL":"ciclone", "CICLONE TROPICAL":"ciclone"}
 
 def normal(s):
     return "".join(c for c in unicodedata.normalize("NFD", s)
@@ -94,7 +94,32 @@ def ler_cap(content, agora, horizonte=timedelta(hours=24), tipos=None):
 IDAP = "https://idapfile.mdr.gov.br/idap/api/rss/cap"
 IBGE_PR = "https://servicodados.ibge.gov.br/api/v1/localidades/estados/41/municipios"
 
-def ler_idap(content, agora, municipios):
+def sedes_pr():
+    """Sedes IBGE cadastradas no próprio pipeline; não confundir com limites municipais."""
+    import yaml
+    dados=yaml.safe_load((Path(__file__).resolve().parents[1]/"config/locais.yaml").read_text())
+    pontos={}
+    for lista in dados.values():
+        if not isinstance(lista,list): continue
+        for p in lista:
+            if isinstance(p,dict) and str(p.get("ibge","")).startswith("41") and p.get("type")=="city":
+                pontos[str(p["ibge"])]=(float(p["latitude"]),float(p["longitude"]))
+    if len(pontos)!=399:
+        raise ValueError("Cadastro de sedes do Paraná incompleto")
+    return pontos
+
+def dentro_poligono(lat, lon, pontos):
+    dentro=False
+    for (y1,x1),(y2,x2) in zip(pontos,pontos[1:]+pontos[:1]):
+        # Inclui a fronteira (se a sede estiver exatamente no segmento).
+        cruz=(lon-x1)*(y2-y1)-(lat-y1)*(x2-x1)
+        if abs(cruz)<1e-9 and min(x1,x2)-1e-9<=lon<=max(x1,x2)+1e-9 and min(y1,y2)-1e-9<=lat<=max(y1,y2)+1e-9:
+            return True
+        if (y1>lat)!=(y2>lat) and lon<(x2-x1)*(lat-y1)/(y2-y1)+x1:
+            dentro=not dentro
+    return dentro
+
+def ler_idap(content, agora, municipios, sedes=None, pendencias=None):
     """CAP público: somente avisos vigentes com municípios do PR identificáveis."""
     root=ET.fromstring(content)
     avisos=[]
@@ -131,14 +156,34 @@ def ler_idap(content, agora, municipios):
             for area in info.findall("c:area",NS):
                 for geo in area.findall("c:geocode",NS):
                     val=geo.findtext("c:value","",NS)
-                    if val in municipios: cidades.add(municipios[val])
+                    for codigo in re.split(r"[,;\s]+",val):
+                        if codigo in municipios: cidades.add(municipios[codigo])
+                # Polígono CAP: uma sede dentro da área comprova cobertura de
+                # pelo menos parte do município. Não supor que a UF toda foi atingida.
+                for poli in area.findall("c:polygon",NS):
+                    try:
+                        pontos=[tuple(map(float,p.split(","))) for p in (poli.text or "").split()]
+                        if len(pontos)<3 or any(len(p)!=2 or not -90<=p[0]<=90 or not -180<=p[1]<=180 for p in pontos):
+                            continue
+                        cidades.update(municipios[c] for c,(lat,lon) in (sedes or {}).items()
+                                       if c in municipios and dentro_poligono(lat,lon,pontos))
+                    except (ValueError,TypeError): continue
                 desc=area.findtext("c:areaDesc","",NS)
                 # Aceitar nomes explicitamente qualificados pela UF; não inferir municípios do polígono.
                 for item in re.split(r"[,;]",desc):
                     match=re.fullmatch(r"\s*(.+?)\s*[/\-]\s*PR\s*",item,re.I)
                     if match:
                         cidades.update(n for n in municipios.values() if normal(n)==normal(match.group(1)))
-            if not cidades: continue
+            if not cidades:
+                # Um aviso estadual sem geocódigo não autoriza inventar cidades.
+                # Registrar para revisão; não transformar falta de área em "sem alerta".
+                areas=[area.findtext("c:areaDesc","",NS) for area in info.findall("c:area",NS)]
+                orgao=normal(v("senderName")+" "+f("sender"))
+                if pendencias is not None and ("PARANA" in orgao or any(re.search(r"\bPARANA\b|[/\-]\s*PR\b",normal(x)) for x in areas)):
+                    pendencias.append({"id":f("identifier"),"evento":v("event"),"severidade":v("severity"),
+                                       "areas":areas,"inicio":inicio.isoformat(),"fim":fim.isoformat(),
+                                       "motivo":"área sem município ou sede verificável no CAP"})
+                continue
             avisos.append({"id":f("identifier"),"fonte":"Defesa Civil (IDAP)","url":"https://idap.mdr.gov.br/","tipo":tipo,"evento":v("event"),"severidade":v("severity"),"cidades":sorted(cidades,key=normal),"inicio":inicio.isoformat(),"fim":fim.isoformat(),"emitido_em":sent.isoformat(),"descricao":v("description"),"instrucoes":v("instruction")})
     return avisos
 
@@ -169,17 +214,29 @@ def fontes(agora):
         if len(municipios)!=399: raise ValueError("Lista IBGE incompleta")
         content=fetch(IDAP).content
         root=ET.fromstring(content)
+        pendencias=[]
+        # O cadastro local evita depender de geocódigo em alertas poligonais.
+        try: sedes=sedes_pr()
+        except Exception as exc:
+            print("Cadastro geográfico indisponível:",str(exc)[:150])
+            sedes={}
         if root.tag == "rss" and root.findall(".//item") and not root.findall(".//c:alert",NS):
-            dados=[]
+            agregados=ET.Element("feed")
             for item in root.findall(".//item"):
                 link=(item.findtext("link") or "").strip()
                 parsed=urlparse(link)
                 if parsed.scheme != "https" or parsed.hostname not in ("idapfile.mdr.gov.br","idap.mdr.gov.br"):
                     raise ValueError("Link CAP IDAP não reconhecido")
-                dados.extend(ler_idap(fetch(link).content,agora,municipios))
+                cap=ET.fromstring(fetch(link).content)
+                if cap.tag!="{"+NS["c"]+"}alert":
+                    raise ValueError("Link IDAP não contém CAP")
+                agregados.append(cap)
+            dados=ler_idap(ET.tostring(agregados),agora,municipios,sedes,pendencias)
         else:
-            dados=ler_idap(content,agora,municipios)
-        out["defesa_civil"]={"status":"ok","url":IDAP,"dados":dados}
+            dados=ler_idap(content,agora,municipios,sedes,pendencias)
+        out["defesa_civil"]={"status":"ok","url":IDAP,"dados":dados,"pendencias_geograficas":pendencias}
+        for aviso in pendencias:
+            print("ATENÇÃO: aviso IDAP requer revisão geográfica:",json.dumps(aviso,ensure_ascii=False))
     except Exception as exc:
         out["defesa_civil"]={"status":"indisponivel","url":IDAP,"erro":str(exc)[:200],"dados":[]}
     return {"fontes":out,"completa":any(x["status"]=="ok" for x in out.values()),
@@ -267,20 +324,48 @@ def anexar_pico(avisos, agora):
         print("[pico] não estimado:",type(exc).__name__,str(exc)[:160])
 
 
-def verificar(agora=None):
+def urgentes_oficiais(avisos, agora):
+    """Plantão fora de horário somente para CAP oficial grave, iminente e vigente."""
+    tipos={"tornado","temporal","granizo","vento","chuva","inundacao","alagamento","ciclone"}
+    out=[]
+    for a in avisos_oficiais_validos(avisos,agora):
+        if a.get("tipo") not in tipos or a.get("fonte") not in ("INMET","Defesa Civil (IDAP)"):
+            continue
+        ini=datetime.fromisoformat(a["inicio"])
+        fim=datetime.fromisoformat(a["fim"])
+        sent=datetime.fromisoformat(a.get("emitido_em") or a["inicio"])
+        if ini>agora+timedelta(hours=2) or sent>agora+timedelta(minutes=5):
+            continue
+        if a.get("severidade")=="Extreme" or (
+            a.get("severidade")=="Severe" and agora-sent<=timedelta(hours=6)
+            and (a["tipo"]=="tornado" or fim-ini<=timedelta(hours=6))):
+            out.append(a)
+    return out
+
+def verificar(agora=None, somente_urgentes=False):
     agora=agora or datetime.now(TZ)
     oficial=fontes(agora)
     avisos = avisos_oficiais_validos([a for f in oficial["fontes"].values() if f.get("status")=="ok" for a in f.get("dados",[])], agora)
-    avisos,_motivo_politica=_pol_oficiais(avisos,agora)
+    if somente_urgentes:
+        avisos=urgentes_oficiais(avisos,agora)
+    else:
+        avisos,_motivo_politica=_pol_oficiais(avisos,agora)
     if avisos:
         aviso = avisos[0]
-        anexar_pico(avisos,agora)
+        if not somente_urgentes: anexar_pico(avisos,agora)
         return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
                 "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
                 "modelos":[],"url_modelos":FORECAST,"eventos":[{"tipo":item["tipo"],"local":CONFIG["label"],"inicio":item["inicio"],"fim":item["fim"],"aviso_id":item["id"]} for item in avisos],
                 "modo":"aviso_oficial_inmet" if aviso.get("fonte","INMET")=="INMET" else "aviso_oficial_defesa_civil",
                 "publicar":True,"temperaturas_reais":{},"avisos_oficiais_correspondentes":avisos,
                 "oficiais":oficial,"cidades_consultadas":0}
+    if somente_urgentes:
+        if any(f.get("status")!="ok" for f in oficial["fontes"].values()):
+            raise RuntimeError("Consulta urgente incompleta; não declarar ausência de alertas")
+        return {"data":agora.date().isoformat(),"emitido_em":agora.isoformat(),
+                "local":CONFIG["label"],"canal":CONFIG["handle"],"uf":CONFIG["uf"],
+                "modelos":[],"eventos":[],"modo":"somente_urgentes","publicar":False,
+                "avisos_oficiais_correspondentes":[],"oficiais":oficial,"cidades_consultadas":0}
     if any(f.get("status") != "ok" for f in oficial["fontes"].values()):
         raise RuntimeError("Consulta oficial incompleta; não declarar ausência de avisos: "+
                            json.dumps(oficial,ensure_ascii=False))
@@ -353,10 +438,11 @@ def main():
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument("--saida",default="output/alertas/consulta.json")
+    p.add_argument("--somente-urgentes",action="store_true")
     args=p.parse_args()
     saida=Path(args.saida)
     saida.parent.mkdir(parents=True,exist_ok=True)
-    rel=verificar()
+    rel=verificar(somente_urgentes=args.somente_urgentes)
     saida.write_text(json.dumps(rel,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"publicar":rel["publicar"],"modo":rel["modo"],
                       "eventos":len(rel["eventos"]),
