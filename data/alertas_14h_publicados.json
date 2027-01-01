@@ -333,5 +333,33 @@
     "STORIES_url": "https://github.com/pabloramoa-dev/previsao-pr/releases/download/alerta-video-e61f0343eeffbfbacc8c/ALERTA.mp4",
     "STORIES_publish_attempted": true,
     "STORIES": "18101459150695297"
+  },
+  "2027-01-01-extra-fabe34590106b54e6f4fdac3": {
+    "avisos_fingerprints": [
+      "4030cf4574c5ef3d8a8730b6",
+      "5e2c057e5f8718330af9179c",
+      "5f15b353efb449d0daa2e715",
+      "629672eb0d92a7013e09eeda",
+      "66305477cfe53fddc2830604",
+      "6c4c35d8f37222222b2cf8a1",
+      "709df7396653b5d83473e88a",
+      "71ce7ae14dc0069931628e32",
+      "85e90ab3864c8b9a39ef790d",
+      "9195ac28ba0e08fb90c93b8b",
+      "bacdf4acb71f70d22c4db48c",
+      "c65c3d4c86237c71e97db174",
+      "ceae8f95c9e384e8d9619560",
+      "d8c17b72c448a510524c0dd0",
+      "e0c010af0a382c7c3d0e3c9e",
+      "e84e9284ca18162d60ac4ee1"
+    ],
+    "REELS_container": "18113491352360466",
+    "REELS_url": "https://github.com/pabloramoa-dev/previsao-pr/releases/download/alerta-video-7958f7e6b6129527e535/ALERTA.mp4",
+    "REELS_publish_attempted": true,
+    "REELS": "17938085052423829",
+    "STORIES_container": "18113491391360466",
+    "STORIES_url": "https://github.com/pabloramoa-dev/previsao-pr/releases/download/alerta-video-7958f7e6b6129527e535/ALERTA.mp4",
+    "STORIES_publish_attempted": true,
+    "STORIES": "17974324134214422"
   }
 }
