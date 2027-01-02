@@ -60,6 +60,7 @@ jobs:
           python hyperframes/gerar_hf.py --snapshot output/estudio/snapshot.json \
             --format "$FORMATO" --personagem "$PERSONAGEM" --out "output/estudio/$PERSONAGEM.mp4"
           python scripts/qa_video.py "output/estudio/$PERSONAGEM.mp4"
+          python tools/ritmo/relatorio.py "output/estudio/$PERSONAGEM.mp4" --pacote "output/estudio/work_$PERSONAGEM/pacote_hyperframes.json" --out output/estudio/ritmo --nome "$PERSONAGEM" || true
       - uses: actions/upload-artifact@v4
         with:
           name: estudio-hyperframes-${{ matrix.personagem }}
